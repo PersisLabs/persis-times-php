@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Tidak ikut paket dist Composer (composer require). data/ dan src/ tetap ikut.
+/.github            export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/examples           export-ignore
+/scripts            export-ignore
+/tests              export-ignore
+/phpcs.xml.dist     export-ignore
+/phpunit.xml.dist   export-ignore
+/PORTING.md         export-ignore
