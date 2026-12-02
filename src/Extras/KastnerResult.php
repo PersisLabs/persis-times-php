@@ -37,7 +37,10 @@ final class KastnerResult
     {
         $sb = "Menit,Dm_Bersih,Dm_Moderat,Dm_Kotor\n";
         for ($i = 0; $i < count($this->menit); $i++) {
-            $sb .= $this->menit[$i] . ',' . Dart::toFixed($this->dm[0][$i], 8) . ',' . Dart::toFixed($this->dm[1][$i], 8)
+            $sb .= $this->menit[$i] . ',' . Dart::toFixed($this->dm[0][$i], 8) . ',' . Dart::toFixed(
+                $this->dm[1][$i],
+                8
+            )
                 . ',' . Dart::toFixed($this->dm[2][$i], 8) . "\n";
         }
         return $sb;

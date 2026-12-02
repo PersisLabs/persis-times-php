@@ -76,11 +76,21 @@ final class SalatParityTest extends ParityTestCase
                     return self::pmJson(PrayerMethod::custom($a[0], $a[1], $a[2]));
                 case 'ws.nisfuLail':
                     [$tg, $bl, $th, $lon, $lat, $el, $tz, $p] = $a;
-                    return self::svJson($ws->nisfuLail($tg, $bl, $th, $lon, $lat, $el, $tz, prayerMethod: self::pm($p)));
+                    return self::svJson($ws->nisfuLail(
+                        $tg,
+                        $bl,
+                        $th,
+                        $lon,
+                        $lat,
+                        $el,
+                        $tz,
+                        prayerMethod: self::pm($p)
+                    ));
                 case 'ws.ihtiyathShalat':
                     return $ws->ihtiyathShalat($a[0], $a[1]);
                 case 'svc.waktuSalatHarian':
-                    return self::dailyJson($svc->waktuSalatHarian(...['prayerMethod' => self::pm($a[0]['prayerMethod'])] + $a[0]));
+                    return self::dailyJson($svc->waktuSalatHarian(...['prayerMethod' =>
+                        self::pm($a[0]['prayerMethod'])] + $a[0]));
                 case 'svc.getSalatRange':
                     return $svc->getSalatRange(...['prayerMethod' => self::pm($a[0]['prayerMethod'])] + $a[0]);
                 case 'cal.namaBulanHijriah':

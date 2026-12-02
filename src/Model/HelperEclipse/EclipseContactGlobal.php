@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace PersisLabs\PersisTimes\Model\HelperEclipse;
 
-/** Port `EclipseContactGlobal` (persis_times/lib/src/model/helper_eclipse/helper_eclipse.dart). Kontak gerhana global: JD (dan JD kedua), koordinat geografis, azimut & altitude. */
+/**
+ * Port `EclipseContactGlobal` (persis_times/lib/src/model/helper_eclipse/helper_eclipse.dart). Kontak gerhana global:
+ * JD (dan JD kedua), koordinat geografis, azimut & altitude.
+ */
 final class EclipseContactGlobal
 {
     public function __construct(

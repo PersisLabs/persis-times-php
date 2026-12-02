@@ -9,7 +9,10 @@ final class LatRowResult
 {
     public function __construct(
         public readonly float $lat,
-        /** @var list<float|null> Batas bujur per zona (urutan sesuai ambang metode); `180` = seluruh baris, `null` = kosong. */
+        /**
+         * @var list<float|null> Batas bujur per zona (urutan sesuai ambang metode); `180` = seluruh baris, `null` =
+         * kosong.
+         */
         public readonly array $zones,
         /** Batas kurva merah (zona tak mungkin terlihat, di sisi timur). */
         public readonly ?float $merah,

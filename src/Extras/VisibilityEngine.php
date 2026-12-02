@@ -516,7 +516,10 @@ final class VisibilityEngine
             switch ($method) {
                 case 'Odeh':
                     $zones = array_map(
-                        static fn (float $thr): ?float => self::bisect(static function (float $lon) use ($sv, $lat): float {
+                        static fn (float $thr): ?float => self::bisect(static function (float $lon) use (
+                            $sv,
+                            $lat
+                        ): float {
                             $v = $sv($lat, $lon);
                             return $v === null ? -INF : self::qOdeh($v->arcv, $v->w);
                         }, $thr),
@@ -525,7 +528,10 @@ final class VisibilityEngine
                     break;
                 case 'Yallop':
                     $zones = array_map(
-                        static fn (float $thr): ?float => self::bisect(static function (float $lon) use ($sv, $lat): float {
+                        static fn (float $thr): ?float => self::bisect(static function (float $lon) use (
+                            $sv,
+                            $lat
+                        ): float {
                             $v = $sv($lat, $lon);
                             return $v === null ? -INF : self::qYallop($v->arcvGeo, $v->wYallop);
                         }, $thr),

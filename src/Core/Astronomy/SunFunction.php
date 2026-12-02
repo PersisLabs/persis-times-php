@@ -584,8 +584,13 @@ class SunFunction
         return $n;
     }
 
-    public function parallaxInTheSunRightAscension(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function parallaxInTheSunRightAscension(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $x = $this->termX($gLat, $elev);
         $phi = $this->sunEquatorialHorizontalParallax($jd, $deltaT);
         $ha = $this->sunGeocentricLocalHourAngle($jd, $deltaT, $gLon);
@@ -615,8 +620,11 @@ class SunFunction
         return $P;
     }
 
-    public function atmosphericRefractionFromAirlessAltitude(float $airlessAltitude, float $pressure, float $temperature): float
-    {
+    public function atmosphericRefractionFromAirlessAltitude(
+        float $airlessAltitude,
+        float $pressure,
+        float $temperature
+    ): float {
         $h = $airlessAltitude;
         $P = $pressure;
         $t = $temperature;
@@ -713,8 +721,13 @@ class SunFunction
         return $dltP;
     }
 
-    public function sunTopocentricGreenwichHourAngle(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function sunTopocentricGreenwichHourAngle(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $gast = $this->greenwichApparentSiderialTime($jd, $deltaT);
         $alpha = $this->sunTopocentricRightAscension($jd, $deltaT, $gLon, $gLat, $elev);
         $gha = $this->mf->mod($gast - $alpha, 360.0);

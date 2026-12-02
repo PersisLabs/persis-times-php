@@ -59,10 +59,12 @@ class MoonService
         $moonTransit = $m->moonTransitRiseSet($tglM, $blnM, $thnM, $gLon, $gLat, $elev, $tmZn, 'TRANSIT', 2);
 
         $moonRiseJD =
-            $moonRise != 0.0 ? $this->julianDay->kmjd($tglM, $blnM, $thnM, 0.0, 0.0) + ($moonRise - $tmZn) / 24.0 : null;
+            $moonRise != 0.0 ? $this->julianDay->kmjd($tglM, $blnM, $thnM, 0.0, 0.0) + ($moonRise - $tmZn) / 24.0
+                : null;
 
         $moonTransitJD =
-            $moonTransit != 0.0 ? $this->julianDay->kmjd($tglM, $blnM, $thnM, 0.0, 0.0) + ($moonTransit - $tmZn) / 24.0 : null;
+            $moonTransit != 0.0 ? $this->julianDay->kmjd($tglM, $blnM, $thnM, 0.0, 0.0) + ($moonTransit - $tmZn) / 24.0
+                : null;
 
         $moonSetJD =
             $moonSet != 0.0 ? $this->julianDay->kmjd($tglM, $blnM, $thnM, 0.0, 0.0) + ($moonSet - $tmZn) / 24.0 : null;
@@ -108,11 +110,29 @@ class MoonService
             topoAltitudeLowerAirless: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htl'),
             // Apparent
             topoAltitudeUpperApparent: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htau'),
-            topoAltitudeCenterApparent: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htac'),
+            topoAltitudeCenterApparent: $m->moonTopocentricAltitude(
+                $jd,
+                $dt,
+                $gLon,
+                $gLat,
+                $elev,
+                $pres,
+                $temp,
+                'htac'
+            ),
             topoAltitudeLowerApparent: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htal'),
             // Observed
             topoAltitudeUpperObserved: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htou'),
-            topoAltitudeCenterObserved: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htoc'),
+            topoAltitudeCenterObserved: $m->moonTopocentricAltitude(
+                $jd,
+                $dt,
+                $gLon,
+                $gLat,
+                $elev,
+                $pres,
+                $temp,
+                'htoc'
+            ),
             topoAltitudeLowerObserved: $m->moonTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htol'),
             topoSunElongationApparent: $m->moonSunTopocentricElongation($jd, $dt, $gLon, $gLat, $elev),
             jdMoonRise: $moonRiseJD,

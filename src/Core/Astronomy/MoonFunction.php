@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Core\Astronomy;
 
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 
-/** Port `MoonFunction` (persis_times/lib/src/core/astronomy/moon_function.dart). Posisi Bulan ELPMPP02, fase, ijtimak, terbit/transit/terbenam. */
+/**
+ * Port `MoonFunction` (persis_times/lib/src/core/astronomy/moon_function.dart). Posisi Bulan ELPMPP02, fase, ijtimak,
+ * terbit/transit/terbenam.
+ */
 class MoonFunction
 {
     public readonly MoonLongitude $ml;
@@ -216,8 +219,13 @@ class MoonFunction
         return $n;
     }
 
-    public function parallaxInTheMoonRightAscension(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function parallaxInTheMoonRightAscension(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $x = $this->sn->termX($gLat, $elev);
         $phi = $this->moonEquatorialHorizontalParallax($jd, $deltaT);
         $ha = $this->moonGeocentricLocalHourAngel($jd, $deltaT, $gLon);
@@ -314,8 +322,13 @@ class MoonFunction
         return $betaP;
     }
 
-    public function moonTopocentricRightAscension(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function moonTopocentricRightAscension(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $alpha = $this->moonGeocentricRightAscension($jd, $deltaT);
         $dAlph = $this->parallaxInTheMoonRightAscension($jd, $deltaT, $gLon, $gLat, $elev);
         $alphP = $alpha + $dAlph;
@@ -342,16 +355,26 @@ class MoonFunction
         return $dltaP;
     }
 
-    public function moonTopocentricGreenwichHourAngle(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function moonTopocentricGreenwichHourAngle(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $gast = $this->sn->greenwichApparentSiderialTime($jd, $deltaT);
         $alph = $this->moonTopocentricRightAscension($jd, $deltaT, $gLon, $gLat, $elev);
         $gha = $this->mf->mod($gast - $alph, 360.0);
         return $gha;
     }
 
-    public function moonTopocentricLocalHourAngel(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function moonTopocentricLocalHourAngel(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $lha = $this->moonGeocentricLocalHourAngel($jd, $deltaT, $gLon);
         $dAlph = $this->parallaxInTheMoonRightAscension($jd, $deltaT, $gLon, $gLat, $elev);
         $lhaP = $lha - $dAlph;
@@ -559,8 +582,13 @@ class MoonFunction
         return $i;
     }
 
-    public function moonTopocentricDiskIlluminatedFraction(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function moonTopocentricDiskIlluminatedFraction(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $rSn = $this->sn->sunGeocentricDistance($jd, $deltaT, "KM");
         $rMn = $this->md->moonGeocentricDistance($jd, $deltaT, "KM");
         $d = $this->moonSunTopocentricElongation($jd, $deltaT, $gLon, $gLat, $elev);
@@ -572,8 +600,13 @@ class MoonFunction
         return $k;
     }
 
-    public function moonTopocentricBrightLimbAngle(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function moonTopocentricBrightLimbAngle(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $dltaSn = $this->sn->sunTopocentricDeclination($jd, $deltaT, $gLon, $gLat, $elev);
         $alphSn = $this->sn->sunTopocentricRightAscension(
             $jd,

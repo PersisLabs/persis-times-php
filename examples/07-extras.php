@@ -27,18 +27,21 @@ $v = VE::sunsetValues(7, 2, 2027, -6.2088, 106.8456, $ijt->jdIjtimak, $astro->sn
 $ya = fn (float $x) => $x >= 0 ? 'ya' : 'tidak';
 $f = Dart::toFixed(...);
 echo "Visibilitas hilal, ghurub 7 Feb 2027, Jakarta:\n";
-echo "  tinggi topo {$f($v->moonAltTopo, 2)}°, mar'i {$f($v->moonAltMari, 2)}°, ARCV {$f($v->arcv, 2)}°, DAZ {$f($v->daz,
+echo "  tinggi topo {$f($v->moonAltTopo, 2)}°, mar'i {$f($v->moonAltMari, 2)}°, ARCV {$f($v->arcv,
+    2)}°, DAZ {$f($v->daz,
     2)}°, W {$f($v->w, 3)}'\n";
 echo '  Odeh   q = ' . $f(VE::qOdeh($v->arcv, $v->w), 3) . "   (≥ 5.65 mata telanjang, ≥ 2.00 alat bantu optik)\n";
 echo '  Yallop q = ' . $f(VE::qYallop($v->arcvGeo, $v->wYallop), 3) . "   (> 0.216 mudah terlihat)\n";
-echo '  Maunder  = ' . $f(VE::maunder($v->arcv, $v->daz), 3) . '   terpenuhi: ' . $ya(VE::maunder($v->arcv, $v->daz)) . "\n";
+echo '  Maunder  = ' . $f(VE::maunder($v->arcv, $v->daz), 3) . '   terpenuhi: ' . $ya(VE::maunder($v->arcv, $v->daz))
+    . "\n";
 echo '  Bruin    = ' . $f(VE::bruin($v->arcv, $v->w), 3) . '   terpenuhi: ' . $ya(VE::bruin($v->arcv, $v->w)) . "\n";
 $s = VE::saao($v->moonAltTopo, $v->daz);
 echo '  SAAO     = optik ' . $f($s->v1, 3) . ', mata ' . $f($s->v2, 3) . "\n";
-echo '  MABIMS   = ' . $f(VE::kriteriaMabims($v->moonAltMari, $v->eloGeo), 3) . '   terpenuhi: ' . $ya(VE::kriteriaMabims(
-    $v->moonAltMari,
-    $v->eloGeo
-)) . "\n";
+echo '  MABIMS   = ' . $f(VE::kriteriaMabims($v->moonAltMari, $v->eloGeo), 3) . '   terpenuhi: '
+    . $ya(VE::kriteriaMabims(
+        $v->moonAltMari,
+        $v->eloGeo
+    )) . "\n";
 echo '  Turki    = ' . $f(VE::kriteriaTurki($v->moonAltGeo, $v->eloGeo), 3) . '   terpenuhi: ' . $ya(VE::kriteriaTurki(
     $v->moonAltGeo,
     $v->eloGeo
@@ -47,7 +50,9 @@ echo '  Turki    = ' . $f(VE::kriteriaTurki($v->moonAltGeo, $v->eloGeo), 3) . ' 
 // 2) Peta zona visibilitas global (poligon [lat, lon] siap digambar di Leaflet/Mapbox/Google Maps).
 $peta = VE::computeVisibility(blnH: 9, thnH: 1448, tbhHari: 1, method: 'Odeh', latStep: 5);
 echo "\nPeta Odeh 1 Ramadhan 1448 H (ghurub {$peta->info->tglM}-{$peta->info->blnM}-{$peta->info->thnM}):\n";
-foreach (['A: mata telanjang', 'B: alat optik, bisa mata', 'C: alat optik saja', 'merah: tidak mungkin'] as $i => $nama) {
+foreach (
+    ['A: mata telanjang', 'B: alat optik, bisa mata', 'C: alat optik saja', 'merah: tidak mungkin'] as $i => $nama
+) {
     printf("  zona %-26s poligon %d titik\n", $nama, count($peta->polygons[$i]));
 }
 echo '  garis ketinggian 0°–5°: ' . count(array_filter($peta->altitudeLines, fn ($l) => count($l) > 0)) . " garis\n";
@@ -75,23 +80,37 @@ echo "\nJakarta → Bandung: {$f($d->jarakKm, 2)} km, azimut {$f($d->azimutAwal,
 // 5) Hari raya berikutnya & malam Ramadhan (kalender "mabims" | "turki" | "ummulqura").
 foreach (['mabims', 'turki'] as $key) {
     $h = HariRaya::hariRayaBerikutnya($key, new TanggalSipil(tahun: 2026, bulan: 12, tanggal: 2));
-    printf("Hari raya (%-6s): 1 Ramadhan %s, Idulfitri %s, Iduladha %s\n", $key, substr($h->ramadan->iso, 0, 10), substr(
-        $h->fitri->iso,
-        0,
-        10
-    ), substr($h->adha->iso, 0, 10));
+    printf(
+        "Hari raya (%-6s): 1 Ramadhan %s, Idulfitri %s, Iduladha %s\n",
+        $key,
+        substr($h->ramadan->iso, 0, 10),
+        substr(
+            $h->fitri->iso,
+            0,
+            10
+        ),
+        substr($h->adha->iso, 0, 10)
+    );
 }
 $rh = new RamadanHelper();
 $b = fn (bool $x) => $x ? 'true' : 'false';
-echo 'Malam 7 Feb 2027 sudah Ramadhan? ' . $b($rh->isRamadanMalam(7, 2, 2027, 'mabims')) . '; malam 6 Feb? ' . $b($rh->isRamadanMalam(
-    6,
-    2,
-    2027,
-    'mabims'
-)) . "\n";
+echo 'Malam 7 Feb 2027 sudah Ramadhan? ' . $b($rh->isRamadanMalam(7, 2, 2027, 'mabims')) . '; malam 6 Feb? '
+    . $b($rh->isRamadanMalam(
+        6,
+        2,
+        2027,
+        'mabims'
+    )) . "\n";
 
 // 6) Fase Bulan setahun (waktu lokal).
 echo "\nFase Bulan Januari–Februari 2027 (WIB):\n";
 foreach (array_filter(FaseBulan::faseBulanSetahun(2027, 7), fn ($e) => $e->bulan <= 2) as $e) {
-    printf("  %02d-%02d-%d %s  %s\n", $e->tanggal, $e->bulan, $e->tahun, $mf->dhhm($e->hour), FaseBulan::NAMA_FASE_BULAN[$e->kind]);
+    printf(
+        "  %02d-%02d-%d %s  %s\n",
+        $e->tanggal,
+        $e->bulan,
+        $e->tahun,
+        $mf->dhhm($e->hour),
+        FaseBulan::NAMA_FASE_BULAN[$e->kind]
+    );
 }

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace PersisLabs\PersisTimes\Model\Qibla;
 
-/** Port `QiblaEventResult` (persis_times/lib/src/model/qibla/qibla_event_result.dart). Satu peristiwa rashdul kiblat / antipoda Ka'bah. */
+/**
+ * Port `QiblaEventResult` (persis_times/lib/src/model/qibla/qibla_event_result.dart). Satu peristiwa rashdul kiblat /
+ * antipoda Ka'bah.
+ */
 final class QiblaEventResult
 {
     public function __construct(

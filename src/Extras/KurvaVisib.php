@@ -11,7 +11,8 @@ use PersisLabs\PersisTimes\Core\Astronomy\SunFunction;
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 
 /**
- * Port `extras/kurva-visib.ts` (= rumus dari `kurva_visib_tab.dart`, aplikasi PERSIS TIMES, lib/pages/almanak_page/tabs/)
+ * Port `extras/kurva-visib.ts` (= rumus dari `kurva_visib_tab.dart`, aplikasi PERSIS TIMES,
+ * lib/pages/almanak_page/tabs/)
  * — diagram "Kurva Visibilitas" gaya RHI: posisi hilal saat ghurub di beberapa lokasi
  * (beda azimut vs tinggi mar'i) beserta kurva kriteria (Odeh, MABIMS, Turki, Danjon, QRNU).
  *
@@ -42,7 +43,10 @@ final class KurvaVisib
     /** Refraksi ufuk baku (34′): ufuk hakiki +0,5667° di atas ufuk mar'i. */
     public const K_REFRAKSI_UFUK = 0.5667;
 
-    /** Nilai bawaan diagram bila belum dihitung (`sunMari` = tinggi mar'i pusat Matahari saat ghurub, `delta` = paralaks tinggi Bulan). */
+    /**
+     * Nilai bawaan diagram bila belum dihitung (`sunMari` = tinggi mar'i pusat Matahari saat ghurub, `delta` =
+     * paralaks tinggi Bulan).
+     */
     public const KURVA_DEFAULT = [
         'sunAlt' => -0.8333,
         'sunMari' => -0.27,

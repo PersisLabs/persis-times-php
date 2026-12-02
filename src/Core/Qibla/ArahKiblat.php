@@ -240,7 +240,8 @@ class ArahKiblat
             // Guard: argumen acos harus dalam range [-1, 1]
             $cosArg = tan($this->mf->rad($dm)) * tan($this->mf->rad($b)) * cos($this->mf->rad($p));
 
-            // CATATAN: cosArg NaN lolos guard ini (perbandingan NaN selalu false) sehingga hasil bisa NaN — sama dengan Dart.
+            // CATATAN: cosArg NaN lolos guard ini (perbandingan NaN selalu false) sehingga hasil bisa NaN — sama dengan
+            // Dart.
             if ($cosArg < -1.0 || $cosArg > 1.0) {
                 return null;
             }
@@ -309,7 +310,8 @@ class ArahKiblat
                 if ($dlt1 > $dlt2 && $dlt2 < $dlt3) {
                     $jdResult = $jd2;
 
-                    // `break bulanLoop` / `continue bulanLoop` di TS (bukan switch: di PHP switch dihitung sebagai loop).
+                    // `break bulanLoop` / `continue bulanLoop` di TS (bukan switch: di PHP switch dihitung sebagai
+                    // loop).
                     if ($opt == 1) {
                         break 2;
                     }

@@ -75,8 +75,12 @@ class MathFunction
     }
 
     /** Format jam desimal → `HH:MM:SS` (atau `HHMMSS`, `MMSS`, `HH:MM`). */
-    public function dhhms(float $dHrs, string $optResult = 'HH:MM:SS', int $secDecPlaces = 2, string $posNegSign = ''): string
-    {
+    public function dhhms(
+        float $dHrs,
+        string $optResult = 'HH:MM:SS',
+        int $secDecPlaces = 2,
+        string $posNegSign = ''
+    ): string {
         $uDHrs = $this->abs($dHrs);
         $uHrs = $this->floor($uDHrs);
         $uDMin = ($uDHrs - $uHrs) * 60.0;
@@ -116,8 +120,12 @@ class MathFunction
     }
 
     /** Format jam desimal → `HH:MM` dengan menit dibulatkan. */
-    public function dhhm(float $dHrs, string $optResult = 'HH:MM', int $minDecPlaces = 0, string $posNegSign = ''): string
-    {
+    public function dhhm(
+        float $dHrs,
+        string $optResult = 'HH:MM',
+        int $minDecPlaces = 0,
+        string $posNegSign = ''
+    ): string {
         $isNeg = $dHrs < 0;
         $uDHrs = abs($dHrs);
 
@@ -162,7 +170,8 @@ class MathFunction
      * @param string $optResult format: `DMMSS` (default), `DDMMSS`, `DDDMMSS`, `[D]`, `[M]`, `[S]`, `D`, `M`, `S`,
      *   `MSS`, `DMM`, `DDMM`, `DDDMM`, `DD`, `DDD`, `MM`, `MMSS`, `MS`, `SS`, `DM`, `DMS`.
      * @param int|null $sdp jumlah desimal detik (default 3).
-     * @param string $posNegSign `''`, `'+/-'`, `'B'`/`'BUJUR'` (BT/BB), `'L'`/`'LINTANG'` (LU/LS), `'LON'` (E/W), `'LAT'` (N/S).
+     * @param string $posNegSign `''`, `'+/-'`, `'B'`/`'BUJUR'` (BT/BB), `'L'`/`'LINTANG'` (LU/LS), `'LON'` (E/W),
+     * `'LAT'` (N/S).
      */
     public function dddms(float $xDecDeg, string $optResult = '', ?int $sdp = null, string $posNegSign = ''): string
     {

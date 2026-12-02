@@ -13,13 +13,6 @@
 
     <rule ref="PSR12"/>
 
-    <!-- Rumus dan string format dipertahankan sama dengan sumber Dart/TS; baris panjang boleh. -->
-    <rule ref="Generic.Files.LineLength">
-        <properties>
-            <property name="lineLimit" value="140"/>
-            <property name="absoluteLineLimit" value="0"/>
-        </properties>
-    </rule>
     <!-- Script CLI dan contoh boleh berisi kode tingkat atas. -->
     <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
         <exclude-pattern>scripts/*</exclude-pattern>

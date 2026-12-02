@@ -278,25 +278,33 @@ class CalendarService
     /** Masehi → Hijriah menurut kriteria MABIMS. */
     public function serviceKalenderHijriahMABIMS(float $tglM, float $blnM, float $thnM): string
     {
-        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqMabims($b, $t));
+        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqMabims(
+            $b,
+            $t
+        ));
     }
 
     /** Masehi → Hijriah menurut Wujudul Hilal. */
     public function serviceKalenderHijriahWH(float $tglM, float $blnM, float $thnM): string
     {
-        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqWujudulHilal($b, $t));
+        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float =>
+            self::ab()->abqWujudulHilal($b, $t));
     }
 
     /** Masehi → Hijriah menurut Ummul Qura. */
     public function serviceKalenderHijriahUQ(float $tglM, float $blnM, float $thnM): string
     {
-        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqUmmulQura($b, $t));
+        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float =>
+            self::ab()->abqUmmulQura($b, $t));
     }
 
     /** Masehi → Hijriah menurut Turki/KHGT. */
     public function serviceKalenderHijriahTURKI(float $tglM, float $blnM, float $thnM): string
     {
-        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqTurki($b, $t));
+        return $this->serviceKalender($tglM, $blnM, $thnM, fn (float $b, float $t): float => self::ab()->abqTurki(
+            $b,
+            $t
+        ));
     }
 
     /**

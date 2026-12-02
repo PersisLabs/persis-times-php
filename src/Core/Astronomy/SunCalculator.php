@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Core\Astronomy;
 
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 
-/** Port `SunCalculator` (persis_times/lib/src/core/astronomy/sun_function_meeus.dart) — posisi Matahari VSOP87 tereduksi (Meeus bab 25 & 32). */
+/**
+ * Port `SunCalculator` (persis_times/lib/src/core/astronomy/sun_function_meeus.dart) — posisi Matahari VSOP87
+ * tereduksi (Meeus bab 25 & 32).
+ */
 class SunCalculator
 {
     /** Suku VSOP87 tereduksi (Meeus Lampiran III), urutan = TS/Dart. Baris: [A, B, C] → A · cos(B + C·τ). */
@@ -672,8 +675,13 @@ class SunCalculator
         return $n;
     }
 
-    public function parallaxInTheSunRightAscension(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function parallaxInTheSunRightAscension(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $x = $this->termX($gLat, $elev);
         $phi = $this->sunEquatorialHorizontalParallax($jd, $deltaT);
         $ha = $this->sunGeocentricLocalHourAngle($jd, $deltaT, $gLon);
@@ -700,8 +708,11 @@ class SunCalculator
         return $P;
     }
 
-    public function atmosphericRefractionFromAirlessAltitude(float $airlessAltitude, float $pressure, float $temperature): float
-    {
+    public function atmosphericRefractionFromAirlessAltitude(
+        float $airlessAltitude,
+        float $pressure,
+        float $temperature
+    ): float {
         $h = $airlessAltitude;
         $P = $pressure;
         $t = $temperature;
@@ -801,8 +812,13 @@ class SunCalculator
         return $dltP;
     }
 
-    public function sunTopocentricGreenwichHourAngle(float $jd, float $deltaT, float $gLon, float $gLat, float $elev): float
-    {
+    public function sunTopocentricGreenwichHourAngle(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev
+    ): float {
         $gast = $this->greenwichApparentSiderialTime($jd, $deltaT);
         $alpha = $this->sunTopocentricRightAscension($jd, $deltaT, $gLon, $gLat, $elev);
         $gha = $this->mf->mod($gast - $alpha, 360.0);

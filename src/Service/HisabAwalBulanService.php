@@ -105,13 +105,76 @@ class HisabAwalBulanService
 
         $sunTopocentricAzimuth = $sn->sunTopocentricAzimuth($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
-        $sunTopocentricAltitudeAirlessUpper = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htu');
-        $sunTopocentricAltitudeAirlessCenter = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htc');
-        $sunTopocentricAltitudeAirlessLower = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htl');
-        $sunTopocentricAltitudeApparentsUpper = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htau');
-        $sunTopocentricAltitudeApparentCenter = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htac');
-        $sunTopocentricAltitudeApparentLower = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htal');
-        $sunTopocentricAltitudeObserveredUpper = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htou');
+        $sunTopocentricAltitudeAirlessUpper = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htu'
+        );
+        $sunTopocentricAltitudeAirlessCenter = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htc'
+        );
+        $sunTopocentricAltitudeAirlessLower = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htl'
+        );
+        $sunTopocentricAltitudeApparentsUpper = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htau'
+        );
+        $sunTopocentricAltitudeApparentCenter = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htac'
+        );
+        $sunTopocentricAltitudeApparentLower = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htal'
+        );
+        $sunTopocentricAltitudeObserveredUpper = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htou'
+        );
         $sunTopocentricAltitudeObserveredCenter = $sn->sunTopocentricAltitude(
             $sunsetJD,
             $deltaT,
@@ -122,11 +185,26 @@ class HisabAwalBulanService
             $temp,
             'htoc'
         );
-        $sunTopocentricAltitudeObserveredLower = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htol');
+        $sunTopocentricAltitudeObserveredLower = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htol'
+        );
 
         $sunTopocentricSemidiameter = $sn->sunTopocentricSemidiameter($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
-        $sunTopocentricGreenwichHourAngle = $sn->sunTopocentricGreenwichHourAngle($sunsetJD, $deltaT, $gLon, $gLat, $elev);
+        $sunTopocentricGreenwichHourAngle = $sn->sunTopocentricGreenwichHourAngle(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev
+        );
         $sunTopocentricLocalHourAngle = $sn->sunTopocentricLocalHourAngel($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
         // Data Bulan Geosentris
@@ -167,21 +245,60 @@ class HisabAwalBulanService
 
         $moonTopocentricDeclination = $mo->moonTopocentricDeclination($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
-        $moonTopocentricGreenwichHourAngle = $mo->moonTopocentricGreenwichHourAngle($sunsetJD, $deltaT, $gLon, $gLat, $elev);
+        $moonTopocentricGreenwichHourAngle = $mo->moonTopocentricGreenwichHourAngle(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev
+        );
 
         $moonTopocentricLocalHourAngle = $mo->moonTopocentricLocalHourAngel($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
         $moonTopocentricSemidiameter = $mo->moonTopocentricSemidiameter($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
         $moonTopocentricPhaseAngle = $mo->moonTopocentricPhaseAngle($sunsetJD, $deltaT, $gLon, $gLat, $elev);
-        $moonTopocentricDiskIlluminatedFraction = $mo->moonTopocentricDiskIlluminatedFraction($sunsetJD, $deltaT, $gLon, $gLat, $elev);
+        $moonTopocentricDiskIlluminatedFraction = $mo->moonTopocentricDiskIlluminatedFraction(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev
+        );
         $moonTopocentricBrightLimbAngle = $mo->moonTopocentricBrightLimbAngle($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
         $moonTopocentricAzimuth = $mo->moonTopocentricAzimuth($sunsetJD, $deltaT, $gLon, $gLat, $elev);
 
-        $moonTopocentricAltitudeAirlessUpper = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htu');
-        $moonTopocentricAltitudeAirlessCenter = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htc');
-        $moonTopocentricAltitudeAirlessLower = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htl');
+        $moonTopocentricAltitudeAirlessUpper = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htu'
+        );
+        $moonTopocentricAltitudeAirlessCenter = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htc'
+        );
+        $moonTopocentricAltitudeAirlessLower = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htl'
+        );
         $moonTopocentricAltitudeApparentsUpper = $mo->moonTopocentricAltitude(
             $sunsetJD,
             $deltaT,
@@ -202,7 +319,16 @@ class HisabAwalBulanService
             $temp,
             'htac'
         );
-        $moonTopocentricAltitudeApparentLower = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htal');
+        $moonTopocentricAltitudeApparentLower = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htal'
+        );
         $moonTopocentricAltitudeObserveredUpper = $mo->moonTopocentricAltitude(
             $sunsetJD,
             $deltaT,
@@ -258,7 +384,8 @@ class HisabAwalBulanService
         $bestTime = null;
 
         if ($moonsetJD !== null) {
-            $bestTime = self::parseFloat($jd->jdkm($sunsetJD, $tmZn, 'JAMDES')) + (4 / 9) * (($moonsetJD - $sunsetJD) * 24.0);
+            $bestTime = self::parseFloat($jd->jdkm($sunsetJD, $tmZn, 'JAMDES')) + (4 / 9) * (($moonsetJD - $sunsetJD)
+                * 24.0);
         }
 
         // ===================

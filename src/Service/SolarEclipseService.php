@@ -59,7 +59,8 @@ class SolarEclipseService
             return null;
         }
 
-        $jdeSolarEclipse2 = $this->mf->floor($jdeSolarEclipse1) + (Dart::round(($jdeSolarEclipse1 - $this->mf->floor($jdeSolarEclipse1))
+        $jdeSolarEclipse2 = $this->mf->floor($jdeSolarEclipse1) + (Dart::round(($jdeSolarEclipse1
+            - $this->mf->floor($jdeSolarEclipse1))
             * 24)) / 24.0;
 
         $t0 = Dart::round((($jdeSolarEclipse2 + 0.5) - floor($jdeSolarEclipse2 + 0.5)) * 24);
@@ -112,18 +113,28 @@ class SolarEclipseService
         $bp2 = fdiv(fdiv(sin($this->mf->rad(8.794 / 3600.0)), $rSp2), sin($this->mf->rad($hpMp2)));
 
         // === g1 ===
-        $g1m2 = cos($this->mf->rad($dSm2)) * cos($this->mf->rad($arSm2)) - $bm2 * cos($this->mf->rad($dMm2)) * cos($this->mf->rad($arMm2));
-        $g1m1 = cos($this->mf->rad($dSm1)) * cos($this->mf->rad($arSm1)) - $bm1 * cos($this->mf->rad($dMm1)) * cos($this->mf->rad($arMm1));
-        $g100 = cos($this->mf->rad($dS00)) * cos($this->mf->rad($arS00)) - $b00 * cos($this->mf->rad($dM00)) * cos($this->mf->rad($arM00));
-        $g1p1 = cos($this->mf->rad($dSp1)) * cos($this->mf->rad($arSp1)) - $bp1 * cos($this->mf->rad($dMp1)) * cos($this->mf->rad($arMp1));
-        $g1p2 = cos($this->mf->rad($dSp2)) * cos($this->mf->rad($arSp2)) - $bp2 * cos($this->mf->rad($dMp2)) * cos($this->mf->rad($arMp2));
+        $g1m2 = cos($this->mf->rad($dSm2)) * cos($this->mf->rad($arSm2)) - $bm2 * cos($this->mf->rad($dMm2))
+            * cos($this->mf->rad($arMm2));
+        $g1m1 = cos($this->mf->rad($dSm1)) * cos($this->mf->rad($arSm1)) - $bm1 * cos($this->mf->rad($dMm1))
+            * cos($this->mf->rad($arMm1));
+        $g100 = cos($this->mf->rad($dS00)) * cos($this->mf->rad($arS00)) - $b00 * cos($this->mf->rad($dM00))
+            * cos($this->mf->rad($arM00));
+        $g1p1 = cos($this->mf->rad($dSp1)) * cos($this->mf->rad($arSp1)) - $bp1 * cos($this->mf->rad($dMp1))
+            * cos($this->mf->rad($arMp1));
+        $g1p2 = cos($this->mf->rad($dSp2)) * cos($this->mf->rad($arSp2)) - $bp2 * cos($this->mf->rad($dMp2))
+            * cos($this->mf->rad($arMp2));
 
         // === g2 ===
-        $g2m2 = cos($this->mf->rad($dSm2)) * sin($this->mf->rad($arSm2)) - $bm2 * cos($this->mf->rad($dMm2)) * sin($this->mf->rad($arMm2));
-        $g2m1 = cos($this->mf->rad($dSm1)) * sin($this->mf->rad($arSm1)) - $bm1 * cos($this->mf->rad($dMm1)) * sin($this->mf->rad($arMm1));
-        $g200 = cos($this->mf->rad($dS00)) * sin($this->mf->rad($arS00)) - $b00 * cos($this->mf->rad($dM00)) * sin($this->mf->rad($arM00));
-        $g2p1 = cos($this->mf->rad($dSp1)) * sin($this->mf->rad($arSp1)) - $bp1 * cos($this->mf->rad($dMp1)) * sin($this->mf->rad($arMp1));
-        $g2p2 = cos($this->mf->rad($dSp2)) * sin($this->mf->rad($arSp2)) - $bp2 * cos($this->mf->rad($dMp2)) * sin($this->mf->rad($arMp2));
+        $g2m2 = cos($this->mf->rad($dSm2)) * sin($this->mf->rad($arSm2)) - $bm2 * cos($this->mf->rad($dMm2))
+            * sin($this->mf->rad($arMm2));
+        $g2m1 = cos($this->mf->rad($dSm1)) * sin($this->mf->rad($arSm1)) - $bm1 * cos($this->mf->rad($dMm1))
+            * sin($this->mf->rad($arMm1));
+        $g200 = cos($this->mf->rad($dS00)) * sin($this->mf->rad($arS00)) - $b00 * cos($this->mf->rad($dM00))
+            * sin($this->mf->rad($arM00));
+        $g2p1 = cos($this->mf->rad($dSp1)) * sin($this->mf->rad($arSp1)) - $bp1 * cos($this->mf->rad($dMp1))
+            * sin($this->mf->rad($arMp1));
+        $g2p2 = cos($this->mf->rad($dSp2)) * sin($this->mf->rad($arSp2)) - $bp2 * cos($this->mf->rad($dMp2))
+            * sin($this->mf->rad($arMp2));
 
         // === g3 ===
         $g3m2 = sin($this->mf->rad($dSm2)) - $bm2 * sin($this->mf->rad($dMm2));
@@ -140,7 +151,8 @@ class SolarEclipseService
         $ap2 = $this->mf->mod($this->mf->deg(atan2($g2p2, $g1p2)), 360.0);
 
         // === d ===
-        $dm = fn (float $g3, float $g1, float $g2): float => $this->mf->deg(atan(fdiv($g3, sqrt($g1 * $g1 + $g2 * $g2))));
+        $dm = fn (float $g3, float $g1, float $g2): float => $this->mf->deg(atan(fdiv($g3, sqrt($g1 * $g1 + $g2
+            * $g2))));
 
         $dm2 = $dm($g3m2, $g1m2, $g2m2);
         $dm1 = $dm($g3m1, $g1m1, $g2m1);
@@ -170,8 +182,12 @@ class SolarEclipseService
         $xp2 = $xm($dMp2, $arMp2, $ap2, $hpMp2);
 
         // === ym ===
-        $ym = fn (float $dM, float $d, float $aM, float $a, float $hp): float => fdiv((sin($this->mf->rad($dM)) * cos($this->mf->rad($d))
-            - cos($this->mf->rad($dM)) * sin($this->mf->rad($d)) * cos($this->mf->rad($aM - $a))), sin($this->mf->rad($hp)));
+        $ym = fn (float $dM, float $d, float $aM, float $a, float $hp): float => fdiv(
+            (sin($this->mf->rad($dM))
+            * cos($this->mf->rad($d))
+            - cos($this->mf->rad($dM)) * sin($this->mf->rad($d)) * cos($this->mf->rad($aM - $a))),
+            sin($this->mf->rad($hp))
+        );
 
         $ym2 = $ym($dMm2, $dm2, $arMm2, $am2, $hpMm2);
         $ym1 = $ym($dMm1, $dm1, $arMm1, $am1, $hpMm1);
@@ -180,8 +196,12 @@ class SolarEclipseService
         $yp2 = $ym($dMp2, $dp2, $arMp2, $ap2, $hpMp2);
 
         // === zm ===
-        $zm = fn (float $dM, float $d, float $aM, float $a, float $hp): float => fdiv((sin($this->mf->rad($dM)) * sin($this->mf->rad($d))
-            + cos($this->mf->rad($dM)) * cos($this->mf->rad($d)) * cos($this->mf->rad($aM - $a))), sin($this->mf->rad($hp)));
+        $zm = fn (float $dM, float $d, float $aM, float $a, float $hp): float => fdiv(
+            (sin($this->mf->rad($dM))
+            * sin($this->mf->rad($d))
+            + cos($this->mf->rad($dM)) * cos($this->mf->rad($d)) * cos($this->mf->rad($aM - $a))),
+            sin($this->mf->rad($hp))
+        );
 
         $zm2 = $zm($dMm2, $dm2, $arMm2, $am2, $hpMm2);
         $zm1 = $zm($dMm1, $dm1, $arMm1, $am1, $hpMm1);
@@ -309,8 +329,16 @@ class SolarEclipseService
 
 
     /** Gerhana Matahari lokal (kontak U1–U4) untuk satu lokasi; null bila tidak ada gerhana bulan itu. */
-    public function solarEclipseLocal(int $blnH, int $thnH, float $gLon, float $gLat, float $elev, float $pres, float $temp, float $tmZn): ?SolarEclipseLocalResult
-    {
+    public function solarEclipseLocal(
+        int $blnH,
+        int $thnH,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        float $pres,
+        float $temp,
+        float $tmZn
+    ): ?SolarEclipseLocalResult {
         // CATATAN: parameter tmZn tidak dipakai di Dart.
         // 🔴 CEK DULU APAKAH ADA GERHANA
         $bessel = $this->sBesselian($blnH, $thnH);
@@ -367,14 +395,20 @@ class SolarEclipseService
             $S = 0.99664719 * sin($pi) + ($elev / 6378140) * sin($this->mf->rad($gLat));
             $C = cos($pi) + ($elev / 6378140) * cos($this->mf->rad($gLat));
 
-            $xMx = $x[0] + $x[1] * $tMx + $x[2] * $tMx * $tMx + $x[3] * $tMx * $tMx * $tMx + $x[4] * $tMx * $tMx * $tMx * $tMx;
-            $yMx = $y[0] + $y[1] * $tMx + $y[2] * $tMx * $tMx + $y[3] * $tMx * $tMx * $tMx + $y[4] * $tMx * $tMx * $tMx * $tMx;
-            $dMx = $d[0] + $d[1] * $tMx + $d[2] * $tMx * $tMx + $d[3] * $tMx * $tMx * $tMx + $d[4] * $tMx * $tMx * $tMx * $tMx;
+            $xMx = $x[0] + $x[1] * $tMx + $x[2] * $tMx * $tMx + $x[3] * $tMx * $tMx * $tMx + $x[4] * $tMx * $tMx * $tMx
+                * $tMx;
+            $yMx = $y[0] + $y[1] * $tMx + $y[2] * $tMx * $tMx + $y[3] * $tMx * $tMx * $tMx + $y[4] * $tMx * $tMx * $tMx
+                * $tMx;
+            $dMx = $d[0] + $d[1] * $tMx + $d[2] * $tMx * $tMx + $d[3] * $tMx * $tMx * $tMx + $d[4] * $tMx * $tMx * $tMx
+                * $tMx;
 
-            $muMx = $mu[0] + $mu[1] * $tMx + $mu[2] * $tMx * $tMx + $mu[3] * $tMx * $tMx * $tMx + $mu[4] * $tMx * $tMx * $tMx * $tMx;
+            $muMx = $mu[0] + $mu[1] * $tMx + $mu[2] * $tMx * $tMx + $mu[3] * $tMx * $tMx * $tMx + $mu[4] * $tMx * $tMx
+                * $tMx * $tMx;
 
-            $l1Mx = $l1[0] + $l1[1] * $tMx + $l1[2] * $tMx * $tMx + $l1[3] * $tMx * $tMx * $tMx + $l1[4] * $tMx * $tMx * $tMx * $tMx;
-            $l2Mx = $l2[0] + $l2[1] * $tMx + $l2[2] * $tMx * $tMx + $l2[3] * $tMx * $tMx * $tMx + $l2[4] * $tMx * $tMx * $tMx * $tMx;
+            $l1Mx = $l1[0] + $l1[1] * $tMx + $l1[2] * $tMx * $tMx + $l1[3] * $tMx * $tMx * $tMx + $l1[4] * $tMx * $tMx
+                * $tMx * $tMx;
+            $l2Mx = $l2[0] + $l2[1] * $tMx + $l2[2] * $tMx * $tMx + $l2[3] * $tMx * $tMx * $tMx + $l2[4] * $tMx * $tMx
+                * $tMx * $tMx;
 
             $xpMx = $x[1] + 2 * $x[2] * $tMx + 3 * $x[3] * $tMx * $tMx + 4 * $x[4] * $tMx * $tMx * $tMx;
             $ypMx = $y[1] + 2 * $y[2] * $tMx + 3 * $y[3] * $tMx * $tMx + 4 * $y[4] * $tMx * $tMx * $tMx;
@@ -520,15 +554,20 @@ class SolarEclipseService
             $s = 0.99664719 * sin($pi) + ($elev / 6378140) * sin($this->mf->rad($gLat));
             $c = cos($pi) + ($elev / 6378140) * cos($this->mf->rad($gLat));
 
-            $xU1 = $x[0] + $x[1] * $tU1 + $x[2] * $tU1 * $tU1 + $x[3] * $tU1 * $tU1 * $tU1 + $x[4] * $tU1 * $tU1 * $tU1 * $tU1;
+            $xU1 = $x[0] + $x[1] * $tU1 + $x[2] * $tU1 * $tU1 + $x[3] * $tU1 * $tU1 * $tU1 + $x[4] * $tU1 * $tU1 * $tU1
+                * $tU1;
 
-            $yU1 = $y[0] + $y[1] * $tU1 + $y[2] * $tU1 * $tU1 + $y[3] * $tU1 * $tU1 * $tU1 + $y[4] * $tU1 * $tU1 * $tU1 * $tU1;
+            $yU1 = $y[0] + $y[1] * $tU1 + $y[2] * $tU1 * $tU1 + $y[3] * $tU1 * $tU1 * $tU1 + $y[4] * $tU1 * $tU1 * $tU1
+                * $tU1;
 
-            $dU1 = $d[0] + $d[1] * $tU1 + $d[2] * $tU1 * $tU1 + $d[3] * $tU1 * $tU1 * $tU1 + $d[4] * $tU1 * $tU1 * $tU1 * $tU1;
+            $dU1 = $d[0] + $d[1] * $tU1 + $d[2] * $tU1 * $tU1 + $d[3] * $tU1 * $tU1 * $tU1 + $d[4] * $tU1 * $tU1 * $tU1
+                * $tU1;
 
-            $muU1 = $mu[0] + $mu[1] * $tU1 + $mu[2] * $tU1 * $tU1 + $mu[3] * $tU1 * $tU1 * $tU1 + $mu[4] * $tU1 * $tU1 * $tU1 * $tU1;
+            $muU1 = $mu[0] + $mu[1] * $tU1 + $mu[2] * $tU1 * $tU1 + $mu[3] * $tU1 * $tU1 * $tU1 + $mu[4] * $tU1 * $tU1
+                * $tU1 * $tU1;
 
-            $l1U1 = $l1[0] + $l1[1] * $tU1 + $l1[2] * $tU1 * $tU1 + $l1[3] * $tU1 * $tU1 * $tU1 + $l1[4] * $tU1 * $tU1 * $tU1 * $tU1;
+            $l1U1 = $l1[0] + $l1[1] * $tU1 + $l1[2] * $tU1 * $tU1 + $l1[3] * $tU1 * $tU1 * $tU1 + $l1[4] * $tU1 * $tU1
+                * $tU1 * $tU1;
 
             // l2U1 =
             //     l2[0] +
@@ -605,15 +644,20 @@ class SolarEclipseService
             $s = 0.99664719 * sin($pi) + ($elev / 6378140) * sin($this->mf->rad($gLat));
             $c = cos($pi) + ($elev / 6378140) * cos($this->mf->rad($gLat));
 
-            $xU4 = $x[0] + $x[1] * $tU4 + $x[2] * $tU4 * $tU4 + $x[3] * $tU4 * $tU4 * $tU4 + $x[4] * $tU4 * $tU4 * $tU4 * $tU4;
+            $xU4 = $x[0] + $x[1] * $tU4 + $x[2] * $tU4 * $tU4 + $x[3] * $tU4 * $tU4 * $tU4 + $x[4] * $tU4 * $tU4 * $tU4
+                * $tU4;
 
-            $yU4 = $y[0] + $y[1] * $tU4 + $y[2] * $tU4 * $tU4 + $y[3] * $tU4 * $tU4 * $tU4 + $y[4] * $tU4 * $tU4 * $tU4 * $tU4;
+            $yU4 = $y[0] + $y[1] * $tU4 + $y[2] * $tU4 * $tU4 + $y[3] * $tU4 * $tU4 * $tU4 + $y[4] * $tU4 * $tU4 * $tU4
+                * $tU4;
 
-            $dU4 = $d[0] + $d[1] * $tU4 + $d[2] * $tU4 * $tU4 + $d[3] * $tU4 * $tU4 * $tU4 + $d[4] * $tU4 * $tU4 * $tU4 * $tU4;
+            $dU4 = $d[0] + $d[1] * $tU4 + $d[2] * $tU4 * $tU4 + $d[3] * $tU4 * $tU4 * $tU4 + $d[4] * $tU4 * $tU4 * $tU4
+                * $tU4;
 
-            $muU4 = $mu[0] + $mu[1] * $tU4 + $mu[2] * $tU4 * $tU4 + $mu[3] * $tU4 * $tU4 * $tU4 + $mu[4] * $tU4 * $tU4 * $tU4 * $tU4;
+            $muU4 = $mu[0] + $mu[1] * $tU4 + $mu[2] * $tU4 * $tU4 + $mu[3] * $tU4 * $tU4 * $tU4 + $mu[4] * $tU4 * $tU4
+                * $tU4 * $tU4;
 
-            $l1U4 = $l1[0] + $l1[1] * $tU4 + $l1[2] * $tU4 * $tU4 + $l1[3] * $tU4 * $tU4 * $tU4 + $l1[4] * $tU4 * $tU4 * $tU4 * $tU4;
+            $l1U4 = $l1[0] + $l1[1] * $tU4 + $l1[2] * $tU4 * $tU4 + $l1[3] * $tU4 * $tU4 * $tU4 + $l1[4] * $tU4 * $tU4
+                * $tU4 * $tU4;
 
             // l2U4 =
             //     l2[0] +
@@ -672,12 +716,30 @@ class SolarEclipseService
         // Hisab Altitude tiap kontak
         $altU1 = $this->sn->sunTopocentricAltitude($jdSolarU1, 0.0, $gLon, $gLat, $elev, $pres, $temp, 'htc');
 
-        $altU2 = ($jdSolarU2 !== null ? $this->sn->sunTopocentricAltitude($jdSolarU2, 0.0, $gLon, $gLat, $elev, $pres, $temp, 'htc')
+        $altU2 = ($jdSolarU2 !== null ? $this->sn->sunTopocentricAltitude(
+            $jdSolarU2,
+            0.0,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htc'
+        )
             : null);
 
         $altMx = $this->sn->sunTopocentricAltitude($jdSolarMx, 0.0, $gLon, $gLat, $elev, $pres, $temp, 'htc');
 
-        $altU3 = ($jdSolarU3 !== null ? $this->sn->sunTopocentricAltitude($jdSolarU3, 0.0, $gLon, $gLat, $elev, $pres, $temp, 'htc')
+        $altU3 = ($jdSolarU3 !== null ? $this->sn->sunTopocentricAltitude(
+            $jdSolarU3,
+            0.0,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htc'
+        )
             : null);
 
         $altU4 = $this->sn->sunTopocentricAltitude($jdSolarU4, 0.0, $gLon, $gLat, $elev, $pres, $temp, 'htc');
@@ -787,13 +849,17 @@ class SolarEclipseService
         $tMx += $tuMx;
 
         for ($i = 1; $i <= 7; $i++) {
-            $xMx = $x[0] + $x[1] * $tMx + $x[2] * $tMx * $tMx + $x[3] * $tMx * $tMx * $tMx + $x[4] * $tMx * $tMx * $tMx * $tMx;
+            $xMx = $x[0] + $x[1] * $tMx + $x[2] * $tMx * $tMx + $x[3] * $tMx * $tMx * $tMx + $x[4] * $tMx * $tMx * $tMx
+                * $tMx;
 
-            $yMx = $y[0] + $y[1] * $tMx + $y[2] * $tMx * $tMx + $y[3] * $tMx * $tMx * $tMx + $y[4] * $tMx * $tMx * $tMx * $tMx;
+            $yMx = $y[0] + $y[1] * $tMx + $y[2] * $tMx * $tMx + $y[3] * $tMx * $tMx * $tMx + $y[4] * $tMx * $tMx * $tMx
+                * $tMx;
 
-            $dMx = $d[0] + $d[1] * $tMx + $d[2] * $tMx * $tMx + $d[3] * $tMx * $tMx * $tMx + $d[4] * $tMx * $tMx * $tMx * $tMx;
+            $dMx = $d[0] + $d[1] * $tMx + $d[2] * $tMx * $tMx + $d[3] * $tMx * $tMx * $tMx + $d[4] * $tMx * $tMx * $tMx
+                * $tMx;
 
-            $muMx = $mu[0] + $mu[1] * $tMx + $mu[2] * $tMx * $tMx + $mu[3] * $tMx * $tMx * $tMx + $mu[4] * $tMx * $tMx * $tMx * $tMx;
+            $muMx = $mu[0] + $mu[1] * $tMx + $mu[2] * $tMx * $tMx + $mu[3] * $tMx * $tMx * $tMx + $mu[4] * $tMx * $tMx
+                * $tMx * $tMx;
 
             $xpMx = $x[1] + 2 * $x[2] * $tMx + 3 * $x[3] * $tMx * $tMx + 4 * $x[4] * $tMx * $tMx * $tMx;
 
@@ -817,9 +883,11 @@ class SolarEclipseService
         // ==========================
 
         // CATATAN: l1/l2 saat puncak dievaluasi pada tuMx (koreksi iterasi terakhir, ≈ 0), bukan tMx — sesuai Dart.
-        $l1Mx = $l1[0] + $l1[1] * $tuMx + $l1[2] * $tuMx * $tuMx + $l1[3] * $tuMx * $tuMx * $tuMx + $l1[4] * $tuMx * $tuMx * $tuMx * $tuMx;
+        $l1Mx = $l1[0] + $l1[1] * $tuMx + $l1[2] * $tuMx * $tuMx + $l1[3] * $tuMx * $tuMx * $tuMx + $l1[4] * $tuMx
+            * $tuMx * $tuMx * $tuMx;
 
-        $l2Mx = $l2[0] + $l2[1] * $tuMx + $l2[2] * $tuMx * $tuMx + $l2[3] * $tuMx * $tuMx * $tuMx + $l2[4] * $tuMx * $tuMx * $tuMx * $tuMx;
+        $l2Mx = $l2[0] + $l2[1] * $tuMx + $l2[2] * $tuMx * $tuMx + $l2[3] * $tuMx * $tuMx * $tuMx + $l2[4] * $tuMx
+            * $tuMx * $tuMx * $tuMx;
 
         $jse = null;
 
@@ -831,7 +899,8 @@ class SolarEclipseService
             } else {
                 $jse = 'Sentral Hybrid';
             }
-            // CATATAN: msMx tepat 0.9972 jatuh ke cabang "Tidak ada gerhana"; cabang terakhir di bawah bisa memberi jenis ""
+            // CATATAN: msMx tepat 0.9972 jatuh ke cabang "Tidak ada gerhana"; cabang terakhir di bawah bisa memberi
+            // jenis ""
             // CATATAN: namun tetap `ada: true` bila magnitudo > 0 — sesuai Dart.
         } elseif ($msMx > 0.9972) {
             if ($l2Mx < 0 && $msMx < (abs($l2Mx) + 0.9972)) {
@@ -902,10 +971,12 @@ class SolarEclipseService
         // Azimuth & Altitude puncak gerhana
         // ==========================
 
-        $altMx = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piMx)) * sin($this->mf->rad($dMx)) + cos($this->mf->rad($piMx))
+        $altMx = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piMx)) * sin($this->mf->rad($dMx))
+            + cos($this->mf->rad($piMx))
             * cos($this->mf->rad($dMx)) * cos($this->mf->rad($haMx))));
 
-        $azmMx = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haMx)), cos($this->mf->rad($haMx)) * sin($this->mf->rad($piMx))
+        $azmMx = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haMx)), cos($this->mf->rad($haMx))
+            * sin($this->mf->rad($piMx))
             - tan($this->mf->rad($dMx)) * cos($this->mf->rad($piMx)))) + 180, 360.0);
 
         // ==========================
@@ -1059,21 +1130,27 @@ class SolarEclipseService
             $tP1 += $tuP1;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP1 = $x[0] + $x[1] * $tP1 + $x[2] * $tP1 * $tP1 + $x[3] * $tP1 * $tP1 * $tP1 + $x[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $xP1 = $x[0] + $x[1] * $tP1 + $x[2] * $tP1 * $tP1 + $x[3] * $tP1 * $tP1 * $tP1 + $x[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $yP1 = $y[0] + $y[1] * $tP1 + $y[2] * $tP1 * $tP1 + $y[3] * $tP1 * $tP1 * $tP1 + $y[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $yP1 = $y[0] + $y[1] * $tP1 + $y[2] * $tP1 * $tP1 + $y[3] * $tP1 * $tP1 * $tP1 + $y[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $dP1 = $d[0] + $d[1] * $tP1 + $d[2] * $tP1 * $tP1 + $d[3] * $tP1 * $tP1 * $tP1 + $d[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $dP1 = $d[0] + $d[1] * $tP1 + $d[2] * $tP1 * $tP1 + $d[3] * $tP1 * $tP1 * $tP1 + $d[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $muP1 = $mu[0] + $mu[1] * $tP1 + $mu[2] * $tP1 * $tP1 + $mu[3] * $tP1 * $tP1 * $tP1 + $mu[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $muP1 = $mu[0] + $mu[1] * $tP1 + $mu[2] * $tP1 * $tP1 + $mu[3] * $tP1 * $tP1 * $tP1 + $mu[4] * $tP1
+                    * $tP1 * $tP1 * $tP1;
 
                 $xpP1 = $x[1] + 2 * $x[2] * $tP1 + 3 * $x[3] * $tP1 * $tP1 + 4 * $x[4] * $tP1 * $tP1 * $tP1;
 
                 $ypP1 = $y[1] + 2 * $y[2] * $tP1 + 3 * $y[3] * $tP1 * $tP1 + 4 * $y[4] * $tP1 * $tP1 * $tP1;
 
-                $l1P1 = $l1[0] + $l1[1] * $tP1 + $l1[2] * $tP1 * $tP1 + $l1[3] * $tP1 * $tP1 * $tP1 + $l1[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $l1P1 = $l1[0] + $l1[1] * $tP1 + $l1[2] * $tP1 * $tP1 + $l1[3] * $tP1 * $tP1 * $tP1 + $l1[4] * $tP1
+                    * $tP1 * $tP1 * $tP1;
 
-                $omP1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP1)) * cos($this->mf->rad($dP1))));
+                $omP1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP1))
+                    * cos($this->mf->rad($dP1))));
 
                 $msP1 = SafeMath::sqrt($xP1 * $xP1 + $yP1 * $yP1);
 
@@ -1086,7 +1163,8 @@ class SolarEclipseService
 
                 $psP1 = SafeMath::asin(SafeMath::safeDiv(($xP1 * $ypP1 - $xpP1 * $yP1), ($nsP1 * ($l1P1 + $roP1))));
 
-                $tuP1 = SafeMath::safeDiv(($l1P1 + $roP1), $nsP1) * -cos($psP1) - SafeMath::safeDiv(($xP1 * $xpP1 + $yP1 * $ypP1), ($nsP1
+                $tuP1 = SafeMath::safeDiv(($l1P1 + $roP1), $nsP1) * -cos($psP1) - SafeMath::safeDiv(($xP1 * $xpP1
+                    + $yP1 * $ypP1), ($nsP1
                     * $nsP1));
 
                 $tP1 = $tP1 + $tuP1;
@@ -1096,9 +1174,11 @@ class SolarEclipseService
             $p1UT = $this->mf->mod($p1TD - $dt / 3600.0, 24.0);
 
             // Koordinat saat kontak P1
-            $d1P1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP1)), (cos($this->mf->rad($dP1)) * $ba))));
+            $d1P1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP1)), (cos($this->mf->rad($dP1))
+                * $ba))));
 
-            $rhP1 = SafeMath::sqrt(sin($this->mf->rad($dP1)) * sin($this->mf->rad($dP1)) + (cos($this->mf->rad($dP1)) * $ba)
+            $rhP1 = SafeMath::sqrt(sin($this->mf->rad($dP1)) * sin($this->mf->rad($dP1)) + (cos($this->mf->rad($dP1))
+                * $ba)
                 * (cos($this->mf->rad($dP1)) * $ba));
 
             $yIP1 = SafeMath::safeDiv($yP1, $rhP1);
@@ -1128,7 +1208,8 @@ class SolarEclipseService
             }
 
             // Azimuth dan Altitude
-            $altP1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP1)) * sin($this->mf->rad($dP1)) + cos($this->mf->rad($piP1))
+            $altP1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP1)) * sin($this->mf->rad($dP1))
+                + cos($this->mf->rad($piP1))
                 * cos($this->mf->rad($dP1)) * cos($this->mf->rad($haP1))));
 
             $azmP1 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP1)), cos($this->mf->rad($haP1))
@@ -1163,21 +1244,27 @@ class SolarEclipseService
             $tP4 += $tuP4;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP4 = $x[0] + $x[1] * $tP4 + $x[2] * $tP4 * $tP4 + $x[3] * $tP4 * $tP4 * $tP4 + $x[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $xP4 = $x[0] + $x[1] * $tP4 + $x[2] * $tP4 * $tP4 + $x[3] * $tP4 * $tP4 * $tP4 + $x[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $yP4 = $y[0] + $y[1] * $tP4 + $y[2] * $tP4 * $tP4 + $y[3] * $tP4 * $tP4 * $tP4 + $y[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $yP4 = $y[0] + $y[1] * $tP4 + $y[2] * $tP4 * $tP4 + $y[3] * $tP4 * $tP4 * $tP4 + $y[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $dP4 = $d[0] + $d[1] * $tP4 + $d[2] * $tP4 * $tP4 + $d[3] * $tP4 * $tP4 * $tP4 + $d[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $dP4 = $d[0] + $d[1] * $tP4 + $d[2] * $tP4 * $tP4 + $d[3] * $tP4 * $tP4 * $tP4 + $d[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $muP4 = $mu[0] + $mu[1] * $tP4 + $mu[2] * $tP4 * $tP4 + $mu[3] * $tP4 * $tP4 * $tP4 + $mu[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $muP4 = $mu[0] + $mu[1] * $tP4 + $mu[2] * $tP4 * $tP4 + $mu[3] * $tP4 * $tP4 * $tP4 + $mu[4] * $tP4
+                    * $tP4 * $tP4 * $tP4;
 
                 $xpP4 = $x[1] + 2 * $x[2] * $tP4 + 3 * $x[3] * $tP4 * $tP4 + 4 * $x[4] * $tP4 * $tP4 * $tP4;
 
                 $ypP4 = $y[1] + 2 * $y[2] * $tP4 + 3 * $y[3] * $tP4 * $tP4 + 4 * $y[4] * $tP4 * $tP4 * $tP4;
 
-                $l1P4 = $l1[0] + $l1[1] * $tP4 + $l1[2] * $tP4 * $tP4 + $l1[3] * $tP4 * $tP4 * $tP4 + $l1[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $l1P4 = $l1[0] + $l1[1] * $tP4 + $l1[2] * $tP4 * $tP4 + $l1[3] * $tP4 * $tP4 * $tP4 + $l1[4] * $tP4
+                    * $tP4 * $tP4 * $tP4;
 
-                $omP4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP4)) * cos($this->mf->rad($dP4))));
+                $omP4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP4))
+                    * cos($this->mf->rad($dP4))));
 
                 $msP4 = SafeMath::sqrt($xP4 * $xP4 + $yP4 * $yP4);
 
@@ -1193,7 +1280,8 @@ class SolarEclipseService
 
                 $psP4 = SafeMath::asin(SafeMath::safeDiv(($xP4 * $ypP4 - $xpP4 * $yP4), ($nsP4 * ($l1P4 + $roP4))));
 
-                $tuP4 = SafeMath::safeDiv(($l1P4 + $roP4), $nsP4) * cos($psP4) - SafeMath::safeDiv(($xP4 * $xpP4 + $yP4 * $ypP4), ($nsP4
+                $tuP4 = SafeMath::safeDiv(($l1P4 + $roP4), $nsP4) * cos($psP4) - SafeMath::safeDiv(($xP4 * $xpP4 + $yP4
+                    * $ypP4), ($nsP4
                     * $nsP4));
 
                 $tP4 = $tP4 + $tuP4;
@@ -1204,9 +1292,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak P4
 
-            $d1P4 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP4)), (cos($this->mf->rad($dP4)) * $ba))));
+            $d1P4 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP4)), (cos($this->mf->rad($dP4))
+                * $ba))));
 
-            $rhP4 = SafeMath::sqrt(sin($this->mf->rad($dP4)) * sin($this->mf->rad($dP4)) + (cos($this->mf->rad($dP4)) * $ba)
+            $rhP4 = SafeMath::sqrt(sin($this->mf->rad($dP4)) * sin($this->mf->rad($dP4)) + (cos($this->mf->rad($dP4))
+                * $ba)
                 * (cos($this->mf->rad($dP4)) * $ba));
 
             $yIP4 = SafeMath::safeDiv($yP4, $rhP4);
@@ -1238,7 +1328,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak P4
 
-            $altP4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP4)) * sin($this->mf->rad($dP4)) + cos($this->mf->rad($piP4))
+            $altP4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP4)) * sin($this->mf->rad($dP4))
+                + cos($this->mf->rad($piP4))
                 * cos($this->mf->rad($dP4)) * cos($this->mf->rad($haP4))));
 
             $azmP4 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP4)), cos($this->mf->rad($haP4))
@@ -1276,21 +1367,27 @@ class SolarEclipseService
             $tP2 += $tuP2;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP2 = $x[0] + $x[1] * $tP2 + $x[2] * $tP2 * $tP2 + $x[3] * $tP2 * $tP2 * $tP2 + $x[4] * $tP2 * $tP2 * $tP2 * $tP2;
+                $xP2 = $x[0] + $x[1] * $tP2 + $x[2] * $tP2 * $tP2 + $x[3] * $tP2 * $tP2 * $tP2 + $x[4] * $tP2 * $tP2
+                    * $tP2 * $tP2;
 
-                $yP2 = $y[0] + $y[1] * $tP2 + $y[2] * $tP2 * $tP2 + $y[3] * $tP2 * $tP2 * $tP2 + $y[4] * $tP2 * $tP2 * $tP2 * $tP2;
+                $yP2 = $y[0] + $y[1] * $tP2 + $y[2] * $tP2 * $tP2 + $y[3] * $tP2 * $tP2 * $tP2 + $y[4] * $tP2 * $tP2
+                    * $tP2 * $tP2;
 
-                $dP2 = $d[0] + $d[1] * $tP2 + $d[2] * $tP2 * $tP2 + $d[3] * $tP2 * $tP2 * $tP2 + $d[4] * $tP2 * $tP2 * $tP2 * $tP2;
+                $dP2 = $d[0] + $d[1] * $tP2 + $d[2] * $tP2 * $tP2 + $d[3] * $tP2 * $tP2 * $tP2 + $d[4] * $tP2 * $tP2
+                    * $tP2 * $tP2;
 
-                $muP2 = $mu[0] + $mu[1] * $tP2 + $mu[2] * $tP2 * $tP2 + $mu[3] * $tP2 * $tP2 * $tP2 + $mu[4] * $tP2 * $tP2 * $tP2 * $tP2;
+                $muP2 = $mu[0] + $mu[1] * $tP2 + $mu[2] * $tP2 * $tP2 + $mu[3] * $tP2 * $tP2 * $tP2 + $mu[4] * $tP2
+                    * $tP2 * $tP2 * $tP2;
 
                 $xpP2 = $x[1] + 2 * $x[2] * $tP2 + 3 * $x[3] * $tP2 * $tP2 + 4 * $x[4] * $tP2 * $tP2 * $tP2;
 
                 $ypP2 = $y[1] + 2 * $y[2] * $tP2 + 3 * $y[3] * $tP2 * $tP2 + 4 * $y[4] * $tP2 * $tP2 * $tP2;
 
-                $l1P2 = $l1[0] + $l1[1] * $tP2 + $l1[2] * $tP2 * $tP2 + $l1[3] * $tP2 * $tP2 * $tP2 + $l1[4] * $tP2 * $tP2 * $tP2 * $tP2;
+                $l1P2 = $l1[0] + $l1[1] * $tP2 + $l1[2] * $tP2 * $tP2 + $l1[3] * $tP2 * $tP2 * $tP2 + $l1[4] * $tP2
+                    * $tP2 * $tP2 * $tP2;
 
-                $omP2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP2)) * cos($this->mf->rad($dP2))));
+                $omP2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP2))
+                    * cos($this->mf->rad($dP2))));
 
                 $msP2 = SafeMath::sqrt($xP2 * $xP2 + $yP2 * $yP2);
 
@@ -1306,7 +1403,8 @@ class SolarEclipseService
 
                 $psP2 = SafeMath::asin(SafeMath::safeDiv(($xP2 * $ypP2 - $xpP2 * $yP2), ($nsP2 * ($l1P2 - $roP2))));
 
-                $tuP2 = (SafeMath::safeDiv(($roP2 - $l1P2), $nsP2)) * -cos($psP2) - SafeMath::safeDiv(($xP2 * $xpP2 + $yP2 * $ypP2), ($nsP2
+                $tuP2 = (SafeMath::safeDiv(($roP2 - $l1P2), $nsP2)) * -cos($psP2) - SafeMath::safeDiv(($xP2 * $xpP2
+                    + $yP2 * $ypP2), ($nsP2
                     * $nsP2));
 
                 $tP2 = $tP2 + $tuP2;
@@ -1318,9 +1416,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak P2
 
-            $d1P2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP2)), (cos($this->mf->rad($dP2)) * $ba))));
+            $d1P2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP2)), (cos($this->mf->rad($dP2))
+                * $ba))));
 
-            $rhP2 = SafeMath::sqrt(sin($this->mf->rad($dP2)) * sin($this->mf->rad($dP2)) + (cos($this->mf->rad($dP2)) * $ba)
+            $rhP2 = SafeMath::sqrt(sin($this->mf->rad($dP2)) * sin($this->mf->rad($dP2)) + (cos($this->mf->rad($dP2))
+                * $ba)
                 * (cos($this->mf->rad($dP2)) * $ba));
 
             $yIP2 = SafeMath::safeDiv($yP2, $rhP2);
@@ -1351,7 +1451,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak P2
 
-            $altP2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP2)) * sin($this->mf->rad($dP2)) + cos($this->mf->rad($piP2))
+            $altP2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP2)) * sin($this->mf->rad($dP2))
+                + cos($this->mf->rad($piP2))
                 * cos($this->mf->rad($dP2)) * cos($this->mf->rad($haP2))));
 
             $azmP2 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP2)), cos($this->mf->rad($haP2))
@@ -1389,21 +1490,27 @@ class SolarEclipseService
             $tP3 += $tuP3;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP3 = $x[0] + $x[1] * $tP3 + $x[2] * $tP3 * $tP3 + $x[3] * $tP3 * $tP3 * $tP3 + $x[4] * $tP3 * $tP3 * $tP3 * $tP3;
+                $xP3 = $x[0] + $x[1] * $tP3 + $x[2] * $tP3 * $tP3 + $x[3] * $tP3 * $tP3 * $tP3 + $x[4] * $tP3 * $tP3
+                    * $tP3 * $tP3;
 
-                $yP3 = $y[0] + $y[1] * $tP3 + $y[2] * $tP3 * $tP3 + $y[3] * $tP3 * $tP3 * $tP3 + $y[4] * $tP3 * $tP3 * $tP3 * $tP3;
+                $yP3 = $y[0] + $y[1] * $tP3 + $y[2] * $tP3 * $tP3 + $y[3] * $tP3 * $tP3 * $tP3 + $y[4] * $tP3 * $tP3
+                    * $tP3 * $tP3;
 
-                $dP3 = $d[0] + $d[1] * $tP3 + $d[2] * $tP3 * $tP3 + $d[3] * $tP3 * $tP3 * $tP3 + $d[4] * $tP3 * $tP3 * $tP3 * $tP3;
+                $dP3 = $d[0] + $d[1] * $tP3 + $d[2] * $tP3 * $tP3 + $d[3] * $tP3 * $tP3 * $tP3 + $d[4] * $tP3 * $tP3
+                    * $tP3 * $tP3;
 
-                $muP3 = $mu[0] + $mu[1] * $tP3 + $mu[2] * $tP3 * $tP3 + $mu[3] * $tP3 * $tP3 * $tP3 + $mu[4] * $tP3 * $tP3 * $tP3 * $tP3;
+                $muP3 = $mu[0] + $mu[1] * $tP3 + $mu[2] * $tP3 * $tP3 + $mu[3] * $tP3 * $tP3 * $tP3 + $mu[4] * $tP3
+                    * $tP3 * $tP3 * $tP3;
 
                 $xpP3 = $x[1] + 2 * $x[2] * $tP3 + 3 * $x[3] * $tP3 * $tP3 + 4 * $x[4] * $tP3 * $tP3 * $tP3;
 
                 $ypP3 = $y[1] + 2 * $y[2] * $tP3 + 3 * $y[3] * $tP3 * $tP3 + 4 * $y[4] * $tP3 * $tP3 * $tP3;
 
-                $l1P3 = $l1[0] + $l1[1] * $tP3 + $l1[2] * $tP3 * $tP3 + $l1[3] * $tP3 * $tP3 * $tP3 + $l1[4] * $tP3 * $tP3 * $tP3 * $tP3;
+                $l1P3 = $l1[0] + $l1[1] * $tP3 + $l1[2] * $tP3 * $tP3 + $l1[3] * $tP3 * $tP3 * $tP3 + $l1[4] * $tP3
+                    * $tP3 * $tP3 * $tP3;
 
-                $omP3 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP3)) * cos($this->mf->rad($dP3))));
+                $omP3 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP3))
+                    * cos($this->mf->rad($dP3))));
 
                 $msP3 = SafeMath::sqrt($xP3 * $xP3 + $yP3 * $yP3);
 
@@ -1417,7 +1524,8 @@ class SolarEclipseService
 
                 $psP3 = SafeMath::asin(SafeMath::safeDiv(($xP3 * $ypP3 - $xpP3 * $yP3), ($nsP3 * ($l1P3 - $roP3))));
 
-                $tuP3 = SafeMath::safeDiv(($roP3 - $l1P3), $nsP3) * cos($psP3) - SafeMath::safeDiv(($xP3 * $xpP3 + $yP3 * $ypP3), ($nsP3
+                $tuP3 = SafeMath::safeDiv(($roP3 - $l1P3), $nsP3) * cos($psP3) - SafeMath::safeDiv(($xP3 * $xpP3 + $yP3
+                    * $ypP3), ($nsP3
                     * $nsP3));
 
                 $tP3 = $tP3 + $tuP3;
@@ -1434,9 +1542,11 @@ class SolarEclipseService
             // Koordinat saat kontak P3
             // ===============================
 
-            $d1P3 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP3)), (cos($this->mf->rad($dP3)) * $ba))));
+            $d1P3 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP3)), (cos($this->mf->rad($dP3))
+                * $ba))));
 
-            $rhP3 = SafeMath::sqrt(sin($this->mf->rad($dP3)) * sin($this->mf->rad($dP3)) + (cos($this->mf->rad($dP3)) * $ba)
+            $rhP3 = SafeMath::sqrt(sin($this->mf->rad($dP3)) * sin($this->mf->rad($dP3)) + (cos($this->mf->rad($dP3))
+                * $ba)
                 * (cos($this->mf->rad($dP3)) * $ba));
 
             $yIP3 = SafeMath::safeDiv($yP3, $rhP3);
@@ -1468,7 +1578,8 @@ class SolarEclipseService
             // Azimuth & Altitude P3
             // ===============================
 
-            $altP3 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP3)) * sin($this->mf->rad($dP3)) + cos($this->mf->rad($piP3))
+            $altP3 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP3)) * sin($this->mf->rad($dP3))
+                + cos($this->mf->rad($piP3))
                 * cos($this->mf->rad($dP3)) * cos($this->mf->rad($haP3))));
 
             $azmP3 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP3)), cos($this->mf->rad($haP3))
@@ -1508,18 +1619,24 @@ class SolarEclipseService
             $tU1 += $tuU1;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xU1 = $x[0] + $x[1] * $tU1 + $x[2] * $tU1 * $tU1 + $x[3] * $tU1 * $tU1 * $tU1 + $x[4] * $tU1 * $tU1 * $tU1 * $tU1;
-                $yU1 = $y[0] + $y[1] * $tU1 + $y[2] * $tU1 * $tU1 + $y[3] * $tU1 * $tU1 * $tU1 + $y[4] * $tU1 * $tU1 * $tU1 * $tU1;
-                $dU1 = $d[0] + $d[1] * $tU1 + $d[2] * $tU1 * $tU1 + $d[3] * $tU1 * $tU1 * $tU1 + $d[4] * $tU1 * $tU1 * $tU1 * $tU1;
-                $muU1 = $mu[0] + $mu[1] * $tU1 + $mu[2] * $tU1 * $tU1 + $mu[3] * $tU1 * $tU1 * $tU1 + $mu[4] * $tU1 * $tU1 * $tU1 * $tU1;
+                $xU1 = $x[0] + $x[1] * $tU1 + $x[2] * $tU1 * $tU1 + $x[3] * $tU1 * $tU1 * $tU1 + $x[4] * $tU1 * $tU1
+                    * $tU1 * $tU1;
+                $yU1 = $y[0] + $y[1] * $tU1 + $y[2] * $tU1 * $tU1 + $y[3] * $tU1 * $tU1 * $tU1 + $y[4] * $tU1 * $tU1
+                    * $tU1 * $tU1;
+                $dU1 = $d[0] + $d[1] * $tU1 + $d[2] * $tU1 * $tU1 + $d[3] * $tU1 * $tU1 * $tU1 + $d[4] * $tU1 * $tU1
+                    * $tU1 * $tU1;
+                $muU1 = $mu[0] + $mu[1] * $tU1 + $mu[2] * $tU1 * $tU1 + $mu[3] * $tU1 * $tU1 * $tU1 + $mu[4] * $tU1
+                    * $tU1 * $tU1 * $tU1;
 
                 $xpU1 = $x[1] + 2 * $x[2] * $tU1 + 3 * $x[3] * $tU1 * $tU1 + 4 * $x[4] * $tU1 * $tU1 * $tU1;
 
                 $ypU1 = $y[1] + 2 * $y[2] * $tU1 + 3 * $y[3] * $tU1 * $tU1 + 4 * $y[4] * $tU1 * $tU1 * $tU1;
 
-                $l2U1 = $l2[0] + $l2[1] * $tU1 + $l2[2] * $tU1 * $tU1 + $l2[3] * $tU1 * $tU1 * $tU1 + $l2[4] * $tU1 * $tU1 * $tU1 * $tU1;
+                $l2U1 = $l2[0] + $l2[1] * $tU1 + $l2[2] * $tU1 * $tU1 + $l2[3] * $tU1 * $tU1 * $tU1 + $l2[4] * $tU1
+                    * $tU1 * $tU1 * $tU1;
 
-                $omU1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU1)) * cos($this->mf->rad($dU1))));
+                $omU1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU1))
+                    * cos($this->mf->rad($dU1))));
                 $msU1 = SafeMath::sqrt($xU1 * $xU1 + $yU1 * $yU1);
 
                 $y1U1 = $yU1 * $omU1;
@@ -1557,9 +1674,11 @@ class SolarEclipseService
             // Koordinat saat kontak U1
             // ===============================
 
-            $d1U1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU1)), (cos($this->mf->rad($dU1)) * $ba))));
+            $d1U1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU1)), (cos($this->mf->rad($dU1))
+                * $ba))));
 
-            $rhU1 = SafeMath::sqrt(sin($this->mf->rad($dU1)) * sin($this->mf->rad($dU1)) + (cos($this->mf->rad($dU1)) * $ba)
+            $rhU1 = SafeMath::sqrt(sin($this->mf->rad($dU1)) * sin($this->mf->rad($dU1)) + (cos($this->mf->rad($dU1))
+                * $ba)
                 * (cos($this->mf->rad($dU1)) * $ba));
 
             $yIU1 = SafeMath::safeDiv($yU1, $rhU1);
@@ -1590,7 +1709,8 @@ class SolarEclipseService
             // Azimuth & Altitude U1
             // ===============================
 
-            $altU1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU1)) * sin($this->mf->rad($dU1)) + cos($this->mf->rad($piU1))
+            $altU1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU1)) * sin($this->mf->rad($dU1))
+                + cos($this->mf->rad($piU1))
                 * cos($this->mf->rad($dU1)) * cos($this->mf->rad($haU1))));
 
             $azmU1 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haU1)), cos($this->mf->rad($haU1))
@@ -1628,21 +1748,27 @@ class SolarEclipseService
             $tU2 += $tuU2;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xU2 = $x[0] + $x[1] * $tU2 + $x[2] * $tU2 * $tU2 + $x[3] * $tU2 * $tU2 * $tU2 + $x[4] * $tU2 * $tU2 * $tU2 * $tU2;
+                $xU2 = $x[0] + $x[1] * $tU2 + $x[2] * $tU2 * $tU2 + $x[3] * $tU2 * $tU2 * $tU2 + $x[4] * $tU2 * $tU2
+                    * $tU2 * $tU2;
 
-                $yU2 = $y[0] + $y[1] * $tU2 + $y[2] * $tU2 * $tU2 + $y[3] * $tU2 * $tU2 * $tU2 + $y[4] * $tU2 * $tU2 * $tU2 * $tU2;
+                $yU2 = $y[0] + $y[1] * $tU2 + $y[2] * $tU2 * $tU2 + $y[3] * $tU2 * $tU2 * $tU2 + $y[4] * $tU2 * $tU2
+                    * $tU2 * $tU2;
 
-                $dU2 = $d[0] + $d[1] * $tU2 + $d[2] * $tU2 * $tU2 + $d[3] * $tU2 * $tU2 * $tU2 + $d[4] * $tU2 * $tU2 * $tU2 * $tU2;
+                $dU2 = $d[0] + $d[1] * $tU2 + $d[2] * $tU2 * $tU2 + $d[3] * $tU2 * $tU2 * $tU2 + $d[4] * $tU2 * $tU2
+                    * $tU2 * $tU2;
 
-                $muU2 = $mu[0] + $mu[1] * $tU2 + $mu[2] * $tU2 * $tU2 + $mu[3] * $tU2 * $tU2 * $tU2 + $mu[4] * $tU2 * $tU2 * $tU2 * $tU2;
+                $muU2 = $mu[0] + $mu[1] * $tU2 + $mu[2] * $tU2 * $tU2 + $mu[3] * $tU2 * $tU2 * $tU2 + $mu[4] * $tU2
+                    * $tU2 * $tU2 * $tU2;
 
                 $xpU2 = $x[1] + 2 * $x[2] * $tU2 + 3 * $x[3] * $tU2 * $tU2 + 4 * $x[4] * $tU2 * $tU2 * $tU2;
 
                 $ypU2 = $y[1] + 2 * $y[2] * $tU2 + 3 * $y[3] * $tU2 * $tU2 + 4 * $y[4] * $tU2 * $tU2 * $tU2;
 
-                $l2U2 = $l2[0] + $l2[1] * $tU2 + $l2[2] * $tU2 * $tU2 + $l2[3] * $tU2 * $tU2 * $tU2 + $l2[4] * $tU2 * $tU2 * $tU2 * $tU2;
+                $l2U2 = $l2[0] + $l2[1] * $tU2 + $l2[2] * $tU2 * $tU2 + $l2[3] * $tU2 * $tU2 * $tU2 + $l2[4] * $tU2
+                    * $tU2 * $tU2 * $tU2;
 
-                $omU2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU2)) * cos($this->mf->rad($dU2))));
+                $omU2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU2))
+                    * cos($this->mf->rad($dU2))));
 
                 $msU2 = SafeMath::sqrt($xU2 * $xU2 + $yU2 * $yU2);
 
@@ -1679,9 +1805,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak U2
 
-            $d1U2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU2)), (cos($this->mf->rad($dU2)) * $ba))));
+            $d1U2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU2)), (cos($this->mf->rad($dU2))
+                * $ba))));
 
-            $rhU2 = SafeMath::sqrt(sin($this->mf->rad($dU2)) * sin($this->mf->rad($dU2)) + (cos($this->mf->rad($dU2)) * $ba)
+            $rhU2 = SafeMath::sqrt(sin($this->mf->rad($dU2)) * sin($this->mf->rad($dU2)) + (cos($this->mf->rad($dU2))
+                * $ba)
                 * (cos($this->mf->rad($dU2)) * $ba));
 
             $yIU2 = SafeMath::safeDiv($yU2, $rhU2);
@@ -1710,7 +1838,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak U2
 
-            $altU2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU2)) * sin($this->mf->rad($dU2)) + cos($this->mf->rad($piU2))
+            $altU2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU2)) * sin($this->mf->rad($dU2))
+                + cos($this->mf->rad($piU2))
                 * cos($this->mf->rad($dU2)) * cos($this->mf->rad($haU2))));
 
             $azmU2 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haU2)), cos($this->mf->rad($haU2))
@@ -1748,21 +1877,27 @@ class SolarEclipseService
             $tU3 += $tuU3;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xU3 = $x[0] + $x[1] * $tU3 + $x[2] * $tU3 * $tU3 + $x[3] * $tU3 * $tU3 * $tU3 + $x[4] * $tU3 * $tU3 * $tU3 * $tU3;
+                $xU3 = $x[0] + $x[1] * $tU3 + $x[2] * $tU3 * $tU3 + $x[3] * $tU3 * $tU3 * $tU3 + $x[4] * $tU3 * $tU3
+                    * $tU3 * $tU3;
 
-                $yU3 = $y[0] + $y[1] * $tU3 + $y[2] * $tU3 * $tU3 + $y[3] * $tU3 * $tU3 * $tU3 + $y[4] * $tU3 * $tU3 * $tU3 * $tU3;
+                $yU3 = $y[0] + $y[1] * $tU3 + $y[2] * $tU3 * $tU3 + $y[3] * $tU3 * $tU3 * $tU3 + $y[4] * $tU3 * $tU3
+                    * $tU3 * $tU3;
 
-                $dU3 = $d[0] + $d[1] * $tU3 + $d[2] * $tU3 * $tU3 + $d[3] * $tU3 * $tU3 * $tU3 + $d[4] * $tU3 * $tU3 * $tU3 * $tU3;
+                $dU3 = $d[0] + $d[1] * $tU3 + $d[2] * $tU3 * $tU3 + $d[3] * $tU3 * $tU3 * $tU3 + $d[4] * $tU3 * $tU3
+                    * $tU3 * $tU3;
 
-                $muU3 = $mu[0] + $mu[1] * $tU3 + $mu[2] * $tU3 * $tU3 + $mu[3] * $tU3 * $tU3 * $tU3 + $mu[4] * $tU3 * $tU3 * $tU3 * $tU3;
+                $muU3 = $mu[0] + $mu[1] * $tU3 + $mu[2] * $tU3 * $tU3 + $mu[3] * $tU3 * $tU3 * $tU3 + $mu[4] * $tU3
+                    * $tU3 * $tU3 * $tU3;
 
                 $xpU3 = $x[1] + 2 * $x[2] * $tU3 + 3 * $x[3] * $tU3 * $tU3 + 4 * $x[4] * $tU3 * $tU3 * $tU3;
 
                 $ypU3 = $y[1] + 2 * $y[2] * $tU3 + 3 * $y[3] * $tU3 * $tU3 + 4 * $y[4] * $tU3 * $tU3 * $tU3;
 
-                $l2U3 = $l2[0] + $l2[1] * $tU3 + $l2[2] * $tU3 * $tU3 + $l2[3] * $tU3 * $tU3 * $tU3 + $l2[4] * $tU3 * $tU3 * $tU3 * $tU3;
+                $l2U3 = $l2[0] + $l2[1] * $tU3 + $l2[2] * $tU3 * $tU3 + $l2[3] * $tU3 * $tU3 * $tU3 + $l2[4] * $tU3
+                    * $tU3 * $tU3 * $tU3;
 
-                $omU3 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU3)) * cos($this->mf->rad($dU3))));
+                $omU3 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU3))
+                    * cos($this->mf->rad($dU3))));
 
                 $msU3 = SafeMath::sqrt($xU3 * $xU3 + $yU3 * $yU3);
 
@@ -1799,9 +1934,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak U3
 
-            $d1U3 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU3)), (cos($this->mf->rad($dU3)) * $ba))));
+            $d1U3 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dU3)), (cos($this->mf->rad($dU3))
+                * $ba))));
 
-            $rhU3 = SafeMath::sqrt(sin($this->mf->rad($dU3)) * sin($this->mf->rad($dU3)) + (cos($this->mf->rad($dU3)) * $ba)
+            $rhU3 = SafeMath::sqrt(sin($this->mf->rad($dU3)) * sin($this->mf->rad($dU3)) + (cos($this->mf->rad($dU3))
+                * $ba)
                 * (cos($this->mf->rad($dU3)) * $ba));
 
             $yIU3 = SafeMath::safeDiv($yU3, $rhU3);
@@ -1830,7 +1967,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak U3
 
-            $altU3 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU3)) * sin($this->mf->rad($dU3)) + cos($this->mf->rad($piU3))
+            $altU3 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU3)) * sin($this->mf->rad($dU3))
+                + cos($this->mf->rad($piU3))
                 * cos($this->mf->rad($dU3)) * cos($this->mf->rad($haU3))));
 
             $azmU3 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haU3)), cos($this->mf->rad($haU3))
@@ -1868,21 +2006,27 @@ class SolarEclipseService
             $tU4 += $tuU4;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xU4 = $x[0] + $x[1] * $tU4 + $x[2] * $tU4 * $tU4 + $x[3] * $tU4 * $tU4 * $tU4 + $x[4] * $tU4 * $tU4 * $tU4 * $tU4;
+                $xU4 = $x[0] + $x[1] * $tU4 + $x[2] * $tU4 * $tU4 + $x[3] * $tU4 * $tU4 * $tU4 + $x[4] * $tU4 * $tU4
+                    * $tU4 * $tU4;
 
-                $yU4 = $y[0] + $y[1] * $tU4 + $y[2] * $tU4 * $tU4 + $y[3] * $tU4 * $tU4 * $tU4 + $y[4] * $tU4 * $tU4 * $tU4 * $tU4;
+                $yU4 = $y[0] + $y[1] * $tU4 + $y[2] * $tU4 * $tU4 + $y[3] * $tU4 * $tU4 * $tU4 + $y[4] * $tU4 * $tU4
+                    * $tU4 * $tU4;
 
-                $dU4 = $d[0] + $d[1] * $tU4 + $d[2] * $tU4 * $tU4 + $d[3] * $tU4 * $tU4 * $tU4 + $d[4] * $tU4 * $tU4 * $tU4 * $tU4;
+                $dU4 = $d[0] + $d[1] * $tU4 + $d[2] * $tU4 * $tU4 + $d[3] * $tU4 * $tU4 * $tU4 + $d[4] * $tU4 * $tU4
+                    * $tU4 * $tU4;
 
-                $muU4 = $mu[0] + $mu[1] * $tU4 + $mu[2] * $tU4 * $tU4 + $mu[3] * $tU4 * $tU4 * $tU4 + $mu[4] * $tU4 * $tU4 * $tU4 * $tU4;
+                $muU4 = $mu[0] + $mu[1] * $tU4 + $mu[2] * $tU4 * $tU4 + $mu[3] * $tU4 * $tU4 * $tU4 + $mu[4] * $tU4
+                    * $tU4 * $tU4 * $tU4;
 
                 $xpU4 = $x[1] + 2 * $x[2] * $tU4 + 3 * $x[3] * $tU4 * $tU4 + 4 * $x[4] * $tU4 * $tU4 * $tU4;
 
                 $ypU4 = $y[1] + 2 * $y[2] * $tU4 + 3 * $y[3] * $tU4 * $tU4 + 4 * $y[4] * $tU4 * $tU4 * $tU4;
 
-                $l2U4 = $l2[0] + $l2[1] * $tU4 + $l2[2] * $tU4 * $tU4 + $l2[3] * $tU4 * $tU4 * $tU4 + $l2[4] * $tU4 * $tU4 * $tU4 * $tU4;
+                $l2U4 = $l2[0] + $l2[1] * $tU4 + $l2[2] * $tU4 * $tU4 + $l2[3] * $tU4 * $tU4 * $tU4 + $l2[4] * $tU4
+                    * $tU4 * $tU4 * $tU4;
 
-                $omU4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU4)) * cos($this->mf->rad($dU4))));
+                $omU4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dU4))
+                    * cos($this->mf->rad($dU4))));
 
                 $msU4 = SafeMath::sqrt($xU4 * $xU4 + $yU4 * $yU4);
 
@@ -1919,9 +2063,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak U4
 
-            $d1U4 = $this->mf->deg(atan(SafeMath::safeDiv((sin($this->mf->rad($dU4))), (cos($this->mf->rad($dU4)) * $ba))));
+            $d1U4 = $this->mf->deg(atan(SafeMath::safeDiv((sin($this->mf->rad($dU4))), (cos($this->mf->rad($dU4))
+                * $ba))));
 
-            $rhU4 = SafeMath::sqrt(sin($this->mf->rad($dU4)) * sin($this->mf->rad($dU4)) + (cos($this->mf->rad($dU4)) * $ba)
+            $rhU4 = SafeMath::sqrt(sin($this->mf->rad($dU4)) * sin($this->mf->rad($dU4)) + (cos($this->mf->rad($dU4))
+                * $ba)
                 * (cos($this->mf->rad($dU4)) * $ba));
 
             $yIU4 = SafeMath::safeDiv($yU4, $rhU4);
@@ -1950,7 +2096,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak U4
 
-            $altU4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU4)) * sin($this->mf->rad($dU4)) + cos($this->mf->rad($piU4))
+            $altU4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piU4)) * sin($this->mf->rad($dU4))
+                + cos($this->mf->rad($piU4))
                 * cos($this->mf->rad($dU4)) * cos($this->mf->rad($haU4))));
 
             $azmU4 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haU4)), cos($this->mf->rad($haU4))
@@ -1986,19 +2133,24 @@ class SolarEclipseService
             $tC1 += $tuC1;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xC1 = $x[0] + $x[1] * $tC1 + $x[2] * $tC1 * $tC1 + $x[3] * $tC1 * $tC1 * $tC1 + $x[4] * $tC1 * $tC1 * $tC1 * $tC1;
+                $xC1 = $x[0] + $x[1] * $tC1 + $x[2] * $tC1 * $tC1 + $x[3] * $tC1 * $tC1 * $tC1 + $x[4] * $tC1 * $tC1
+                    * $tC1 * $tC1;
 
-                $yC1 = $y[0] + $y[1] * $tC1 + $y[2] * $tC1 * $tC1 + $y[3] * $tC1 * $tC1 * $tC1 + $y[4] * $tC1 * $tC1 * $tC1 * $tC1;
+                $yC1 = $y[0] + $y[1] * $tC1 + $y[2] * $tC1 * $tC1 + $y[3] * $tC1 * $tC1 * $tC1 + $y[4] * $tC1 * $tC1
+                    * $tC1 * $tC1;
 
-                $dC1 = $d[0] + $d[1] * $tC1 + $d[2] * $tC1 * $tC1 + $d[3] * $tC1 * $tC1 * $tC1 + $d[4] * $tC1 * $tC1 * $tC1 * $tC1;
+                $dC1 = $d[0] + $d[1] * $tC1 + $d[2] * $tC1 * $tC1 + $d[3] * $tC1 * $tC1 * $tC1 + $d[4] * $tC1 * $tC1
+                    * $tC1 * $tC1;
 
-                $muC1 = $mu[0] + $mu[1] * $tC1 + $mu[2] * $tC1 * $tC1 + $mu[3] * $tC1 * $tC1 * $tC1 + $mu[4] * $tC1 * $tC1 * $tC1 * $tC1;
+                $muC1 = $mu[0] + $mu[1] * $tC1 + $mu[2] * $tC1 * $tC1 + $mu[3] * $tC1 * $tC1 * $tC1 + $mu[4] * $tC1
+                    * $tC1 * $tC1 * $tC1;
 
                 $xpC1 = $x[1] + 2 * $x[2] * $tC1 + 3 * $x[3] * $tC1 * $tC1 + 4 * $x[4] * $tC1 * $tC1 * $tC1;
 
                 $ypC1 = $y[1] + 2 * $y[2] * $tC1 + 3 * $y[3] * $tC1 * $tC1 + 4 * $y[4] * $tC1 * $tC1 * $tC1;
 
-                $omC1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dC1)) * cos($this->mf->rad($dC1))));
+                $omC1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dC1))
+                    * cos($this->mf->rad($dC1))));
 
                 $uC1 = $xC1;
                 $vC1 = $yC1 * $omC1;
@@ -2010,7 +2162,8 @@ class SolarEclipseService
 
                 $psC1 = SafeMath::safeDiv(($aC1 * $vC1 - $uC1 * $bC1), $nsC1);
 
-                $tuC1 = -SafeMath::safeDiv($uC1 * $aC1 + $vC1 * $bC1, $n2C1) - SafeMath::safeDiv(SafeMath::sqrt(1 - $psC1 * $psC1), $nsC1);
+                $tuC1 = -SafeMath::safeDiv($uC1 * $aC1 + $vC1 * $bC1, $n2C1) - SafeMath::safeDiv(SafeMath::sqrt(1
+                    - $psC1 * $psC1), $nsC1);
 
                 $tC1 = $tC1 + $tuC1;
             }
@@ -2020,9 +2173,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak C1
 
-            $d1C1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dC1)), (cos($this->mf->rad($dC1)) * $ba))));
+            $d1C1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dC1)), (cos($this->mf->rad($dC1))
+                * $ba))));
 
-            $rhC1 = SafeMath::sqrt(sin($this->mf->rad($dC1)) * sin($this->mf->rad($dC1)) + (cos($this->mf->rad($dC1)) * $ba)
+            $rhC1 = SafeMath::sqrt(sin($this->mf->rad($dC1)) * sin($this->mf->rad($dC1)) + (cos($this->mf->rad($dC1))
+                * $ba)
                 * (cos($this->mf->rad($dC1)) * $ba));
 
             $yIC1 = SafeMath::safeDiv($yC1, $rhC1);
@@ -2051,7 +2206,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak C1
 
-            $altC1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piC1)) * sin($this->mf->rad($dC1)) + cos($this->mf->rad($piC1))
+            $altC1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piC1)) * sin($this->mf->rad($dC1))
+                + cos($this->mf->rad($piC1))
                 * cos($this->mf->rad($dC1)) * cos($this->mf->rad($haC1))));
 
             $azmC1 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haC1)), cos($this->mf->rad($haC1))
@@ -2087,19 +2243,24 @@ class SolarEclipseService
             $tC2 += $tuC2;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xC2 = $x[0] + $x[1] * $tC2 + $x[2] * $tC2 * $tC2 + $x[3] * $tC2 * $tC2 * $tC2 + $x[4] * $tC2 * $tC2 * $tC2 * $tC2;
+                $xC2 = $x[0] + $x[1] * $tC2 + $x[2] * $tC2 * $tC2 + $x[3] * $tC2 * $tC2 * $tC2 + $x[4] * $tC2 * $tC2
+                    * $tC2 * $tC2;
 
-                $yC2 = $y[0] + $y[1] * $tC2 + $y[2] * $tC2 * $tC2 + $y[3] * $tC2 * $tC2 * $tC2 + $y[4] * $tC2 * $tC2 * $tC2 * $tC2;
+                $yC2 = $y[0] + $y[1] * $tC2 + $y[2] * $tC2 * $tC2 + $y[3] * $tC2 * $tC2 * $tC2 + $y[4] * $tC2 * $tC2
+                    * $tC2 * $tC2;
 
-                $dC2 = $d[0] + $d[1] * $tC2 + $d[2] * $tC2 * $tC2 + $d[3] * $tC2 * $tC2 * $tC2 + $d[4] * $tC2 * $tC2 * $tC2 * $tC2;
+                $dC2 = $d[0] + $d[1] * $tC2 + $d[2] * $tC2 * $tC2 + $d[3] * $tC2 * $tC2 * $tC2 + $d[4] * $tC2 * $tC2
+                    * $tC2 * $tC2;
 
-                $muC2 = $mu[0] + $mu[1] * $tC2 + $mu[2] * $tC2 * $tC2 + $mu[3] * $tC2 * $tC2 * $tC2 + $mu[4] * $tC2 * $tC2 * $tC2 * $tC2;
+                $muC2 = $mu[0] + $mu[1] * $tC2 + $mu[2] * $tC2 * $tC2 + $mu[3] * $tC2 * $tC2 * $tC2 + $mu[4] * $tC2
+                    * $tC2 * $tC2 * $tC2;
 
                 $xpC2 = $x[1] + 2 * $x[2] * $tC2 + 3 * $x[3] * $tC2 * $tC2 + 4 * $x[4] * $tC2 * $tC2 * $tC2;
 
                 $ypC2 = $y[1] + 2 * $y[2] * $tC2 + 3 * $y[3] * $tC2 * $tC2 + 4 * $y[4] * $tC2 * $tC2 * $tC2;
 
-                $omC2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dC2)) * cos($this->mf->rad($dC2))));
+                $omC2 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dC2))
+                    * cos($this->mf->rad($dC2))));
 
                 $uC2 = $xC2;
                 $vC2 = $yC2 * $omC2;
@@ -2111,7 +2272,8 @@ class SolarEclipseService
 
                 $psC2 = SafeMath::safeDiv(($aC2 * $vC2 - $uC2 * $bC2), $nsC2);
 
-                $tuC2 = SafeMath::safeDiv(-($uC2 * $aC2 + $vC2 * $bC2), $n2C2) + fdiv(SafeMath::sqrt(1 - $psC2 * $psC2), $nsC2);
+                $tuC2 = SafeMath::safeDiv(-($uC2 * $aC2 + $vC2 * $bC2), $n2C2) + fdiv(SafeMath::sqrt(1 - $psC2
+                    * $psC2), $nsC2);
 
                 $tC2 = $tC2 + $tuC2;
             }
@@ -2121,9 +2283,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak C2
 
-            $d1C2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dC2)), (cos($this->mf->rad($dC2)) * $ba))));
+            $d1C2 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dC2)), (cos($this->mf->rad($dC2))
+                * $ba))));
 
-            $rhC2 = SafeMath::sqrt(sin($this->mf->rad($dC2)) * sin($this->mf->rad($dC2)) + (cos($this->mf->rad($dC2)) * $ba)
+            $rhC2 = SafeMath::sqrt(sin($this->mf->rad($dC2)) * sin($this->mf->rad($dC2)) + (cos($this->mf->rad($dC2))
+                * $ba)
                 * (cos($this->mf->rad($dC2)) * $ba));
 
             $yIC2 = SafeMath::safeDiv($yC2, $rhC2);
@@ -2153,7 +2317,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak C2
 
-            $altC2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piC2)) * sin($this->mf->rad($dC2)) + cos($this->mf->rad($piC2))
+            $altC2 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piC2)) * sin($this->mf->rad($dC2))
+                + cos($this->mf->rad($piC2))
                 * cos($this->mf->rad($dC2)) * cos($this->mf->rad($haC2))));
 
             $azmC2 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haC2)), cos($this->mf->rad($haC2))
@@ -2192,21 +2357,27 @@ class SolarEclipseService
             $tP1 += $tuP1;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP1 = $x[0] + $x[1] * $tP1 + $x[2] * $tP1 * $tP1 + $x[3] * $tP1 * $tP1 * $tP1 + $x[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $xP1 = $x[0] + $x[1] * $tP1 + $x[2] * $tP1 * $tP1 + $x[3] * $tP1 * $tP1 * $tP1 + $x[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $yP1 = $y[0] + $y[1] * $tP1 + $y[2] * $tP1 * $tP1 + $y[3] * $tP1 * $tP1 * $tP1 + $y[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $yP1 = $y[0] + $y[1] * $tP1 + $y[2] * $tP1 * $tP1 + $y[3] * $tP1 * $tP1 * $tP1 + $y[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $dP1 = $d[0] + $d[1] * $tP1 + $d[2] * $tP1 * $tP1 + $d[3] * $tP1 * $tP1 * $tP1 + $d[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $dP1 = $d[0] + $d[1] * $tP1 + $d[2] * $tP1 * $tP1 + $d[3] * $tP1 * $tP1 * $tP1 + $d[4] * $tP1 * $tP1
+                    * $tP1 * $tP1;
 
-                $muP1 = $mu[0] + $mu[1] * $tP1 + $mu[2] * $tP1 * $tP1 + $mu[3] * $tP1 * $tP1 * $tP1 + $mu[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $muP1 = $mu[0] + $mu[1] * $tP1 + $mu[2] * $tP1 * $tP1 + $mu[3] * $tP1 * $tP1 * $tP1 + $mu[4] * $tP1
+                    * $tP1 * $tP1 * $tP1;
 
                 $xpP1 = $x[1] + 2 * $x[2] * $tP1 + 3 * $x[3] * $tP1 * $tP1 + 4 * $x[4] * $tP1 * $tP1 * $tP1;
 
                 $ypP1 = $y[1] + 2 * $y[2] * $tP1 + 3 * $y[3] * $tP1 * $tP1 + 4 * $y[4] * $tP1 * $tP1 * $tP1;
 
-                $l1P1 = $l1[0] + $l1[1] * $tP1 + $l1[2] * $tP1 * $tP1 + $l1[3] * $tP1 * $tP1 * $tP1 + $l1[4] * $tP1 * $tP1 * $tP1 * $tP1;
+                $l1P1 = $l1[0] + $l1[1] * $tP1 + $l1[2] * $tP1 * $tP1 + $l1[3] * $tP1 * $tP1 * $tP1 + $l1[4] * $tP1
+                    * $tP1 * $tP1 * $tP1;
 
-                $omP1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP1)) * cos($this->mf->rad($dP1))));
+                $omP1 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1 - $e2 * cos($this->mf->rad($dP1))
+                    * cos($this->mf->rad($dP1))));
 
                 $msP1 = SafeMath::sqrt($xP1 * $xP1 + $yP1 * $yP1);
 
@@ -2219,7 +2390,8 @@ class SolarEclipseService
 
                 $psP1 = SafeMath::asin(SafeMath::safeDiv(($xP1 * $ypP1 - $xpP1 * $yP1), ($nsP1 * ($l1P1 + $roP1))));
 
-                $tuP1 = SafeMath::safeDiv(($l1P1 + $roP1), $nsP1) * -cos($psP1) - SafeMath::safeDiv(($xP1 * $xpP1 + $yP1 * $ypP1), ($nsP1
+                $tuP1 = SafeMath::safeDiv(($l1P1 + $roP1), $nsP1) * -cos($psP1) - SafeMath::safeDiv(($xP1 * $xpP1
+                    + $yP1 * $ypP1), ($nsP1
                     * $nsP1));
 
                 $tP1 = $tP1 + $tuP1;
@@ -2229,9 +2401,11 @@ class SolarEclipseService
             $p1UT = $this->mf->mod($p1TD - $dt / 3600.0, 24.0);
 
             // Koordinat saat kontak P1
-            $d1P1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP1)), (cos($this->mf->rad($dP1)) * $ba))));
+            $d1P1 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP1)), (cos($this->mf->rad($dP1))
+                * $ba))));
 
-            $rhP1 = SafeMath::sqrt(sin($this->mf->rad($dP1)) * sin($this->mf->rad($dP1)) + (cos($this->mf->rad($dP1)) * $ba)
+            $rhP1 = SafeMath::sqrt(sin($this->mf->rad($dP1)) * sin($this->mf->rad($dP1)) + (cos($this->mf->rad($dP1))
+                * $ba)
                 * (cos($this->mf->rad($dP1)) * $ba));
 
             $yIP1 = SafeMath::safeDiv($yP1, $rhP1);
@@ -2261,7 +2435,8 @@ class SolarEclipseService
             }
 
             // Azimuth dan Altitude
-            $altP1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP1)) * sin($this->mf->rad($dP1)) + cos($this->mf->rad($piP1))
+            $altP1 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP1)) * sin($this->mf->rad($dP1))
+                + cos($this->mf->rad($piP1))
                 * cos($this->mf->rad($dP1)) * cos($this->mf->rad($haP1))));
 
             $azmP1 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP1)), cos($this->mf->rad($haP1))
@@ -2296,21 +2471,27 @@ class SolarEclipseService
             $tP4 += $tuP4;
 
             for ($i = 1; $i <= 5; $i++) {
-                $xP4 = $x[0] + $x[1] * $tP4 + $x[2] * $tP4 * $tP4 + $x[3] * $tP4 * $tP4 * $tP4 + $x[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $xP4 = $x[0] + $x[1] * $tP4 + $x[2] * $tP4 * $tP4 + $x[3] * $tP4 * $tP4 * $tP4 + $x[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $yP4 = $y[0] + $y[1] * $tP4 + $y[2] * $tP4 * $tP4 + $y[3] * $tP4 * $tP4 * $tP4 + $y[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $yP4 = $y[0] + $y[1] * $tP4 + $y[2] * $tP4 * $tP4 + $y[3] * $tP4 * $tP4 * $tP4 + $y[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $dP4 = $d[0] + $d[1] * $tP4 + $d[2] * $tP4 * $tP4 + $d[3] * $tP4 * $tP4 * $tP4 + $d[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $dP4 = $d[0] + $d[1] * $tP4 + $d[2] * $tP4 * $tP4 + $d[3] * $tP4 * $tP4 * $tP4 + $d[4] * $tP4 * $tP4
+                    * $tP4 * $tP4;
 
-                $muP4 = $mu[0] + $mu[1] * $tP4 + $mu[2] * $tP4 * $tP4 + $mu[3] * $tP4 * $tP4 * $tP4 + $mu[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $muP4 = $mu[0] + $mu[1] * $tP4 + $mu[2] * $tP4 * $tP4 + $mu[3] * $tP4 * $tP4 * $tP4 + $mu[4] * $tP4
+                    * $tP4 * $tP4 * $tP4;
 
                 $xpP4 = $x[1] + 2 * $x[2] * $tP4 + 3 * $x[3] * $tP4 * $tP4 + 4 * $x[4] * $tP4 * $tP4 * $tP4;
 
                 $ypP4 = $y[1] + 2 * $y[2] * $tP4 + 3 * $y[3] * $tP4 * $tP4 + 4 * $y[4] * $tP4 * $tP4 * $tP4;
 
-                $l1P4 = $l1[0] + $l1[1] * $tP4 + $l1[2] * $tP4 * $tP4 + $l1[3] * $tP4 * $tP4 * $tP4 + $l1[4] * $tP4 * $tP4 * $tP4 * $tP4;
+                $l1P4 = $l1[0] + $l1[1] * $tP4 + $l1[2] * $tP4 * $tP4 + $l1[3] * $tP4 * $tP4 * $tP4 + $l1[4] * $tP4
+                    * $tP4 * $tP4 * $tP4;
 
-                $omP4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP4)) * cos($this->mf->rad($dP4))));
+                $omP4 = SafeMath::safeDiv(1.0, SafeMath::sqrt(1.0 - $e2 * cos($this->mf->rad($dP4))
+                    * cos($this->mf->rad($dP4))));
 
                 $msP4 = SafeMath::sqrt($xP4 * $xP4 + $yP4 * $yP4);
 
@@ -2326,7 +2507,8 @@ class SolarEclipseService
 
                 $psP4 = SafeMath::asin(SafeMath::safeDiv(($xP4 * $ypP4 - $xpP4 * $yP4), ($nsP4 * ($l1P4 + $roP4))));
 
-                $tuP4 = SafeMath::safeDiv(($l1P4 + $roP4), $nsP4) * cos($psP4) - SafeMath::safeDiv(($xP4 * $xpP4 + $yP4 * $ypP4), ($nsP4
+                $tuP4 = SafeMath::safeDiv(($l1P4 + $roP4), $nsP4) * cos($psP4) - SafeMath::safeDiv(($xP4 * $xpP4 + $yP4
+                    * $ypP4), ($nsP4
                     * $nsP4));
 
                 $tP4 = $tP4 + $tuP4;
@@ -2337,9 +2519,11 @@ class SolarEclipseService
 
             // Koordinat saat kontak P4
 
-            $d1P4 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP4)), (cos($this->mf->rad($dP4)) * $ba))));
+            $d1P4 = $this->mf->deg(atan(SafeMath::safeDiv(sin($this->mf->rad($dP4)), (cos($this->mf->rad($dP4))
+                * $ba))));
 
-            $rhP4 = SafeMath::sqrt(sin($this->mf->rad($dP4)) * sin($this->mf->rad($dP4)) + (cos($this->mf->rad($dP4)) * $ba)
+            $rhP4 = SafeMath::sqrt(sin($this->mf->rad($dP4)) * sin($this->mf->rad($dP4)) + (cos($this->mf->rad($dP4))
+                * $ba)
                 * (cos($this->mf->rad($dP4)) * $ba));
 
             $yIP4 = SafeMath::safeDiv($yP4, $rhP4);
@@ -2371,7 +2555,8 @@ class SolarEclipseService
 
             // Azimuth dan Altitude saat kontak P4
 
-            $altP4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP4)) * sin($this->mf->rad($dP4)) + cos($this->mf->rad($piP4))
+            $altP4 = $this->mf->deg(SafeMath::asin(sin($this->mf->rad($piP4)) * sin($this->mf->rad($dP4))
+                + cos($this->mf->rad($piP4))
                 * cos($this->mf->rad($dP4)) * cos($this->mf->rad($haP4))));
 
             $azmP4 = $this->mf->mod($this->mf->deg(atan2(sin($this->mf->rad($haP4)), cos($this->mf->rad($haP4))

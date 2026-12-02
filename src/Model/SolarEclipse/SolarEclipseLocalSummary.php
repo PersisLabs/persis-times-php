@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Model\SolarEclipse;
 
 use PersisLabs\PersisTimes\Model\HelperEclipse\EclipseEphemerisBody;
 
-/** Port `SolarEclipseLocalSummary` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_local_range_result.dart). Ringkasan gerhana Matahari lokal per bulan Hijriah (hasil `solarEclipseLocalRangeHijri`). */
+/**
+ * Port `SolarEclipseLocalSummary` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_local_range_result.dart).
+ * Ringkasan gerhana Matahari lokal per bulan Hijriah (hasil `solarEclipseLocalRangeHijri`).
+ */
 final class SolarEclipseLocalSummary
 {
     // CATATAN: field wajib diletakkan di depan (PHP tidak mengizinkan parameter wajib setelah parameter opsional);

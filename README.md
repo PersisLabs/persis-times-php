@@ -97,7 +97,10 @@ foreach (get_object_vars($hari) as $nama => $v) {
 
 // 2) Bandingkan metode: sudut Subuh/Isya berbeda.
 echo "\nSubuh & Isya per metode:\n";
-foreach ([PrayerMethod::kemenagRI(), PrayerMethod::muhammadiyah(), PrayerMethod::muslimWorldLeague(), PrayerMethod::ummulQura()] as $m) {
+foreach (
+    [PrayerMethod::kemenagRI(), PrayerMethod::muhammadiyah(), PrayerMethod::muslimWorldLeague(),
+    PrayerMethod::ummulQura()] as $m
+) {
     $r = $salat->waktuSalatHarian(...$jakarta, tglM: 2, blnM: 12, thnM: 2026, prayerMethod: $m);
     printf("  %-20s subuh %s  isya %s\n", $m->name, $mf->dhhm($r->subuh->time), $mf->dhhm($r->isya->time));
 }
@@ -112,7 +115,11 @@ $kustom = $salat->waktuSalatHarian(
     ihtySubuh: 3,
     ihtyMagrib: 3,
 );
-printf("\nKustom -19/-17 (+3 menit): subuh %s, magrib %s\n", $mf->dhhm($kustom->subuh->time), $mf->dhhm($kustom->magrib->time));
+printf(
+    "\nKustom -19/-17 (+3 menit): subuh %s, magrib %s\n",
+    $mf->dhhm($kustom->subuh->time),
+    $mf->dhhm($kustom->magrib->time)
+);
 
 // 4) Jadwal rentang tanggal (mis. awal Ramadhan 1448 H). Nilai = jam desimal.
 $rentang = $salat->getSalatRange(
@@ -127,7 +134,13 @@ $rentang = $salat->getSalatRange(
 );
 echo "\nTanggal      Subuh  Magrib Isya\n";
 foreach ($rentang as $i => $row) {
-    printf("  %02d-02-2027 %s  %s  %s\n", 8 + $i, $mf->dhhm($row['subuh']), $mf->dhhm($row['magrib']), $mf->dhhm($row['isya']));
+    printf(
+        "  %02d-02-2027 %s  %s  %s\n",
+        8 + $i,
+        $mf->dhhm($row['subuh']),
+        $mf->dhhm($row['magrib']),
+        $mf->dhhm($row['isya'])
+    );
 }
 
 // 5) Lintang tinggi: status bukan "normal" ketika Matahari tidak cukup turun.
@@ -199,12 +212,18 @@ $q = (new QiblaService())->getQibla(tglM: 2, blnM: 12, thnM: 2026, gLon: 106.845
 echo "Kiblat dari Jakarta:\n";
 echo '  arah (bola)      ' . $mf->dddms($q->arahSpherical, sdp: 2) . "\n";
 echo '  arah (ellipsoid) ' . $mf->dddms($q->arahEllipsoid, sdp: 2) . "\n";
-echo '  arah (Vincenty)  ' . $mf->dddms($q->arahVincenty, sdp: 2) . '  = ' . Dart::toFixed($q->arahVincenty, 4) . "° dari utara\n";
+echo '  arah (Vincenty)  ' . $mf->dddms($q->arahVincenty, sdp: 2) . '  = ' . Dart::toFixed($q->arahVincenty, 4)
+    . "° dari utara\n";
 echo '  jarak (Vincenty) ' . Dart::toFixed($q->jarakVincentyKm, 1) . " km\n";
-echo '  bayangan kiblat 2 Des 2026: ' . ($q->bayangan1 === null ? '-' : $mf->dhhms($q->bayangan1, secDecPlaces: 0)) . " WIB\n";
+echo '  bayangan kiblat 2 Des 2026: ' . ($q->bayangan1 === null ? '-' : $mf->dhhms($q->bayangan1, secDecPlaces: 0))
+    . " WIB\n";
 
 // Rashdul kiblat: Matahari tepat di atas Ka'bah (bayangan benda tegak mengarah kiblat).
-$fmt = fn (QiblaEventResult $e) => $jd->jdkm($e->jd, 7) . ' pukul ' . $mf->dhhms((float) $jd->jdkm($e->jd, 7, 'JAMDES'), secDecPlaces: 0)
+$fmt = fn (QiblaEventResult $e) => $jd->jdkm($e->jd, 7) . ' pukul ' . $mf->dhhms((float) $jd->jdkm(
+    $e->jd,
+    7,
+    'JAMDES'
+), secDecPlaces: 0)
     . ' WIB';
 echo "\nRashdul kiblat 2026 (tahun dari thnM):\n";
 echo '  ' . $fmt($q->rashdul1) . "\n";
@@ -213,7 +232,10 @@ echo '  ' . $fmt($q->rashdul2) . "\n";
 // Kota lain, langsung lewat ArahKiblat.
 $ak = new ArahKiblat();
 echo "\nArah kiblat (Vincenty) & jarak:\n";
-foreach ([['London', -0.1276, 51.5072], ['New York', -74.006, 40.7128], ['Tokyo', 139.6917, 35.6895]] as [$kota, $lon, $lat]) {
+foreach (
+    [['London', -0.1276, 51.5072], ['New York', -74.006, 40.7128], ['Tokyo', 139.6917, 35.6895]] as [$kota, $lon,
+    $lat]
+) {
     $arah = $ak->arahQiblaVincenty($lon, $lat, 'PtoQ');
     $jarak = $ak->arahQiblaVincenty($lon, $lat, 'Dist') / 1000;
     printf("  %-9s %6s°  %s km\n", $kota, Dart::toFixed($arah, 2), Dart::toFixed($jarak, 0));
@@ -285,7 +307,10 @@ echo "\nJD 2 Des 2026 19:30 WIB = " . Dart::jsStr($jdNow) . "\n";
 echo 'Kembali ke Masehi       = ' . $jd->jdkm($jdNow, 7) . ' (jam ' . $jd->jdkm($jdNow, 7, 'JAMDES') . ")\n";
 echo 'Hijriah aritmetik       = ' . $jd->jdkh($jdNow, 7, 2, 2) . "\n";
 $cjdn = floor($jdNow + 0.5 + 7 / 24);
-echo 'Hari pasaran            = ' . $jd->cjdnkh($cjdn, optResult: 'HARI') . ' ' . $jd->cjdnkh($cjdn, optResult: 'PASARAN') . "\n";
+echo 'Hari pasaran            = ' . $jd->cjdnkh($cjdn, optResult: 'HARI') . ' ' . $jd->cjdnkh(
+    $cjdn,
+    optResult: 'PASARAN'
+) . "\n";
 ```
 
 Hasil:
@@ -338,7 +363,10 @@ use PersisLabs\PersisTimes\Service\HisabAwalBulanService;
 $mf = new MathFunction();
 $jd = new JulianDay();
 $tmZn = 7;
-$waktu = fn (float $x) => $jd->jdkm($x, $tmZn) . ' ' . $mf->dhhms((float) $jd->jdkm($x, $tmZn, 'JAMDES'), secDecPlaces: 0) . ' WIB';
+$waktu = fn (float $x) => $jd->jdkm($x, $tmZn) . ' ' . $mf->dhhms(
+    (float) $jd->jdkm($x, $tmZn, 'JAMDES'),
+    secDecPlaces: 0
+) . ' WIB';
 $status = fn (float $s) => $s == 1 ? 'memenuhi' : 'tidak memenuhi';
 
 foreach ([0, 1] as $tbhHari) {
@@ -360,9 +388,12 @@ foreach ([0, 1] as $tbhHari) {
     echo '  Ghurub Matahari        ' . $waktu($h->sunsetJD) . "\n";
     echo '  Terbenam Bulan         ' . ($h->moonsetJD ? $waktu($h->moonsetJD) : '-') . "\n";
     echo '  Umur hilal             ' . $mf->dhhm(($h->sunsetJD - $h->geojdIjtimak) * 24, optResult: 'HHMM') . "\n";
-    echo '  Tinggi hilal hakiki    ' . $mf->dddms($h->moonTopo->altitudeAirlessCenter, sdp: 0) . " (toposentris, pusat piringan)\n";
-    echo "  Tinggi hilal mar'i     " . $mf->dddms($h->moonTopo->altitudeObservedUpper, sdp: 0) . " (+refraksi, piringan atas)\n";
-    echo '  Elongasi (geo / topo)  ' . Dart::toFixed($h->hilal->elongationGeo, 2) . '° / ' . Dart::toFixed($h->hilal->elongationTopo, 2)
+    echo '  Tinggi hilal hakiki    ' . $mf->dddms($h->moonTopo->altitudeAirlessCenter, sdp: 0)
+        . " (toposentris, pusat piringan)\n";
+    echo "  Tinggi hilal mar'i     " . $mf->dddms($h->moonTopo->altitudeObservedUpper, sdp: 0)
+        . " (+refraksi, piringan atas)\n";
+    echo '  Elongasi (geo / topo)  ' . Dart::toFixed($h->hilal->elongationGeo, 2) . '° / '
+        . Dart::toFixed($h->hilal->elongationTopo, 2)
         . "°\n";
     echo '  q Odeh                 ' . Dart::toFixed($h->hilal->qOdeh, 3) . "\n";
     echo '  Kriteria MABIMS        ' . $status($h->imkanMabimsStatus) . "\n";
@@ -420,7 +451,10 @@ use PersisLabs\PersisTimes\Service\SolarEclipseService;
 
 $mf = new MathFunction();
 $jd = new JulianDay();
-$jam = fn (?float $x, float $tz) => $x === null ? '-' : $mf->dhhms((float) $jd->jdkm($x, $tz, 'JAMDES'), secDecPlaces: 0);
+$jam = fn (?float $x, float $tz) => $x === null ? '-' : $mf->dhhms(
+    (float) $jd->jdkm($x, $tz, 'JAMDES'),
+    secDecPlaces: 0
+);
 
 // 1) Gerhana Matahari global. blnH/thnH = bulan Hijriah tempat gerhana terjadi (akhir bulan).
 $solar = new SolarEclipseService();
@@ -428,7 +462,11 @@ $g = $solar->solarEclipseGlobal(blnH: 9, thnH: 1445);
 echo "Gerhana Matahari Ramadhan 1445 H (global):\n";
 echo "  jenis       {$g->jenis}\n";
 echo '  puncak      ' . $jd->jdkm($g->mxUT) . ' ' . $jam($g->mxUT, 0) . " UT\n";
-echo '  di          ' . $mf->dddms($g->latMx, sdp: 0, posNegSign: 'LAT') . ', ' . $mf->dddms($g->lonMx, sdp: 0, posNegSign: 'LON') . "\n";
+echo '  di          ' . $mf->dddms($g->latMx, sdp: 0, posNegSign: 'LAT') . ', ' . $mf->dddms(
+    $g->lonMx,
+    sdp: 0,
+    posNegSign: 'LON'
+) . "\n";
 echo '  magnitudo   ' . Dart::toFixed($g->magnitude, 4) . "\n";
 echo '  totalitas   ' . $mf->dhhms($g->durasiTotalitas, optResult: 'MMSS', secDecPlaces: 0) . " (di titik puncak)\n";
 echo '  lebar jalur ' . Dart::toFixed($g->lebar, 0) . " km\n";
@@ -449,7 +487,8 @@ echo "  jenis       {$lokal->jenis}\n";
 echo '  mulai       ' . $jam($lokal->u1UT, 7) . " WIB\n";
 echo '  puncak      ' . $jam($lokal->mxUT, 7) . ' WIB (tinggi Matahari ' . Dart::toFixed($lokal->altMx, 1) . "°)\n";
 echo '  selesai     ' . $jam($lokal->u4UT, 7) . " WIB\n";
-echo '  magnitudo   ' . Dart::toFixed($lokal->magnitude, 3) . ', tertutup ' . Dart::toFixed($lokal->obscuration, 1) . "%\n";
+echo '  magnitudo   ' . Dart::toFixed($lokal->magnitude, 3) . ', tertutup ' . Dart::toFixed($lokal->obscuration, 1)
+    . "%\n";
 
 // 3) Daftar gerhana Bulan 1447–1448 H (waktu dalam UT; tampilkan dalam WIB).
 echo "\nGerhana Bulan 1447–1448 H (WIB):\n";
@@ -529,18 +568,21 @@ $saat = ['tglM' => 2, 'blnM' => 12, 'thnM' => 2026, 'jam' => 6, 'menit' => 0, 'd
 $sun = (new SunService())->calculate(...$saat, ...$lokasi);
 $moon = (new MoonService())->calculate(...$saat, ...$lokasi);
 echo '2 Des 2026 06:00 WIB, Jakarta (JD ' . Dart::jsStr($sun->jd) . ', ΔT ' . Dart::toFixed($sun->deltaT, 2) . " s)\n";
-echo '  Matahari: deklinasi ' . $mf->dddms($sun->geoDeclinationApparent, sdp: 1) . ', jarak ' . Dart::toFixed($sun->geoDistanceAu, 6)
+echo '  Matahari: deklinasi ' . $mf->dddms($sun->geoDeclinationApparent, sdp: 1) . ', jarak '
+    . Dart::toFixed($sun->geoDistanceAu, 6)
     . " AU\n";
 echo '  Bulan   : RA ' . $mf->dhhms($moon->geoRightAscensionApparent / 15, secDecPlaces: 1) . ', deklinasi '
     . $mf->dddms($moon->geoDeclinationApparent, sdp: 1) . "\n";
-echo '            jarak ' . Dart::toFixed($moon->geoDistanceKm, 0) . ' km, iluminasi ' . Dart::toFixed($moon->geoIlluminatedFraction, 1)
+echo '            jarak ' . Dart::toFixed($moon->geoDistanceKm, 0) . ' km, iluminasi '
+    . Dart::toFixed($moon->geoIlluminatedFraction, 1)
     . "%\n";
 echo '            tinggi ' . Dart::toFixed($moon->topoAltitudeCenterObserved, 2) . '°, azimut ' . Dart::toFixed(
     $moon->topoAzimuthApparent,
     2
 ) . "°\n";
 $jamLokal = fn (?float $x) => $x ? $mf->dhhm((float) $jdc->jdkm($x, 7, 'JAMDES')) : '-';
-echo '            terbit ' . $jamLokal($moon->jdMoonRise) . ', transit ' . $jamLokal($moon->jdMoonTransit) . ', terbenam '
+echo '            terbit ' . $jamLokal($moon->jdMoonRise) . ', transit ' . $jamLokal($moon->jdMoonTransit)
+    . ', terbenam '
     . $jamLokal($moon->jdMoonSet) . " WIB\n";
 
 // 2) Fungsi tingkat rendah: argumen (jd UT, deltaT, bujur, lintang, elevasi, ...).
@@ -569,7 +611,10 @@ echo '  tinggi Bulan toposentris (htc)     ' . Dart::toFixed($mo->moonTopocentri
 echo '  elongasi Bulan–Matahari (geo)      ' . Dart::toFixed($mo->moonSunGeocentricElongation($jd, $dT), 4) . "°\n";
 
 // 3) Algoritma Meeus (lebih ringan, presisi sedikit di bawah VSOP87/ELP).
-echo '  deklinasi Matahari Meeus vs VSOP   ' . Dart::toFixed((new SunCalculator())->sunGeocentricDeclination($jd, $dT), 6) . '° vs '
+echo '  deklinasi Matahari Meeus vs VSOP   ' . Dart::toFixed(
+    (new SunCalculator())->sunGeocentricDeclination($jd, $dT),
+    6
+) . '° vs '
     . Dart::toFixed($sf->sunGeocentricDeclination($jd, $dT), 6) . "°\n";
 
 // 4) Format sudut & jam.
@@ -638,18 +683,21 @@ $v = VE::sunsetValues(7, 2, 2027, -6.2088, 106.8456, $ijt->jdIjtimak, $astro->sn
 $ya = fn (float $x) => $x >= 0 ? 'ya' : 'tidak';
 $f = Dart::toFixed(...);
 echo "Visibilitas hilal, ghurub 7 Feb 2027, Jakarta:\n";
-echo "  tinggi topo {$f($v->moonAltTopo, 2)}°, mar'i {$f($v->moonAltMari, 2)}°, ARCV {$f($v->arcv, 2)}°, DAZ {$f($v->daz,
+echo "  tinggi topo {$f($v->moonAltTopo, 2)}°, mar'i {$f($v->moonAltMari, 2)}°, ARCV {$f($v->arcv,
+    2)}°, DAZ {$f($v->daz,
     2)}°, W {$f($v->w, 3)}'\n";
 echo '  Odeh   q = ' . $f(VE::qOdeh($v->arcv, $v->w), 3) . "   (≥ 5.65 mata telanjang, ≥ 2.00 alat bantu optik)\n";
 echo '  Yallop q = ' . $f(VE::qYallop($v->arcvGeo, $v->wYallop), 3) . "   (> 0.216 mudah terlihat)\n";
-echo '  Maunder  = ' . $f(VE::maunder($v->arcv, $v->daz), 3) . '   terpenuhi: ' . $ya(VE::maunder($v->arcv, $v->daz)) . "\n";
+echo '  Maunder  = ' . $f(VE::maunder($v->arcv, $v->daz), 3) . '   terpenuhi: ' . $ya(VE::maunder($v->arcv, $v->daz))
+    . "\n";
 echo '  Bruin    = ' . $f(VE::bruin($v->arcv, $v->w), 3) . '   terpenuhi: ' . $ya(VE::bruin($v->arcv, $v->w)) . "\n";
 $s = VE::saao($v->moonAltTopo, $v->daz);
 echo '  SAAO     = optik ' . $f($s->v1, 3) . ', mata ' . $f($s->v2, 3) . "\n";
-echo '  MABIMS   = ' . $f(VE::kriteriaMabims($v->moonAltMari, $v->eloGeo), 3) . '   terpenuhi: ' . $ya(VE::kriteriaMabims(
-    $v->moonAltMari,
-    $v->eloGeo
-)) . "\n";
+echo '  MABIMS   = ' . $f(VE::kriteriaMabims($v->moonAltMari, $v->eloGeo), 3) . '   terpenuhi: '
+    . $ya(VE::kriteriaMabims(
+        $v->moonAltMari,
+        $v->eloGeo
+    )) . "\n";
 echo '  Turki    = ' . $f(VE::kriteriaTurki($v->moonAltGeo, $v->eloGeo), 3) . '   terpenuhi: ' . $ya(VE::kriteriaTurki(
     $v->moonAltGeo,
     $v->eloGeo
@@ -658,7 +706,9 @@ echo '  Turki    = ' . $f(VE::kriteriaTurki($v->moonAltGeo, $v->eloGeo), 3) . ' 
 // 2) Peta zona visibilitas global (poligon [lat, lon] siap digambar di Leaflet/Mapbox/Google Maps).
 $peta = VE::computeVisibility(blnH: 9, thnH: 1448, tbhHari: 1, method: 'Odeh', latStep: 5);
 echo "\nPeta Odeh 1 Ramadhan 1448 H (ghurub {$peta->info->tglM}-{$peta->info->blnM}-{$peta->info->thnM}):\n";
-foreach (['A: mata telanjang', 'B: alat optik, bisa mata', 'C: alat optik saja', 'merah: tidak mungkin'] as $i => $nama) {
+foreach (
+    ['A: mata telanjang', 'B: alat optik, bisa mata', 'C: alat optik saja', 'merah: tidak mungkin'] as $i => $nama
+) {
     printf("  zona %-26s poligon %d titik\n", $nama, count($peta->polygons[$i]));
 }
 echo '  garis ketinggian 0°–5°: ' . count(array_filter($peta->altitudeLines, fn ($l) => count($l) > 0)) . " garis\n";
@@ -686,25 +736,39 @@ echo "\nJakarta → Bandung: {$f($d->jarakKm, 2)} km, azimut {$f($d->azimutAwal,
 // 5) Hari raya berikutnya & malam Ramadhan (kalender "mabims" | "turki" | "ummulqura").
 foreach (['mabims', 'turki'] as $key) {
     $h = HariRaya::hariRayaBerikutnya($key, new TanggalSipil(tahun: 2026, bulan: 12, tanggal: 2));
-    printf("Hari raya (%-6s): 1 Ramadhan %s, Idulfitri %s, Iduladha %s\n", $key, substr($h->ramadan->iso, 0, 10), substr(
-        $h->fitri->iso,
-        0,
-        10
-    ), substr($h->adha->iso, 0, 10));
+    printf(
+        "Hari raya (%-6s): 1 Ramadhan %s, Idulfitri %s, Iduladha %s\n",
+        $key,
+        substr($h->ramadan->iso, 0, 10),
+        substr(
+            $h->fitri->iso,
+            0,
+            10
+        ),
+        substr($h->adha->iso, 0, 10)
+    );
 }
 $rh = new RamadanHelper();
 $b = fn (bool $x) => $x ? 'true' : 'false';
-echo 'Malam 7 Feb 2027 sudah Ramadhan? ' . $b($rh->isRamadanMalam(7, 2, 2027, 'mabims')) . '; malam 6 Feb? ' . $b($rh->isRamadanMalam(
-    6,
-    2,
-    2027,
-    'mabims'
-)) . "\n";
+echo 'Malam 7 Feb 2027 sudah Ramadhan? ' . $b($rh->isRamadanMalam(7, 2, 2027, 'mabims')) . '; malam 6 Feb? '
+    . $b($rh->isRamadanMalam(
+        6,
+        2,
+        2027,
+        'mabims'
+    )) . "\n";
 
 // 6) Fase Bulan setahun (waktu lokal).
 echo "\nFase Bulan Januari–Februari 2027 (WIB):\n";
 foreach (array_filter(FaseBulan::faseBulanSetahun(2027, 7), fn ($e) => $e->bulan <= 2) as $e) {
-    printf("  %02d-%02d-%d %s  %s\n", $e->tanggal, $e->bulan, $e->tahun, $mf->dhhm($e->hour), FaseBulan::NAMA_FASE_BULAN[$e->kind]);
+    printf(
+        "  %02d-%02d-%d %s  %s\n",
+        $e->tanggal,
+        $e->bulan,
+        $e->tahun,
+        $mf->dhhm($e->hour),
+        FaseBulan::NAMA_FASE_BULAN[$e->kind]
+    );
 }
 ```
 

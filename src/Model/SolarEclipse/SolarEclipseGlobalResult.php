@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Model\SolarEclipse;
 
 use PersisLabs\PersisTimes\Model\HelperEclipse\EclipseEphemerisBodyGlobal;
 
-/** Port `SolarEclipseGlobalResult` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_global_result.dart). Hasil hisab gerhana Matahari global (kontak P/U/C, koordinat, azimut/altitude, magnitudo, lebar jalur). Waktu dalam JD. */
+/**
+ * Port `SolarEclipseGlobalResult` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_global_result.dart). Hasil
+ * hisab gerhana Matahari global (kontak P/U/C, koordinat, azimut/altitude, magnitudo, lebar jalur). Waktu dalam JD.
+ */
 final class SolarEclipseGlobalResult
 {
     // CATATAN: field wajib diletakkan di depan (PHP tidak mengizinkan parameter wajib setelah parameter opsional);

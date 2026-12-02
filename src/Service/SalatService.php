@@ -57,7 +57,10 @@ class SalatService
             return new SalatValue(time: $newTime, status: SalatStatus::normal);
         };
 
-        $subuh = $applyIhtiyath($ws->subuh($tglM, $blnM, $thnM, $gLon, $gLat, $tmZn, $prayerMethod->hmSubuh), $ihtySubuh ?? 0);
+        $subuh = $applyIhtiyath(
+            $ws->subuh($tglM, $blnM, $thnM, $gLon, $gLat, $tmZn, $prayerMethod->hmSubuh),
+            $ihtySubuh ?? 0
+        );
         $syuruk = $applyIhtiyath($ws->syuruk($tglM, $blnM, $thnM, $gLon, $gLat, $elev, $tmZn), $ihtySyuruk ?? 0);
         // CATATAN: Dart memakai ihtySyuruk untuk Duha (ihtyDuha diabaikan).
         $duha = $applyIhtiyath($ws->duha($tglM, $blnM, $thnM, $gLon, $gLat, $elev, $tmZn), $ihtySyuruk ?? 0);
@@ -85,7 +88,10 @@ class SalatService
                 );
             }
         } else {
-            $isya = $applyIhtiyath($ws->isya($tglM, $blnM, $thnM, $gLon, $gLat, $tmZn, $prayerMethod->hmIsya), $ihtyIsya ?? 0);
+            $isya = $applyIhtiyath(
+                $ws->isya($tglM, $blnM, $thnM, $gLon, $gLat, $tmZn, $prayerMethod->hmIsya),
+                $ihtyIsya ?? 0
+            );
         }
 
         // CATATAN: Dart memakai ihtyMagrib untuk Nisfu Lail (ihtyNisfu diabaikan).

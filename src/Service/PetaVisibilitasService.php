@@ -73,11 +73,38 @@ class PetaVisibilitasService
 
         $moonGeoAlt = $this->mo->moonGeocentricAltitude($sunsetJD, $dT, $gLon, $gLat);
 
-        $moonTopoAirlessCenter = $this->mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
+        $moonTopoAirlessCenter = $this->mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $dT,
+            $gLon,
+            $gLat,
+            0.0,
+            1010.0,
+            10.0,
+            'htc'
+        );
 
-        $sunTopoAirlessCenter = $this->sn->sunTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
+        $sunTopoAirlessCenter = $this->sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $dT,
+            $gLon,
+            $gLat,
+            0.0,
+            1010.0,
+            10.0,
+            'htc'
+        );
 
-        $moonTopoObsCenter = $this->mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htoc');
+        $moonTopoObsCenter = $this->mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $dT,
+            $gLon,
+            $gLat,
+            0.0,
+            1010.0,
+            10.0,
+            'htoc'
+        );
 
         $elongGeo = $this->mo->moonSunGeocentricElongation($sunsetJD, $dT);
         $elongTopo = $this->mo->moonSunTopocentricElongation($sunsetJD, $dT, $gLon, $gLat, 0.0);
@@ -104,7 +131,8 @@ class PetaVisibilitasService
                 + 7.1651);
 
         // ── Yallop ────────────────────────────────────────────────────
-        // CATATAN: W' dihitung dalam satuan derajat (HP dalam derajat), bukan menit busur seperti Yallop asli — sama dengan Dart.
+        // CATATAN: W' dihitung dalam satuan derajat (HP dalam derajat), bukan menit busur seperti Yallop asli — sama
+        // dengan Dart.
         $wPrime =
             0.27245
             * $moonHP

@@ -9,7 +9,10 @@ use PersisLabs\PersisTimes\Core\Astronomy\MoonLongitude;
 use PersisLabs\PersisTimes\Core\Astronomy\NutationAndObliquity;
 use PersisLabs\PersisTimes\Core\Astronomy\SunFunction;
 
-/** Paritas Nutation, SunFunction, MoonLongitude/Latitude/Distance, MoonFunction dengan Dart (port dari test/astro.test.ts). */
+/**
+ * Paritas Nutation, SunFunction, MoonLongitude/Latitude/Distance, MoonFunction dengan Dart (port dari
+ * test/astro.test.ts).
+ */
 final class AstroParityTest extends ParityTestCase
 {
     public function testAstro(): void

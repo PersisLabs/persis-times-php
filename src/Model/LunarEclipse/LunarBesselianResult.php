@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace PersisLabs\PersisTimes\Model\LunarEclipse;
 
-/** Port `LunarBesselianResult` (persis_times/lib/src/model/lunar_eclipse/lunar_besselian_result.dart). Elemen Besselian gerhana Bulan. */
+/**
+ * Port `LunarBesselianResult` (persis_times/lib/src/model/lunar_eclipse/lunar_besselian_result.dart). Elemen Besselian
+ * gerhana Bulan.
+ */
 final class LunarBesselianResult
 {
     /**

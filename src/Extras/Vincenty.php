@@ -7,7 +7,8 @@ namespace PersisLabs\PersisTimes\Extras;
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 
 /**
- * Port `extras/vincenty.ts` (= rumus jarak dari `jarak_safar_page.dart`, aplikasi PERSIS TIMES, lib/pages/lainnya_page/):
+ * Port `extras/vincenty.ts` (= rumus jarak dari `jarak_safar_page.dart`, aplikasi PERSIS TIMES,
+ * lib/pages/lainnya_page/):
  * Vincenty inverse pada ellipsoid WGS84 (pola `arahQiblaVincenty` persis_times dengan titik acuan
  * = lokasi 1), jarak km, dan parser koordinat teks (DMS / desimal).
  */
@@ -27,8 +28,13 @@ final class Vincenty
      * `$optResult`: `"Dist"` (default) = jarak meter; `"QtoP"` = azimut awal di lokasi 1 menuju lokasi 2;
      * `"PtoQ"` = azimut di lokasi 2 menuju lokasi 1 (back azimuth). Titik identik → 0.
      */
-    public static function vincentyLokasi1(float $gLon, float $gLat, float $lat1, float $lon1, string $optResult = 'Dist'): float
-    {
+    public static function vincentyLokasi1(
+        float $gLon,
+        float $gLat,
+        float $lat1,
+        float $lon1,
+        string $optResult = 'Dist'
+    ): float {
         $mf = self::mf();
         $gLatLokasi1 = $lat1;
         $gLonLokasi1 = $lon1;
@@ -116,7 +122,10 @@ final class Vincenty
         );
     }
 
-    /** Jarak lokasi 1 → lokasi 2 dalam km (`_hitungKm`); `null` bila hasil NaN/∞ (mis. titik antipodal tak konvergen). */
+    /**
+     * Jarak lokasi 1 → lokasi 2 dalam km (`_hitungKm`); `null` bila hasil NaN/∞ (mis. titik antipodal tak konvergen).
+     *
+     */
     public static function hitungJarakKm(float $lat1, float $lon1, float $lat2, float $lon2): ?float
     {
         $meter = self::vincentyLokasi1($lon2, $lat2, $lat1, $lon1, 'Dist');

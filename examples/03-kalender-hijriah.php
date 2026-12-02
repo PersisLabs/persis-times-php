@@ -38,4 +38,7 @@ echo "\nJD 2 Des 2026 19:30 WIB = " . Dart::jsStr($jdNow) . "\n";
 echo 'Kembali ke Masehi       = ' . $jd->jdkm($jdNow, 7) . ' (jam ' . $jd->jdkm($jdNow, 7, 'JAMDES') . ")\n";
 echo 'Hijriah aritmetik       = ' . $jd->jdkh($jdNow, 7, 2, 2) . "\n";
 $cjdn = floor($jdNow + 0.5 + 7 / 24);
-echo 'Hari pasaran            = ' . $jd->cjdnkh($cjdn, optResult: 'HARI') . ' ' . $jd->cjdnkh($cjdn, optResult: 'PASARAN') . "\n";
+echo 'Hari pasaran            = ' . $jd->cjdnkh($cjdn, optResult: 'HARI') . ' ' . $jd->cjdnkh(
+    $cjdn,
+    optResult: 'PASARAN'
+) . "\n";

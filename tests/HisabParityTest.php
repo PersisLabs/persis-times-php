@@ -7,7 +7,10 @@ use PersisLabs\PersisTimes\Service\HisabAwalBulanService;
 use PersisLabs\PersisTimes\Service\PetaVisibilitasService;
 use PersisLabs\PersisTimes\Service\QiblaService;
 
-/** Paritas ArahKiblat, QiblaService, HisabAwalBulanService, PetaVisibilitasService dengan Dart (port dari test/hisab.test.ts). */
+/**
+ * Paritas ArahKiblat, QiblaService, HisabAwalBulanService, PetaVisibilitasService dengan Dart (port dari
+ * test/hisab.test.ts).
+ */
 final class HisabParityTest extends ParityTestCase
 {
     public function testHisab(): void

@@ -25,7 +25,8 @@ if (!in_array('--force', $argv, true) && is_file($marker) && trim(file_get_conte
 
 $url = "https://github.com/{$lock['repo']}/releases/download/{$lock['version']}/{$lock['asset']}";
 echo "Mengunduh $url\n";
-$ctx = stream_context_create(['http' => ['follow_location' => 1, 'user_agent' => 'persis-times-php-fixtures', 'timeout' => 60]]);
+$ctx = stream_context_create(['http' => ['follow_location' => 1, 'user_agent' => 'persis-times-php-fixtures',
+    'timeout' => 60]]);
 $data = @file_get_contents($url, false, $ctx);
 if ($data === false) {
     fwrite(STDERR, "Gagal mengunduh fixture dari $url\n");
@@ -77,4 +78,5 @@ if ($written === 0) {
 
 $manifest = json_decode(file_get_contents("$outDir/manifest.json"), true, flags: JSON_THROW_ON_ERROR);
 file_put_contents($marker, "$want\n");
-echo "Fixture {$lock['version']} (persis_times {$manifest['source']['version']}, {$manifest['totalCases']} kasus) → tests/fixtures/\n";
+echo "Fixture {$lock['version']} (persis_times {$manifest['source']['version']}, "
+    . "{$manifest['totalCases']} kasus) → tests/fixtures/\n";

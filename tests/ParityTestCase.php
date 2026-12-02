@@ -92,8 +92,12 @@ abstract class ParityTestCase extends TestCase
     }
 
     /** Bandingkan secara mendalam; angka memakai toleransi relatif. Melempar dengan path bila beda. */
-    public static function assertCloseTo(mixed $actual, mixed $expected, string $path = '$', float $tol = self::REL_TOL): void
-    {
+    public static function assertCloseTo(
+        mixed $actual,
+        mixed $expected,
+        string $path = '$',
+        float $tol = self::REL_TOL
+    ): void {
         $a = self::norm($actual);
         if ((is_int($expected) || is_float($expected)) && (is_int($a) || is_float($a))) {
             $scale = max(1.0, abs((float) $expected));
@@ -131,8 +135,11 @@ abstract class ParityTestCase extends TestCase
      * Ganti nilai di bawah key `$key` (rekursif) dengan penanda bila `$isDegenerate(nilai)`.
      * Untuk besaran yang tidak terdefinisi secara fisik dan sangat sensitif terhadap selisih 1 ULP libm.
      */
-    public static function markDegenerate(string $key, callable $isDegenerate, string $marker = 'TIDAK_TERDEFINISI'): \Closure
-    {
+    public static function markDegenerate(
+        string $key,
+        callable $isDegenerate,
+        string $marker = 'TIDAK_TERDEFINISI'
+    ): \Closure {
         $walk = function (mixed $v) use (&$walk, $key, $isDegenerate, $marker): mixed {
             if (is_array($v)) {
                 return array_map($walk, $v);
@@ -153,8 +160,12 @@ abstract class ParityTestCase extends TestCase
      * Jalankan semua kasus fixture `$area` lewat `$dispatch(fn, args)` dan laporkan semua kegagalan sekaligus.
      * Kasus yang di Dart melempar exception (`{"error": ...}`) lolos bila port PHP juga melempar.
      */
-    protected function runParity(string $area, callable $dispatch, float $tol = self::REL_TOL, ?callable $canonical = null): void
-    {
+    protected function runParity(
+        string $area,
+        callable $dispatch,
+        float $tol = self::REL_TOL,
+        ?callable $canonical = null
+    ): void {
         $failures = [];
         $cases = self::loadFixture($area);
         foreach ($cases as $c) {
@@ -182,11 +193,13 @@ abstract class ParityTestCase extends TestCase
             }
         }
         self::assertNotEmpty($cases, "Fixture $area kosong");
-        self::assertSame([], array_slice($failures, 0, 25), count($failures) . " dari " . count($cases) . " kasus $area gagal");
+        self::assertSame([], array_slice($failures, 0, 25), count($failures) . " dari " . count($cases)
+            . " kasus $area gagal");
     }
 
     private static function show(mixed $v): string
     {
-        return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: get_debug_type($v);
+        return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_PARTIAL_OUTPUT_ON_ERROR)
+            ?: get_debug_type($v);
     }
 }

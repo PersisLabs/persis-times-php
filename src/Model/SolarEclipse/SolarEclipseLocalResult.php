@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Model\SolarEclipse;
 
 use PersisLabs\PersisTimes\Model\HelperEclipse\EclipseEphemerisBody;
 
-/** Port `SolarEclipseLocalResult` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_local_result.dart). Hasil hisab gerhana Matahari lokal (kontak U1–U4, azimut/altitude, magnitudo, obskurasi, durasi). Waktu dalam JD. */
+/**
+ * Port `SolarEclipseLocalResult` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_local_result.dart). Hasil
+ * hisab gerhana Matahari lokal (kontak U1–U4, azimut/altitude, magnitudo, obskurasi, durasi). Waktu dalam JD.
+ */
 final class SolarEclipseLocalResult
 {
     // CATATAN: field wajib diletakkan di depan (PHP tidak mengizinkan parameter wajib setelah parameter opsional);

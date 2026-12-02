@@ -52,17 +52,36 @@ final class ExtrasParityTest extends ParityTestCase
                     return VisibilityEngine::saao($a[0], $a[1]);
                 case 've.bisectLinear':
                     [$k, $c, $thr, $lim] = $a;
-                    return VisibilityEngine::bisect(static fn (float $lon): float => $lon > $lim ? -INF : $lon * $k + $c, $thr);
+                    return VisibilityEngine::bisect(static fn (float $lon): float => $lon > $lim ? -INF : $lon * $k
+                        + $c, $thr);
                 case 've.calcSunset':
                     return VisibilityEngine::calcSunset($a[0], $a[1], $a[2], $a[3], $a[4], $sn($a[5]));
                 case 've.sunsetValues':
-                    return VisibilityEngine::sunsetValues($a[0], $a[1], $a[2], $a[3], $a[4], $a[5], $sn($a[6]), $mo($a[6]));
+                    return VisibilityEngine::sunsetValues(
+                        $a[0],
+                        $a[1],
+                        $a[2],
+                        $a[3],
+                        $a[4],
+                        $a[5],
+                        $sn($a[6]),
+                        $mo($a[6])
+                    );
                 case 've.ghurub00UTCode':
                     return VisibilityEngine::ghurub00UTCode($a[0], $a[1], $a[2], $a[3], $a[4], $sn($a[5]));
                 case 've.bisectMoonAlt0':
                     return VisibilityEngine::bisectMoonAlt0($a[0], $a[1], $a[2], $a[3], $sn($a[4]), $mo($a[4]));
                 case 've.bisectIjtimakTopo':
-                    return VisibilityEngine::bisectIjtimakTopo($a[0], $a[1], $a[2], $a[3], $a[4], $a[5], $sn($a[6]), $mo($a[6]));
+                    return VisibilityEngine::bisectIjtimakTopo(
+                        $a[0],
+                        $a[1],
+                        $a[2],
+                        $a[3],
+                        $a[4],
+                        $a[5],
+                        $sn($a[6]),
+                        $mo($a[6])
+                    );
                 case 've.bisectAltLine':
                     return VisibilityEngine::bisectAltLine($a[0], $a[1], $a[2], $a[3], $a[4], $sn($a[5]), $mo($a[5]));
                 case 've.bisectSunset00UT':
@@ -88,7 +107,8 @@ final class ExtrasParityTest extends ParityTestCase
                     return get_object_vars($r) + ['csv' => $r->toCsv()];
                 case 'ks.optics':
                     $o = new KastnerOptics(...$a[0]);
-                    return ['ft' => $o->ft(), 'de' => $o->de(), 'dm' => $o->dm(), 'fp' => $o->fp(), 'fa' => $o->fa(), 'fm' => $o->fm(),
+                    return ['ft' => $o->ft(), 'de' => $o->de(), 'dm' => $o->dm(), 'fp' => $o->fp(), 'fa' => $o->fa(),
+                        'fm' => $o->fm(),
                         'fr' => $o->fr()];
                 case 'ks.gabungkanKata':
                     return Kastner::gabungkanKata($a[0]);
@@ -132,7 +152,11 @@ final class ExtrasParityTest extends ParityTestCase
 
                 // ── Hari raya ──
                 case 'hr.hitungHariRaya':
-                    return (object) HariRaya::hitungHariRaya($a[0], new TanggalSipil(tahun: $a[1], bulan: $a[2], tanggal: $a[3]));
+                    return (object) HariRaya::hitungHariRaya($a[0], new TanggalSipil(
+                        tahun: $a[1],
+                        bulan: $a[2],
+                        tanggal: $a[3]
+                    ));
                 case 'hr.cjdnAwalBulan':
                     return HariRaya::cjdnAwalBulan($a[0], $a[1], $a[2]);
                 case 'hr.isRamadanMalam':
@@ -156,7 +180,11 @@ final class ExtrasParityTest extends ParityTestCase
                     return array_map(static fn (ContactCircle $c) => [
                         'key' => $c->key,
                         'n' => count($c->points),
-                        'points' => array_values(array_filter($c->points, static fn (int $i) => $i % 45 === 0, ARRAY_FILTER_USE_KEY)),
+                        'points' => array_values(array_filter(
+                            $c->points,
+                            static fn (int $i) => $i % 45 === 0,
+                            ARRAY_FILTER_USE_KEY
+                        )),
                         'segments' => array_map('count', GerhanaBulanPeta::splitAtAntimeridian($c->points)),
                     ], GerhanaBulanPeta::buildContactCircles(static fn (string $k) => $contacts[$k] ?? null));
             }

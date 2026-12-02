@@ -94,7 +94,8 @@ final class LunarParityTest extends ParityTestCase
         return [
             'tahunHijri' => $r->tahunHijri,
             'bulanHijri' => $r->bulanHijri,
-            ...self::pick($r, ['p1', 'u1', 'u2', 'mx', 'u3', 'u4', 'p4', 'durasiPenumbral', 'durasiUmbral', 'durasiTotal']),
+            ...self::pick($r, ['p1', 'u1', 'u2', 'mx', 'u3', 'u4', 'p4', 'durasiPenumbral', 'durasiUmbral',
+                'durasiTotal']),
             'besselian' => self::serBessel($r->besselian),
             'sun' => self::serBody($r->sun),
             'moon' => self::serBody($r->moon),

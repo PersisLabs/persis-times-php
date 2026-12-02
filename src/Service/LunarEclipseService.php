@@ -18,7 +18,10 @@ use PersisLabs\PersisTimes\Model\LunarEclipse\LunarEclipseGlobalSummary;
 use PersisLabs\PersisTimes\Model\LunarEclipse\LunarEclipseLocalResult;
 use PersisLabs\PersisTimes\Model\LunarEclipse\LunarEclipseLocalSummary;
 
-/** Port `LunarEclipseService` (persis_times/lib/src/service/lunar_eclipse_service.dart). Hisab gerhana Bulan dengan elemen Besselian. */
+/**
+ * Port `LunarEclipseService` (persis_times/lib/src/service/lunar_eclipse_service.dart). Hisab gerhana Bulan dengan
+ * elemen Besselian.
+ */
 final class LunarEclipseService
 {
     public readonly JulianDay $julDay;
@@ -488,7 +491,10 @@ final class LunarEclipseService
             $tx = fdiv(-($xVal * $xDer + $yVal * $yDer), $n2);
         }
 
-        if ($xVal === null || $yVal === null || $xDer === null || $yDer === null || $f1 === null || $f2 === null || $sm === null) {
+        if (
+            $xVal === null || $yVal === null || $xDer === null || $yDer === null || $f1 === null || $f2 === null
+            || $sm === null
+        ) {
             return null;
         }
 

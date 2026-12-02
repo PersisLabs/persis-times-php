@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Core\Astronomy;
 
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 
-/** Port `NutationCalculator` (persis_times/lib/src/core/astronomy/nutation_meeus.dart) — nutasi & obliquitas ekliptika (Meeus, Astronomical Algorithms bab 22). */
+/**
+ * Port `NutationCalculator` (persis_times/lib/src/core/astronomy/nutation_meeus.dart) — nutasi & obliquitas ekliptika
+ * (Meeus, Astronomical Algorithms bab 22).
+ */
 class NutationCalculator
 {
     /**

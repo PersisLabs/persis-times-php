@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Model\SolarEclipse;
 
 use PersisLabs\PersisTimes\Model\HelperEclipse\EclipseEphemerisBodyGlobal;
 
-/** Port `SolarEclipseGlobalSummary` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_global_range_result.dart). Ringkasan gerhana Matahari global per bulan Hijriah (hasil `solarEclipseGlobalRangeHijri`). */
+/**
+ * Port `SolarEclipseGlobalSummary` (persis_times/lib/src/model/solar_eclipse/solar_eclipse_global_range_result.dart).
+ * Ringkasan gerhana Matahari global per bulan Hijriah (hasil `solarEclipseGlobalRangeHijri`).
+ */
 final class SolarEclipseGlobalSummary
 {
     // CATATAN: field wajib diletakkan di depan (PHP tidak mengizinkan parameter wajib setelah parameter opsional);

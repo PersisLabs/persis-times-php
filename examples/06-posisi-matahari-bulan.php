@@ -22,18 +22,21 @@ $saat = ['tglM' => 2, 'blnM' => 12, 'thnM' => 2026, 'jam' => 6, 'menit' => 0, 'd
 $sun = (new SunService())->calculate(...$saat, ...$lokasi);
 $moon = (new MoonService())->calculate(...$saat, ...$lokasi);
 echo '2 Des 2026 06:00 WIB, Jakarta (JD ' . Dart::jsStr($sun->jd) . ', ΔT ' . Dart::toFixed($sun->deltaT, 2) . " s)\n";
-echo '  Matahari: deklinasi ' . $mf->dddms($sun->geoDeclinationApparent, sdp: 1) . ', jarak ' . Dart::toFixed($sun->geoDistanceAu, 6)
+echo '  Matahari: deklinasi ' . $mf->dddms($sun->geoDeclinationApparent, sdp: 1) . ', jarak '
+    . Dart::toFixed($sun->geoDistanceAu, 6)
     . " AU\n";
 echo '  Bulan   : RA ' . $mf->dhhms($moon->geoRightAscensionApparent / 15, secDecPlaces: 1) . ', deklinasi '
     . $mf->dddms($moon->geoDeclinationApparent, sdp: 1) . "\n";
-echo '            jarak ' . Dart::toFixed($moon->geoDistanceKm, 0) . ' km, iluminasi ' . Dart::toFixed($moon->geoIlluminatedFraction, 1)
+echo '            jarak ' . Dart::toFixed($moon->geoDistanceKm, 0) . ' km, iluminasi '
+    . Dart::toFixed($moon->geoIlluminatedFraction, 1)
     . "%\n";
 echo '            tinggi ' . Dart::toFixed($moon->topoAltitudeCenterObserved, 2) . '°, azimut ' . Dart::toFixed(
     $moon->topoAzimuthApparent,
     2
 ) . "°\n";
 $jamLokal = fn (?float $x) => $x ? $mf->dhhm((float) $jdc->jdkm($x, 7, 'JAMDES')) : '-';
-echo '            terbit ' . $jamLokal($moon->jdMoonRise) . ', transit ' . $jamLokal($moon->jdMoonTransit) . ', terbenam '
+echo '            terbit ' . $jamLokal($moon->jdMoonRise) . ', transit ' . $jamLokal($moon->jdMoonTransit)
+    . ', terbenam '
     . $jamLokal($moon->jdMoonSet) . " WIB\n";
 
 // 2) Fungsi tingkat rendah: argumen (jd UT, deltaT, bujur, lintang, elevasi, ...).
@@ -62,7 +65,10 @@ echo '  tinggi Bulan toposentris (htc)     ' . Dart::toFixed($mo->moonTopocentri
 echo '  elongasi Bulan–Matahari (geo)      ' . Dart::toFixed($mo->moonSunGeocentricElongation($jd, $dT), 4) . "°\n";
 
 // 3) Algoritma Meeus (lebih ringan, presisi sedikit di bawah VSOP87/ELP).
-echo '  deklinasi Matahari Meeus vs VSOP   ' . Dart::toFixed((new SunCalculator())->sunGeocentricDeclination($jd, $dT), 6) . '° vs '
+echo '  deklinasi Matahari Meeus vs VSOP   ' . Dart::toFixed(
+    (new SunCalculator())->sunGeocentricDeclination($jd, $dT),
+    6
+) . '° vs '
     . Dart::toFixed($sf->sunGeocentricDeclination($jd, $dT), 6) . "°\n";
 
 // 4) Format sudut & jam.

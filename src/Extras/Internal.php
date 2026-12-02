@@ -91,7 +91,10 @@ final class Internal
         return new TanggalSipil(tahun: $y + ($m <= 2 ? 1 : 0), bulan: $m, tanggal: $d);
     }
 
-    /** Hari sejak epoch dari tanggal sipil yang boleh di luar rentang (dinormalkan seperti `Date.UTC`/`DateTime` Dart). */
+    /**
+     * Hari sejak epoch dari tanggal sipil yang boleh di luar rentang (dinormalkan seperti `Date.UTC`/`DateTime` Dart).
+     *
+     */
     private static function hariSejakEpoch(int $tahun, int $bulan, int $tanggal): int
     {
         $m0 = $bulan - 1;

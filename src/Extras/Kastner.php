@@ -158,7 +158,13 @@ final class Kastner
             $sunAltV = $sn->sunTopocentricAltitude($jd, $dltT, $lon, $lat, $elev, $pres, $temp, 'htac');
             $sunDep = -1 * $sunAltV;
             $relAzm = abs(
-                $mo->moonTopocentricAzimuth($jd, $dltT, $lon, $lat, $elev) - $sn->sunTopocentricAzimuth($jd, $dltT, $lon, $lat, $elev),
+                $mo->moonTopocentricAzimuth($jd, $dltT, $lon, $lat, $elev) - $sn->sunTopocentricAzimuth(
+                    $jd,
+                    $dltT,
+                    $lon,
+                    $lat,
+                    $elev
+                ),
             );
 
             // Kecerahan langit latar: interpolasi Log L pada z = 90 dan z = 30
@@ -275,7 +281,8 @@ final class Kastner
             twSipil: $twSipil,
             twNaut: $twNaut,
             twAstro: $twAstro,
-            firstStr: array_map(static fn (int $k): string => $firstMin[$k] >= 0 ? $jam($firstMin[$k]) : '-', [0, 1, 2]),
+            firstStr: array_map(static fn (int $k): string => $firstMin[$k] >= 0 ? $jam($firstMin[$k]) : '-', [0, 1,
+                2]),
             maxStr: array_map(
                 static fn (int $k): string => $maxDm[$k] >= 0 && $maxMin[$k] >= 0 ? $jam($maxMin[$k]) : '-',
                 [0, 1, 2],

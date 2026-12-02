@@ -6,7 +6,10 @@ namespace PersisLabs\PersisTimes\Model\LunarEclipse;
 
 use PersisLabs\PersisTimes\Model\HelperEclipse\EclipseEphemerisBody;
 
-/** Port `LunarEclipseGlobalSummary` (persis_times/lib/src/model/lunar_eclipse/lunar_eclipse_global_range_result.dart). */
+/**
+ * Port `LunarEclipseGlobalSummary` (persis_times/lib/src/model/lunar_eclipse/lunar_eclipse_global_range_result.dart).
+ *
+ */
 final class LunarEclipseGlobalSummary
 {
     public function __construct(

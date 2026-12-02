@@ -9,7 +9,8 @@ use PersisLabs\PersisTimes\Service\SolarEclipseService;
 /** Paritas SolarEclipseService (gerhana Matahari) dengan Dart (port dari test/solar.test.ts). */
 final class SolarParityTest extends ParityTestCase
 {
-    // Daftar field model, sama dengan serialisasi eksplisit di generator/bin/gen_solar.dart (repo persis-times-fixtures).
+    // Daftar field model, sama dengan serialisasi eksplisit di generator/bin/gen_solar.dart (repo
+    // persis-times-fixtures).
     private const GLOBAL_KEYS = [
         'ada', 'keterangan', 'besselian', 'p1TD', 'u1TD', 'c1TD', 'u2TD', 'p2TD', 'mxTD', 'p3TD', 'u3TD', 'c2TD',
         'u4TD', 'p4TD', 'p1UT', 'u1UT', 'c1UT', 'u2UT', 'p2UT', 'mxUT', 'p3UT', 'u3UT', 'c2UT', 'u4UT', 'p4UT',

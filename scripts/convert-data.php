@@ -16,7 +16,11 @@ $pkg = $argv[1] ?? getenv('HOME') . '/.pub-cache/hosted/pub.dev/persis_times-1.0
 $srcDir = "$pkg/lib/src/data";
 $outDir = __DIR__ . '/../data';
 if (!is_dir($srcDir)) {
-    fwrite(STDERR, "Folder data Dart tidak ada: $srcDir (jalankan `dart pub get` pada proyek yang memakai persis_times)\n");
+    fwrite(
+        STDERR,
+        "Folder data Dart tidak ada: $srcDir "
+        . "(jalankan `dart pub get` pada proyek yang memakai persis_times)\n"
+    );
     exit(1);
 }
 
@@ -29,7 +33,12 @@ foreach ($files as $file) {
         throw new RuntimeException("Format tidak dikenali: $file");
     }
     $class = $m[1];
-    preg_match_all('/static\s+const\s+List<List<double>>\s+(\w+)\s*=\s*(\[[\s\S]*?\]);/', $dart, $fields, PREG_SET_ORDER);
+    preg_match_all(
+        '/static\s+const\s+List<List<double>>\s+(\w+)\s*=\s*(\[[\s\S]*?\]);/',
+        $dart,
+        $fields,
+        PREG_SET_ORDER
+    );
     if (!$fields) {
         throw new RuntimeException("Tidak ada tabel di $file");
     }

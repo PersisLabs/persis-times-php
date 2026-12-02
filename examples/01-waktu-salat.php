@@ -27,7 +27,10 @@ foreach (get_object_vars($hari) as $nama => $v) {
 
 // 2) Bandingkan metode: sudut Subuh/Isya berbeda.
 echo "\nSubuh & Isya per metode:\n";
-foreach ([PrayerMethod::kemenagRI(), PrayerMethod::muhammadiyah(), PrayerMethod::muslimWorldLeague(), PrayerMethod::ummulQura()] as $m) {
+foreach (
+    [PrayerMethod::kemenagRI(), PrayerMethod::muhammadiyah(), PrayerMethod::muslimWorldLeague(),
+    PrayerMethod::ummulQura()] as $m
+) {
     $r = $salat->waktuSalatHarian(...$jakarta, tglM: 2, blnM: 12, thnM: 2026, prayerMethod: $m);
     printf("  %-20s subuh %s  isya %s\n", $m->name, $mf->dhhm($r->subuh->time), $mf->dhhm($r->isya->time));
 }
@@ -42,7 +45,11 @@ $kustom = $salat->waktuSalatHarian(
     ihtySubuh: 3,
     ihtyMagrib: 3,
 );
-printf("\nKustom -19/-17 (+3 menit): subuh %s, magrib %s\n", $mf->dhhm($kustom->subuh->time), $mf->dhhm($kustom->magrib->time));
+printf(
+    "\nKustom -19/-17 (+3 menit): subuh %s, magrib %s\n",
+    $mf->dhhm($kustom->subuh->time),
+    $mf->dhhm($kustom->magrib->time)
+);
 
 // 4) Jadwal rentang tanggal (mis. awal Ramadhan 1448 H). Nilai = jam desimal.
 $rentang = $salat->getSalatRange(
@@ -57,7 +64,13 @@ $rentang = $salat->getSalatRange(
 );
 echo "\nTanggal      Subuh  Magrib Isya\n";
 foreach ($rentang as $i => $row) {
-    printf("  %02d-02-2027 %s  %s  %s\n", 8 + $i, $mf->dhhm($row['subuh']), $mf->dhhm($row['magrib']), $mf->dhhm($row['isya']));
+    printf(
+        "  %02d-02-2027 %s  %s  %s\n",
+        8 + $i,
+        $mf->dhhm($row['subuh']),
+        $mf->dhhm($row['magrib']),
+        $mf->dhhm($row['isya'])
+    );
 }
 
 // 5) Lintang tinggi: status bukan "normal" ketika Matahari tidak cukup turun.

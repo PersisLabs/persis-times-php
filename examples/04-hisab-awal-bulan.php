@@ -11,7 +11,10 @@ use PersisLabs\PersisTimes\Service\HisabAwalBulanService;
 $mf = new MathFunction();
 $jd = new JulianDay();
 $tmZn = 7;
-$waktu = fn (float $x) => $jd->jdkm($x, $tmZn) . ' ' . $mf->dhhms((float) $jd->jdkm($x, $tmZn, 'JAMDES'), secDecPlaces: 0) . ' WIB';
+$waktu = fn (float $x) => $jd->jdkm($x, $tmZn) . ' ' . $mf->dhhms(
+    (float) $jd->jdkm($x, $tmZn, 'JAMDES'),
+    secDecPlaces: 0
+) . ' WIB';
 $status = fn (float $s) => $s == 1 ? 'memenuhi' : 'tidak memenuhi';
 
 foreach ([0, 1] as $tbhHari) {
@@ -33,9 +36,12 @@ foreach ([0, 1] as $tbhHari) {
     echo '  Ghurub Matahari        ' . $waktu($h->sunsetJD) . "\n";
     echo '  Terbenam Bulan         ' . ($h->moonsetJD ? $waktu($h->moonsetJD) : '-') . "\n";
     echo '  Umur hilal             ' . $mf->dhhm(($h->sunsetJD - $h->geojdIjtimak) * 24, optResult: 'HHMM') . "\n";
-    echo '  Tinggi hilal hakiki    ' . $mf->dddms($h->moonTopo->altitudeAirlessCenter, sdp: 0) . " (toposentris, pusat piringan)\n";
-    echo "  Tinggi hilal mar'i     " . $mf->dddms($h->moonTopo->altitudeObservedUpper, sdp: 0) . " (+refraksi, piringan atas)\n";
-    echo '  Elongasi (geo / topo)  ' . Dart::toFixed($h->hilal->elongationGeo, 2) . '° / ' . Dart::toFixed($h->hilal->elongationTopo, 2)
+    echo '  Tinggi hilal hakiki    ' . $mf->dddms($h->moonTopo->altitudeAirlessCenter, sdp: 0)
+        . " (toposentris, pusat piringan)\n";
+    echo "  Tinggi hilal mar'i     " . $mf->dddms($h->moonTopo->altitudeObservedUpper, sdp: 0)
+        . " (+refraksi, piringan atas)\n";
+    echo '  Elongasi (geo / topo)  ' . Dart::toFixed($h->hilal->elongationGeo, 2) . '° / '
+        . Dart::toFixed($h->hilal->elongationTopo, 2)
         . "°\n";
     echo '  q Odeh                 ' . Dart::toFixed($h->hilal->qOdeh, 3) . "\n";
     echo '  Kriteria MABIMS        ' . $status($h->imkanMabimsStatus) . "\n";
