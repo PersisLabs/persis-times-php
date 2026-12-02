@@ -289,4 +289,3 @@ class NutationCalculator
         return $eps;
     }
 }
-

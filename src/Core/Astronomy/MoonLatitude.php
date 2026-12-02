@@ -46,17 +46,17 @@ class MoonLatitude
     // Key cache: (jde, opt) — sama seperti MoonLongitude, karena
     // "Appa" vs "True" mengubah hasil akhir (ada/tidaknya term abr).
     // ═══════════════════════════════════════════════════════════════
-    private ?float $_cacheJde = null;
-    private ?string $_cacheOpt = null;
-    private ?float $_cacheResult = null;
+    private ?float $cacheJde = null;
+    private ?string $cacheOpt = null;
+    private ?float $cacheResult = null;
 
     public function moonGeocentricLatitude(float $jd, float $deltaT, string $opt): float
     {
         $jde = $jd + $deltaT / 86400.0;
 
         // ✅ Cek cache: jde DAN opt harus sama
-        if ($this->_cacheJde === $jde && $this->_cacheOpt === $opt && $this->_cacheResult !== null) {
-            return $this->_cacheResult;
+        if ($this->cacheJde === $jde && $this->cacheOpt === $opt && $this->cacheResult !== null) {
+            return $this->cacheResult;
         }
 
         // waktu Julian Century
@@ -246,9 +246,9 @@ class MoonLatitude
         }
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJde = $jde;
-        $this->_cacheOpt = $opt;
-        $this->_cacheResult = $result;
+        $this->cacheJde = $jde;
+        $this->cacheOpt = $opt;
+        $this->cacheResult = $result;
         return $result;
     }
 }

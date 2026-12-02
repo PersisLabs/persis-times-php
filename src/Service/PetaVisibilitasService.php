@@ -17,17 +17,17 @@ use PersisLabs\PersisTimes\Model\AwalBulan\PetaVisibilitasHilalResult;
 class PetaVisibilitasService
 {
     // Objek astronomi dibuat sekali, dipakai ulang
-    private readonly MoonFunction $_mo;
-    private readonly SunFunction $_sn;
-    private readonly DynamicalTime $_dt;
-    private readonly MathFunction $_mf;
+    private readonly MoonFunction $mo;
+    private readonly SunFunction $sn;
+    private readonly DynamicalTime $dt;
+    private readonly MathFunction $mf;
 
     public function __construct()
     {
-        $this->_mo = new MoonFunction();
-        $this->_sn = new SunFunction();
-        $this->_dt = new DynamicalTime();
-        $this->_mf = new MathFunction();
+        $this->mo = new MoonFunction();
+        $this->sn = new SunFunction();
+        $this->dt = new DynamicalTime();
+        $this->mf = new MathFunction();
     }
 
     /**
@@ -37,9 +37,9 @@ class PetaVisibilitasService
      */
     public function preHitung(float $blnH, float $thnH): array
     {
-        $jd1 = $this->_mo->geocentricConjunction($blnH, $thnH, 0.0, 'Ijtima');
-        $dT = $this->_dt->deltaT(floor($jd1) + 0.5);
-        $jd2 = $this->_mo->geocentricConjunction($blnH, $thnH, $dT, 'Ijtima');
+        $jd1 = $this->mo->geocentricConjunction($blnH, $thnH, 0.0, 'Ijtima');
+        $dT = $this->dt->deltaT(floor($jd1) + 0.5);
+        $jd2 = $this->mo->geocentricConjunction($blnH, $thnH, $dT, 'Ijtima');
         return ['jdIjtimak' => $jd2, 'deltaT' => $dT];
     }
 
@@ -64,34 +64,34 @@ class PetaVisibilitasService
             $dT = $deltaT;
         } else {
             // Hitung sendiri (perilaku lama, backward-compatible)
-            $jd1 = $this->_mo->geocentricConjunction($blnH, $thnH, 0.0, 'Ijtima');
-            $dT = $this->_dt->deltaT(floor($jd1) + 0.5);
-            $geojdIjtimak2 = $this->_mo->geocentricConjunction($blnH, $thnH, $dT, 'Ijtima');
+            $jd1 = $this->mo->geocentricConjunction($blnH, $thnH, 0.0, 'Ijtima');
+            $dT = $this->dt->deltaT(floor($jd1) + 0.5);
+            $geojdIjtimak2 = $this->mo->geocentricConjunction($blnH, $thnH, $dT, 'Ijtima');
         }
 
-        $sunsetJD = $this->_sn->jdGhurubSyams($geojdIjtimak2 + $tbhHari, $gLat, $gLon, 0.0, $tmZn);
+        $sunsetJD = $this->sn->jdGhurubSyams($geojdIjtimak2 + $tbhHari, $gLat, $gLon, 0.0, $tmZn);
 
-        $moonGeoAlt = $this->_mo->moonGeocentricAltitude($sunsetJD, $dT, $gLon, $gLat);
+        $moonGeoAlt = $this->mo->moonGeocentricAltitude($sunsetJD, $dT, $gLon, $gLat);
 
-        $moonTopoAirlessCenter = $this->_mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
+        $moonTopoAirlessCenter = $this->mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
 
-        $sunTopoAirlessCenter = $this->_sn->sunTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
+        $sunTopoAirlessCenter = $this->sn->sunTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htc');
 
-        $moonTopoObsCenter = $this->_mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htoc');
+        $moonTopoObsCenter = $this->mo->moonTopocentricAltitude($sunsetJD, $dT, $gLon, $gLat, 0.0, 1010.0, 10.0, 'htoc');
 
-        $elongGeo = $this->_mo->moonSunGeocentricElongation($sunsetJD, $dT);
-        $elongTopo = $this->_mo->moonSunTopocentricElongation($sunsetJD, $dT, $gLon, $gLat, 0.0);
+        $elongGeo = $this->mo->moonSunGeocentricElongation($sunsetJD, $dT);
+        $elongTopo = $this->mo->moonSunTopocentricElongation($sunsetJD, $dT, $gLon, $gLat, 0.0);
 
         $arcv = $moonTopoAirlessCenter + abs($sunTopoAirlessCenter);
 
-        $sd = $this->_mo->moonTopocentricSemidiameter($sunsetJD, $dT, $gLon, $gLat, 0.0);
-        $crescentWidthDeg = $sd * (1 - cos($this->_mf->rad($elongTopo)));
+        $sd = $this->mo->moonTopocentricSemidiameter($sunsetJD, $dT, $gLon, $gLat, 0.0);
+        $crescentWidthDeg = $sd * (1 - cos($this->mf->rad($elongTopo)));
         $crescentWidthArcmin = $crescentWidthDeg * 60;
 
-        $moonHP = $this->_mo->moonEquatorialHorizontalParallax($sunsetJD, $dT);
+        $moonHP = $this->mo->moonEquatorialHorizontalParallax($sunsetJD, $dT);
 
-        $moonAz = $this->_mo->moonTopocentricAzimuth($sunsetJD, $dT, $gLon, $gLat, 0.0);
-        $sunAz = $this->_sn->sunTopocentricAzimuth($sunsetJD, $dT, $gLon, $gLat, 0.0);
+        $moonAz = $this->mo->moonTopocentricAzimuth($sunsetJD, $dT, $gLon, $gLat, 0.0);
+        $sunAz = $this->sn->sunTopocentricAzimuth($sunsetJD, $dT, $gLon, $gLat, 0.0);
         // CATATAN: selisih azimut tidak dinormalisasi ke [0, 180] — sama dengan Dart.
         $daz = abs($moonAz - $sunAz);
 
@@ -108,8 +108,8 @@ class PetaVisibilitasService
         $wPrime =
             0.27245
             * $moonHP
-            * (1 + sin($this->_mf->rad($moonGeoAlt)) * sin($this->_mf->rad($moonHP)))
-            * (1 - cos($this->_mf->rad($elongTopo)));
+            * (1 + sin($this->mf->rad($moonGeoAlt)) * sin($this->mf->rad($moonHP)))
+            * (1 - cos($this->mf->rad($elongTopo)));
 
         $qYallop =
             ($arcv - (11.8371 - 6.3226 * $wPrime + 0.7319 * $wPrime ** 2 - 0.1018 * $wPrime ** 3)) / 10;

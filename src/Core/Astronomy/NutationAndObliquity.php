@@ -643,5 +643,4 @@ class NutationAndObliquity
         $eps = $eps0 + $dltEps;
         return $eps;
     }
-
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="persis-times">
+    <description>PSR-12 untuk persis-times-php.</description>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <file>src</file>
+    <file>tests</file>
+    <file>scripts</file>
+    <file>examples</file>
+    <exclude-pattern>tests/fixtures/*</exclude-pattern>
+
+    <rule ref="PSR12"/>
+
+    <!-- Rumus dan string format dipertahankan sama dengan sumber Dart/TS; baris panjang boleh. -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="140"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+    </rule>
+    <!-- Script CLI dan contoh boleh berisi kode tingkat atas. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>scripts/*</exclude-pattern>
+        <exclude-pattern>examples/*</exclude-pattern>
+    </rule>
+</ruleset>

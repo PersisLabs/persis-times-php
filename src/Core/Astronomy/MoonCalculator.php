@@ -579,12 +579,12 @@ class MoonCalculator
         $dec = $this->moonGeocentricDeclination($jd, $deltaT);
         $azm = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lha)),
-                            cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lha)),
+                    cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dec)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -853,12 +853,12 @@ class MoonCalculator
 
         $azmP = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lhaP)),
-                            cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lhaP)),
+                    cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dltP)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -866,8 +866,16 @@ class MoonCalculator
         return $azmP;
     }
 
-    public function moonTopocentricAltitude(float $jd, float $deltaT, float $gLon, float $gLat, float $elev, float $pres, float $temp, string $opt): float
-    {
+    public function moonTopocentricAltitude(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        float $pres,
+        float $temp,
+        string $opt
+    ): float {
         $dec = $this->moonTopocentricDeclination($jd, $deltaT, $gLon, $gLat, $elev);
         $lHA = $this->moonTopocentricLocalHourAngel($jd, $deltaT, $gLon, $gLat, $elev);
 
@@ -1601,8 +1609,15 @@ class MoonCalculator
         }
     }
 
-    public function topocentricConjunction(int $hijriMonth, int $hijriYear, float $deltaT, float $gLon, float $gLat, float $elev, string $optR): float
-    {
+    public function topocentricConjunction(
+        int $hijriMonth,
+        int $hijriYear,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        string $optR
+    ): float {
         $jdNMTopo = 0.0;
         $jdNM = $this->moonPhasesModified($hijriMonth, $hijriYear, 1);
 
@@ -1650,8 +1665,17 @@ class MoonCalculator
         }
     }
 
-    public function moonTransitRiseSet(float $tglM, float $blnM, float $thnM, float $gLon, float $gLat, float $elev, float $tmZn, string $trsType, int $maxItr): float
-    {
+    public function moonTransitRiseSet(
+        float $tglM,
+        float $blnM,
+        float $thnM,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        float $tmZn,
+        string $trsType,
+        int $maxItr
+    ): float {
         $alphaMm1d = 0.0;
         $alphaM00d = 0.0;
         $alphaMp1d = 0.0;
@@ -1809,4 +1833,3 @@ class MoonCalculator
         return $ttrs;
     }
 }
-

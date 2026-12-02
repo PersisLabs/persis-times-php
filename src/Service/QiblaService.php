@@ -19,13 +19,13 @@ use PersisLabs\PersisTimes\Model\Qibla\QiblaResult;
  */
 class QiblaService
 {
-    private readonly ArahKiblat $_aq;
-    private readonly JulianDay $_jd;
+    private readonly ArahKiblat $aq;
+    private readonly JulianDay $julianDay;
 
     public function __construct()
     {
-        $this->_aq = new ArahKiblat();
-        $this->_jd = new JulianDay();
+        $this->aq = new ArahKiblat();
+        $this->julianDay = new JulianDay();
     }
 
     /** Arah, jarak, bayangan kiblat harian, rashdul kiblat & antipoda untuk satu tanggal/lokasi. */
@@ -39,18 +39,18 @@ class QiblaService
         string $azQiblat = 'spherical',
     ): QiblaResult {
         return new QiblaResult(
-            arahSpherical: $this->_aq->arahQiblatSpherical($gLon, $gLat),
-            arahEllipsoid: $this->_aq->arahQiblaWithEllipsoidCorrection($gLon, $gLat),
-            arahVincenty: $this->_aq->arahQiblaVincenty($gLon, $gLat, 'PtoQ'),
-            jarakSphericalKm: $this->_aq->jarakQiblatSpherical($gLon, $gLat),
-            jarakEllipsoidKm: $this->_aq->jarakQiblatEllipsoid($gLon, $gLat),
-            jarakVincentyKm: $this->_aq->arahQiblaVincenty($gLon, $gLat, 'Dist') / 1000.0,
-            bayangan1: $this->_aq->bayanganQiblatHarian($gLon, $gLat, $tglM, $blnM, $thnM, $tmZn, $azQiblat, 1),
-            bayangan2: $this->_aq->bayanganQiblatHarian($gLon, $gLat, $tglM, $blnM, $thnM, $tmZn, $azQiblat, 2),
-            rashdul1: $this->_aq->rashdulQiblat($thnM, $tmZn, 1),
-            rashdul2: $this->_aq->rashdulQiblat($thnM, $tmZn, 2),
-            antipoda1: $this->_aq->antipodaKabah($thnM, $tmZn, 1),
-            antipoda2: $this->_aq->antipodaKabah($thnM, $tmZn, 2),
+            arahSpherical: $this->aq->arahQiblatSpherical($gLon, $gLat),
+            arahEllipsoid: $this->aq->arahQiblaWithEllipsoidCorrection($gLon, $gLat),
+            arahVincenty: $this->aq->arahQiblaVincenty($gLon, $gLat, 'PtoQ'),
+            jarakSphericalKm: $this->aq->jarakQiblatSpherical($gLon, $gLat),
+            jarakEllipsoidKm: $this->aq->jarakQiblatEllipsoid($gLon, $gLat),
+            jarakVincentyKm: $this->aq->arahQiblaVincenty($gLon, $gLat, 'Dist') / 1000.0,
+            bayangan1: $this->aq->bayanganQiblatHarian($gLon, $gLat, $tglM, $blnM, $thnM, $tmZn, $azQiblat, 1),
+            bayangan2: $this->aq->bayanganQiblatHarian($gLon, $gLat, $tglM, $blnM, $thnM, $tmZn, $azQiblat, 2),
+            rashdul1: $this->aq->rashdulQiblat($thnM, $tmZn, 1),
+            rashdul2: $this->aq->rashdulQiblat($thnM, $tmZn, 2),
+            antipoda1: $this->aq->antipodaKabah($thnM, $tmZn, 1),
+            antipoda2: $this->aq->antipodaKabah($thnM, $tmZn, 2),
         );
     }
 
@@ -73,16 +73,16 @@ class QiblaService
     ): array {
         $results = [];
 
-        $jdStart = $this->_jd->kmjd($tglAwal, $blnAwal, $thnAwal, 12.0, $tmZn);
-        $jdEnd = $this->_jd->kmjd($tglAkhir, $blnAkhir, $thnAkhir, 12.0, $tmZn);
+        $jdStart = $this->julianDay->kmjd($tglAwal, $blnAwal, $thnAwal, 12.0, $tmZn);
+        $jdEnd = $this->julianDay->kmjd($tglAkhir, $blnAkhir, $thnAkhir, 12.0, $tmZn);
 
         for ($jd = $jdStart; $jd <= $jdEnd; $jd += 1.0) {
-            $tgl = (int) $this->_jd->jdkm($jd, $tmZn, 'TGL');
-            $bln = (int) $this->_jd->jdkm($jd, $tmZn, 'BLN');
-            $thn = (int) $this->_jd->jdkm($jd, $tmZn, 'THN');
+            $tgl = (int) $this->julianDay->jdkm($jd, $tmZn, 'TGL');
+            $bln = (int) $this->julianDay->jdkm($jd, $tmZn, 'BLN');
+            $thn = (int) $this->julianDay->jdkm($jd, $tmZn, 'THN');
 
-            $bayangan1 = $this->_aq->bayanganQiblatHarian($gLon, $gLat, $tgl, $bln, $thn, $tmZn, $azQiblat, 1);
-            $bayangan2 = $this->_aq->bayanganQiblatHarian($gLon, $gLat, $tgl, $bln, $thn, $tmZn, $azQiblat, 2);
+            $bayangan1 = $this->aq->bayanganQiblatHarian($gLon, $gLat, $tgl, $bln, $thn, $tmZn, $azQiblat, 1);
+            $bayangan2 = $this->aq->bayanganQiblatHarian($gLon, $gLat, $tgl, $bln, $thn, $tmZn, $azQiblat, 2);
 
             $results[] = ['jd' => $jd, 'bayangan1' => $bayangan1, 'bayangan2' => $bayangan2];
         }
@@ -100,8 +100,8 @@ class QiblaService
         $results = [];
 
         for ($tahun = $tahunAwal; $tahun <= $tahunAkhir; $tahun++) {
-            $rashdul1 = $this->_aq->rashdulQiblat($tahun, $tmZn, 1);
-            $rashdul2 = $this->_aq->rashdulQiblat($tahun, $tmZn, 2);
+            $rashdul1 = $this->aq->rashdulQiblat($tahun, $tmZn, 1);
+            $rashdul2 = $this->aq->rashdulQiblat($tahun, $tmZn, 2);
 
             $results[] = ['tahun' => $tahun, 'rashdul1' => $rashdul1, 'rashdul2' => $rashdul2];
         }
@@ -119,8 +119,8 @@ class QiblaService
         $results = [];
 
         for ($tahun = $tahunAwal; $tahun <= $tahunAkhir; $tahun++) {
-            $antipoda1 = $this->_aq->antipodaKabah($tahun, $tmZn, 1);
-            $antipoda2 = $this->_aq->antipodaKabah($tahun, $tmZn, 2);
+            $antipoda1 = $this->aq->antipodaKabah($tahun, $tmZn, 1);
+            $antipoda2 = $this->aq->antipodaKabah($tahun, $tmZn, 2);
 
             $results[] = ['tahun' => $tahun, 'antipoda1' => $antipoda1, 'antipoda2' => $antipoda2];
         }
@@ -136,7 +136,7 @@ class QiblaService
         $results = [];
 
         for ($tahun = $tahunAwal; $tahun <= $tahunAkhir; $tahun++) {
-            $events = $this->_aq->rashdulQiblatBulan($tahun, $tmZn);
+            $events = $this->aq->rashdulQiblatBulan($tahun, $tmZn);
 
             $results[] = new QiblaMoonYearlyEvent(tahun: $tahun, events: $events);
         }

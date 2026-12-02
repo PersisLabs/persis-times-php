@@ -12,23 +12,17 @@ final class SunDataGeo
         public float $longitudeApparent,
         public float $latitudeTrue,
         public float $latitudeApparent,
-
         public float $rightAscension,
         public float $declination,
-
         public float $greenwichApparentSiderealTime,
         public float $localApparentSiderealTime,
-
         public float $greenwichHourAngle,
         public float $localHourAngle,
-
         public float $azimuth,
         public float $altitude,
-
         public float $distanceAU,
         public float $distanceKm,
         public float $distanceER,
-
         public float $semidiameter,
         public float $horizontalParallax,
     ) {

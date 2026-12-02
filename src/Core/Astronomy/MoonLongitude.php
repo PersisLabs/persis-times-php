@@ -64,17 +64,17 @@ class MoonLongitude
     // untuk jd yang sama, cache 1-slot berbasis (jde, opt) sudah
     // cukup efektif.
     // ═══════════════════════════════════════════════════════════════
-    private ?float $_cacheJde = null;
-    private ?string $_cacheOpt = null;
-    private ?float $_cacheResult = null;
+    private ?float $cacheJde = null;
+    private ?string $cacheOpt = null;
+    private ?float $cacheResult = null;
 
     public function moonGeocentricLongitude(float $jd, float $deltaT, string $opt): float
     {
         $jde = $jd + $deltaT / 86400.0;
 
         // ✅ Cek cache: jde DAN opt harus sama
-        if ($this->_cacheJde === $jde && $this->_cacheOpt === $opt && $this->_cacheResult !== null) {
-            return $this->_cacheResult;
+        if ($this->cacheJde === $jde && $this->cacheOpt === $opt && $this->cacheResult !== null) {
+            return $this->cacheResult;
         }
 
         $t = $this->julianDay->jc($jde);
@@ -394,9 +394,9 @@ class MoonLongitude
         }
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJde = $jde;
-        $this->_cacheOpt = $opt;
-        $this->_cacheResult = $result;
+        $this->cacheJde = $jde;
+        $this->cacheOpt = $opt;
+        $this->cacheResult = $result;
         return $result;
     }
 }

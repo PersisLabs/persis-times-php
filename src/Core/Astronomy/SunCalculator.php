@@ -599,12 +599,12 @@ class SunCalculator
         $dec = $this->sunGeocentricDeclination($jd, $deltaT);
         $azm = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lha)),
-                            cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lha)),
+                    cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dec)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -706,12 +706,12 @@ class SunCalculator
         $P = $pressure;
         $t = $temperature;
         return (fdiv(
-                        fdiv(1.02, tan($this->mf->rad($h + fdiv(10.3, $h + 5.11)))) *
+            fdiv(1.02, tan($this->mf->rad($h + fdiv(10.3, $h + 5.11)))) *
                                 $P /
                                 1010 *
                                 283,
-                        273 + $t,
-                ) +
+            273 + $t,
+        ) +
                         0.0019279204034639303) /
                 60;
     }
@@ -824,12 +824,12 @@ class SunCalculator
 
         $azmP = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lhaP)),
-                            cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lhaP)),
+                    cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dltP)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -837,8 +837,16 @@ class SunCalculator
         return $azmP;
     }
 
-    public function sunTopocentricAltitude(float $jd, float $deltaT, float $gLon, float $gLat, float $elev, float $pres, float $temp, string $opt): float
-    {
+    public function sunTopocentricAltitude(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        float $pres,
+        float $temp,
+        string $opt
+    ): float {
         $dec = $this->sunTopocentricDeclination($jd, $deltaT, $gLon, $gLat, $elev);
         $lha = $this->sunTopocentricLocalHourAngel($jd, $deltaT, $gLon, $gLat, $elev);
         $dip = 1.75 / 60 * sqrt($elev);
@@ -1027,4 +1035,3 @@ class SunCalculator
         return $jdGS;
     }
 }
-

@@ -77,10 +77,38 @@ final class KurvaVisib
     public static function kKurvaKriteria(): array
     {
         return [
-            new KurvaKriteria(id: 'qrnu', label: 'QRNU-99G (2022)', shortLabel: 'QRNU-99G', altMari: null, elong: self::K_QRNU_ELONG, geoElong: true),
-            new KurvaKriteria(id: 'danjon', label: 'DANJON-7T (1932)', shortLabel: 'DANJON-7T', altMari: null, elong: self::K_DANJON_ELONG, geoElong: false),
-            new KurvaKriteria(id: 'istanbul', label: 'TURKI-58G (2016)', shortLabel: 'TURKI-58G', altMari: self::K_ISTANBUL_ALT, elong: self::K_ISTANBUL_ELONG, geoElong: true),
-            new KurvaKriteria(id: 'm364t', label: 'MABIMS-364T (2021)', shortLabel: 'MABIMS-364T', altMari: self::K_MABIMS364_ALT_MARI, elong: self::K_MABIMS364_ELONG, geoElong: false),
+            new KurvaKriteria(
+                id: 'qrnu',
+                label: 'QRNU-99G (2022)',
+                shortLabel: 'QRNU-99G',
+                altMari: null,
+                elong: self::K_QRNU_ELONG,
+                geoElong: true
+            ),
+            new KurvaKriteria(
+                id: 'danjon',
+                label: 'DANJON-7T (1932)',
+                shortLabel: 'DANJON-7T',
+                altMari: null,
+                elong: self::K_DANJON_ELONG,
+                geoElong: false
+            ),
+            new KurvaKriteria(
+                id: 'istanbul',
+                label: 'TURKI-58G (2016)',
+                shortLabel: 'TURKI-58G',
+                altMari: self::K_ISTANBUL_ALT,
+                elong: self::K_ISTANBUL_ELONG,
+                geoElong: true
+            ),
+            new KurvaKriteria(
+                id: 'm364t',
+                label: 'MABIMS-364T (2021)',
+                shortLabel: 'MABIMS-364T',
+                altMari: self::K_MABIMS364_ALT_MARI,
+                elong: self::K_MABIMS364_ELONG,
+                geoElong: false
+            ),
             new KurvaKriteria(
                 id: 'm364g',
                 label: 'MABIMS/PERSIS/IRNU-364G (2023)',
@@ -89,7 +117,14 @@ final class KurvaVisib
                 elong: self::K_MABIMS364_ELONG,
                 geoElong: true,
             ),
-            new KurvaKriteria(id: 'm238', label: 'MABIMS-238T (1992)', shortLabel: 'MABIMS-238T', altMari: self::K_MABIMS238_ALT_MARI, elong: self::K_MABIMS238_ELONG, geoElong: false),
+            new KurvaKriteria(
+                id: 'm238',
+                label: 'MABIMS-238T (1992)',
+                shortLabel: 'MABIMS-238T',
+                altMari: self::K_MABIMS238_ALT_MARI,
+                elong: self::K_MABIMS238_ELONG,
+                geoElong: false
+            ),
         ];
     }
 

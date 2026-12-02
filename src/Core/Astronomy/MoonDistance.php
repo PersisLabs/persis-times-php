@@ -59,17 +59,17 @@ class MoonDistance
     // berbeda untuk KM vs AU vs R0 dst), key tetap menyertakan opt
     // agar aman.
     // ═══════════════════════════════════════════════════════════════
-    private ?float $_cacheJde = null;
-    private ?string $_cacheOpt = null;
-    private ?float $_cacheResult = null;
+    private ?float $cacheJde = null;
+    private ?string $cacheOpt = null;
+    private ?float $cacheResult = null;
 
     public function moonGeocentricDistance(float $jd, float $deltaT, string $opt): float
     {
         $jde = $jd + $deltaT / 86400.0;
 
         // ✅ Cek cache: jde DAN opt harus sama
-        if ($this->_cacheJde === $jde && $this->_cacheOpt === $opt && $this->_cacheResult !== null) {
-            return $this->_cacheResult;
+        if ($this->cacheJde === $jde && $this->cacheOpt === $opt && $this->cacheResult !== null) {
+            return $this->cacheResult;
         }
 
         $t = $this->julianDay->jc($jde);
@@ -379,9 +379,9 @@ class MoonDistance
         }
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJde = $jde;
-        $this->_cacheOpt = $opt;
-        $this->_cacheResult = $result;
+        $this->cacheJde = $jde;
+        $this->cacheOpt = $opt;
+        $this->cacheResult = $result;
         return $result;
     }
 }

@@ -67,14 +67,14 @@ class SunFunction
     // Cache hanya menyimpan hasil TERAKHIR per method (L, B, R),
     // di-key berdasarkan jde = jd + deltaT/86400.
     // ═══════════════════════════════════════════════════════════════
-    private ?float $_cacheJdeL = null;
-    private ?float $_cacheL = null;
+    private ?float $cacheJdeL = null;
+    private ?float $cacheL = null;
 
-    private ?float $_cacheJdeB = null;
-    private ?float $_cacheB = null;
+    private ?float $cacheJdeB = null;
+    private ?float $cacheB = null;
 
-    private ?float $_cacheJdeR = null;
-    private ?float $_cacheR = null;
+    private ?float $cacheJdeR = null;
+    private ?float $cacheR = null;
 
     // ═══════════════════════════════════════════════════════════════
     // earthHeliocentricLongitude — DENGAN CACHE
@@ -84,8 +84,8 @@ class SunFunction
         $jde = $jd + $deltaT / 86400.0; // waktu dalam Dynamical Time (TD)
 
         // ✅ Cek cache dulu
-        if ($this->_cacheJdeL === $jde && $this->_cacheL !== null) {
-            return $this->_cacheL;
+        if ($this->cacheJdeL === $jde && $this->cacheL !== null) {
+            return $this->cacheL;
         }
 
         $t = $this->julianDay->jc($jde);
@@ -152,8 +152,8 @@ class SunFunction
         );
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJdeL = $jde;
-        $this->_cacheL = $l;
+        $this->cacheJdeL = $jde;
+        $this->cacheL = $l;
         return $l;
     }
 
@@ -165,8 +165,8 @@ class SunFunction
         $jde = $jd + $deltaT / 86400.0;
 
         // ✅ Cek cache dulu
-        if ($this->_cacheJdeB === $jde && $this->_cacheB !== null) {
-            return $this->_cacheB;
+        if ($this->cacheJdeB === $jde && $this->cacheB !== null) {
+            return $this->cacheB;
         }
 
         $t = $this->julianDay->jc($jde);
@@ -221,8 +221,8 @@ class SunFunction
         );
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJdeB = $jde;
-        $this->_cacheB = $b;
+        $this->cacheJdeB = $jde;
+        $this->cacheB = $b;
         return $b;
     }
 
@@ -234,8 +234,8 @@ class SunFunction
         $jde = $jd + $deltaT / 86400;
 
         // ✅ Cek cache dulu
-        if ($this->_cacheJdeR === $jde && $this->_cacheR !== null) {
-            return $this->_cacheR;
+        if ($this->cacheJdeR === $jde && $this->cacheR !== null) {
+            return $this->cacheR;
         }
 
         $t = $this->julianDay->jc($jde);
@@ -298,8 +298,8 @@ class SunFunction
                 $r005sum * pow($tau, 5);
 
         // ✅ Simpan ke cache sebelum return
-        $this->_cacheJdeR = $jde;
-        $this->_cacheR = $r;
+        $this->cacheJdeR = $jde;
+        $this->cacheR = $r;
         return $r;
     }
 
@@ -508,12 +508,12 @@ class SunFunction
         $dec = $this->sunGeocentricDeclination($jd, $deltaT);
         $azm = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lha)),
-                            cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lha)),
+                    cos($this->mf->rad($lha)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dec)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -666,12 +666,12 @@ class SunFunction
         $btaP = $this->mf->deg(
             atan(
                 fdiv(
-                cos($this->mf->rad($lmbdP)) *
+                    cos($this->mf->rad($lmbdP)) *
                         (sin($this->mf->rad($beta)) -
                                 sin($this->mf->rad($phi)) *
                                         ($y * cos($this->mf->rad($eps)) -
                                                 $x * sin($this->mf->rad($eps)) * sin($this->mf->rad($theta)))),
-                        $n,
+                    $n,
                 ),
             ),
         );
@@ -736,12 +736,12 @@ class SunFunction
 
         $azmP = $this->mf->mod(
             $this->mf->deg(
-                        atan2(
-                            sin($this->mf->rad($lhaP)),
-                            cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
+                atan2(
+                    sin($this->mf->rad($lhaP)),
+                    cos($this->mf->rad($lhaP)) * sin($this->mf->rad($gLat)) -
                                     tan($this->mf->rad($dltP)) * cos($this->mf->rad($gLat)),
-                        ),
-                    ) +
+                ),
+            ) +
                     180,
             360,
         );
@@ -749,8 +749,16 @@ class SunFunction
         return $azmP;
     }
 
-    public function sunTopocentricAltitude(float $jd, float $deltaT, float $gLon, float $gLat, float $elev, float $pres, float $temp, string $opt): float
-    {
+    public function sunTopocentricAltitude(
+        float $jd,
+        float $deltaT,
+        float $gLon,
+        float $gLat,
+        float $elev,
+        float $pres,
+        float $temp,
+        string $opt
+    ): float {
         $dec = $this->sunTopocentricDeclination($jd, $deltaT, $gLon, $gLat, $elev);
         $lha = $this->sunTopocentricLocalHourAngel($jd, $deltaT, $gLon, $gLat, $elev);
         $dip = 1.75 / 60 * sqrt($elev);
@@ -823,10 +831,10 @@ class SunFunction
         $sP = $this->mf->deg(
             asin(
                 fdiv(
-                cos($this->mf->rad($lmbdP)) *
+                    cos($this->mf->rad($lmbdP)) *
                         cos($this->mf->rad($betaP)) *
                         sin($this->mf->rad($s)),
-                        $n,
+                    $n,
                 ),
             ),
         );

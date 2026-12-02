@@ -112,7 +112,16 @@ class HisabAwalBulanService
         $sunTopocentricAltitudeApparentCenter = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htac');
         $sunTopocentricAltitudeApparentLower = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htal');
         $sunTopocentricAltitudeObserveredUpper = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htou');
-        $sunTopocentricAltitudeObserveredCenter = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htoc');
+        $sunTopocentricAltitudeObserveredCenter = $sn->sunTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htoc'
+        );
         $sunTopocentricAltitudeObserveredLower = $sn->sunTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htol');
 
         $sunTopocentricSemidiameter = $sn->sunTopocentricSemidiameter($sunsetJD, $deltaT, $gLon, $gLat, $elev);
@@ -173,12 +182,57 @@ class HisabAwalBulanService
         $moonTopocentricAltitudeAirlessUpper = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htu');
         $moonTopocentricAltitudeAirlessCenter = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htc');
         $moonTopocentricAltitudeAirlessLower = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htl');
-        $moonTopocentricAltitudeApparentsUpper = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htau');
-        $moonTopocentricAltitudeApparentCenter = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htac');
+        $moonTopocentricAltitudeApparentsUpper = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htau'
+        );
+        $moonTopocentricAltitudeApparentCenter = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htac'
+        );
         $moonTopocentricAltitudeApparentLower = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htal');
-        $moonTopocentricAltitudeObserveredUpper = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htou');
-        $moonTopocentricAltitudeObserveredCenter = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htoc');
-        $moonTopocentricAltitudeObserveredLower = $mo->moonTopocentricAltitude($sunsetJD, $deltaT, $gLon, $gLat, $elev, $pres, $temp, 'htol');
+        $moonTopocentricAltitudeObserveredUpper = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htou'
+        );
+        $moonTopocentricAltitudeObserveredCenter = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htoc'
+        );
+        $moonTopocentricAltitudeObserveredLower = $mo->moonTopocentricAltitude(
+            $sunsetJD,
+            $deltaT,
+            $gLon,
+            $gLat,
+            $elev,
+            $pres,
+            $temp,
+            'htol'
+        );
 
         $elongGeo = $mo->moonSunGeocentricElongation($sunsetJD, $deltaT);
 
@@ -227,119 +281,92 @@ class HisabAwalBulanService
             imkanMabimsStatus: $imkanMabimsStatus,
             imkanTurkiStatus: $imkanTurkiStatus,
             wujudHilalStatus: $wujudHilalStatus,
-
             // SUN GEO
             sunGeo: new SunDataGeo(
                 longitudeTrue: $sunGeocentricLongitudeTrue,
                 longitudeApparent: $sunGeocentricLongitudeApparent,
                 latitudeTrue: $sunGeocentricLatitudeTrue,
                 latitudeApparent: $sunGeocentricLatitudeApparent,
-
                 rightAscension: $sunGeocentricRightAscension,
                 declination: $sunGeocentricDeclination,
-
                 greenwichApparentSiderealTime: $greenwichApparentSiderealTime,
                 localApparentSiderealTime: $localApparentSiderealTime,
-
                 greenwichHourAngle: $sunGeocentricGreenwichHourAngle,
                 localHourAngle: $sunGeocentricLocalHourAngle,
-
                 distanceAU: $sunGeocentricDistanceAU,
                 distanceKm: $sunGeocentricDistanceKM,
                 distanceER: $sunGeocentricDistanceER,
                 semidiameter: $sunGeocentricSemidiameter,
                 horizontalParallax: $sunEquatorialHorizontalParallax,
-
                 azimuth: $sunGeocentricAzimuth,
                 altitude: $sunGeocentricAltitude,
             ),
-
             // SUN TOPO
             sunTopo: new SunDataTopo(
                 longitudeApparent: $sunTopocentricLongitudeApparent,
                 latitudeApparent: $sunTopocentricLatitudeTrue,
-
                 rightAscension: $sunTopocentricRightAscension,
                 declination: $sunTopocentricDeclination,
-
                 semidiameter: $sunTopocentricSemidiameter,
                 greenwichHourAngle: $sunTopocentricGreenwichHourAngle,
                 localHourAngle: $sunTopocentricLocalHourAngle,
-
                 azimuth: $sunTopocentricAzimuth,
                 altitudeAirlessUpper: $sunTopocentricAltitudeAirlessUpper,
                 altitudeAirlessCenter: $sunTopocentricAltitudeAirlessCenter,
                 altitudeAirlessLower: $sunTopocentricAltitudeAirlessLower,
-
                 altitudeApparentUpper: $sunTopocentricAltitudeApparentsUpper,
                 altitudeApparentCenter: $sunTopocentricAltitudeApparentCenter,
                 altitudeApparentLower: $sunTopocentricAltitudeApparentLower,
-
                 altitudeObserveredUpper: $sunTopocentricAltitudeObserveredUpper,
                 altitudeObserveredCenter: $sunTopocentricAltitudeObserveredCenter,
                 altitudeObserveredLower: $sunTopocentricAltitudeObserveredLower,
             ),
-
             // MOON GEO
             moonGeo: new MoonDataGeo(
                 longitudeTrue: $moonGeocentricLongitudeTrue,
                 longitudeApparent: $moonGeocentricLongitudeApparent,
                 latitudeTrue: $moonGeocentricLatitudeTrue,
                 latitudeApparent: $moonGeocentricLatitudeApparent,
-
                 rightAscension: $moonGeocentricRightAscension,
                 declination: $moonGeocentricDeclination,
-
                 distanceAU: $moonGeocentricDistanceAU,
                 distanceKm: $moonGeocentricDistanceKM,
                 distanceER: $moonGeocentricDistanceER,
-
                 greenwichHourAngle: $moonGeocentricGreenwichHourAngle,
                 localHourAngle: $moonGeocentricLocalHourAngle,
                 horizontalParallax: $moonEquatorialHorizontalParallax,
                 semidiameter: $moonGeocentricSemidiameter,
-
                 azimuth: $moonGeocentricAzimuth,
                 altitude: $moonGeocentricAltitude,
-
                 phaseAngle: $moonGeocentricPhaseAngle,
                 diskIlluminationFraction: $moonGeocentricDiskIlluminatedFraction,
                 brightLimbAngle: $moonGeocentricBrightLimbAngle,
             ),
-
             // MOON TOPO
             moonTopo: new MoonDataTopo(
                 longitudeApparent: $moonTopocentricLongitudeApparent,
                 latitudeApparent: $moonTopocentricLatitudeApparent,
-
                 rightAscension: $moonTopocentricRightAscension,
                 declination: $moonTopocentricDeclination,
-
                 greenwichHourAngle: $moonTopocentricGreenwichHourAngle,
                 localHourAngle: $moonTopocentricLocalHourAngle,
                 // CATATAN: memakai paralaks horizontal geosentrik — sama dengan Dart.
                 horizontalParallax: $moonEquatorialHorizontalParallax,
                 semidiameter: $moonTopocentricSemidiameter,
-
                 azimuth: $moonTopocentricAzimuth,
-
                 altitudeAirlessUpper: $moonTopocentricAltitudeAirlessUpper,
                 altitudeAirlessCenter: $moonTopocentricAltitudeAirlessCenter,
                 altitudeAirlessLower: $moonTopocentricAltitudeAirlessLower,
-
                 altitudeApparentUpper: $moonTopocentricAltitudeApparentsUpper,
                 altitudeApparentCenter: $moonTopocentricAltitudeApparentCenter,
                 altitudeApparentLower: $moonTopocentricAltitudeApparentLower,
-
                 altitudeObservedUpper: $moonTopocentricAltitudeObserveredUpper,
                 altitudeObservedCenter: $moonTopocentricAltitudeObserveredCenter,
                 altitudeObservedLower: $moonTopocentricAltitudeObserveredLower,
-
                 phaseAngle: $moonTopocentricPhaseAngle,
                 diskIlluminationFraction: $moonTopocentricDiskIlluminatedFraction,
                 brightLimbAngle: $moonTopocentricBrightLimbAngle,
             ),
-
             // HILAL DATA
             hilal: new HilalData(
                 elongationGeo: $elongGeo,

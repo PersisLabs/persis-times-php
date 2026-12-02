@@ -12,22 +12,17 @@ final class MoonDataGeo
         public float $longitudeApparent,
         public float $latitudeTrue,
         public float $latitudeApparent,
-
         public float $rightAscension,
         public float $declination,
-
         public float $distanceAU,
         public float $distanceKm,
         public float $distanceER,
-
         public float $greenwichHourAngle,
         public float $localHourAngle,
         public float $horizontalParallax,
         public float $semidiameter,
-
         public float $azimuth,
         public float $altitude,
-
         public float $phaseAngle,
         public float $diskIlluminationFraction,
         public float $brightLimbAngle,

@@ -12,15 +12,15 @@ use PersisLabs\PersisTimes\Model\Sun\SunResult;
 /** Port `SunService` (persis_times/lib/src/service/sun_service.dart): ephemeris Matahari. */
 class SunService
 {
-    private readonly JulianDay $_julianDay;
-    private readonly DynamicalTime $_dynamicalTime;
-    private readonly SunFunction $_sunData;
+    private readonly JulianDay $julianDay;
+    private readonly DynamicalTime $dynamicalTime;
+    private readonly SunFunction $sunData;
 
     public function __construct()
     {
-        $this->_julianDay = new JulianDay();
-        $this->_dynamicalTime = new DynamicalTime();
-        $this->_sunData = new SunFunction();
+        $this->julianDay = new JulianDay();
+        $this->dynamicalTime = new DynamicalTime();
+        $this->sunData = new SunFunction();
     }
 
     /**
@@ -47,14 +47,13 @@ class SunService
     ): SunResult {
         $jamDes = $jam + $menit / 60.0 + $detik / 3600.0;
 
-        $jd = $this->_julianDay->kmjd($tglM, $blnM, $thnM, $jamDes, $tmZn);
-        $dt = $deltaTOverride ?? $this->_dynamicalTime->deltaT($jd);
-        $s = $this->_sunData;
+        $jd = $this->julianDay->kmjd($tglM, $blnM, $thnM, $jamDes, $tmZn);
+        $dt = $deltaTOverride ?? $this->dynamicalTime->deltaT($jd);
+        $s = $this->sunData;
 
         return new SunResult(
             jd: $jd,
             deltaT: $dt,
-
             // ── GEOSENTRIK ──
             geoLongitudeTrue: $s->sunGeocentricLongitude($jd, $dt, 'True'),
             geoLongitudeApparent: $s->sunGeocentricLongitude($jd, $dt, 'Appa'),
@@ -72,7 +71,6 @@ class SunService
             geoAltitudeApparent: $s->sunGeocentricAltitude($jd, $dt, $gLon, $gLat),
             geoHorizontalParallax: $s->sunEquatorialHorizontalParallax($jd, $dt),
             geoSemidiameter: $s->sunGeocentricSemidiameter($jd, $dt),
-
             // ── TOPOSENTRIK ──
             topoLongitudeApparent: $s->sunTopocentricLongitude($jd, $dt, $gLon, $gLat, $elev),
             topoLatitudeApparent: $s->sunTopocentricLatitude($jd, $dt, $gLon, $gLat, $elev),
@@ -82,22 +80,18 @@ class SunService
             topoLocalHourAngleApparent: $s->sunTopocentricLocalHourAngel($jd, $dt, $gLon, $gLat, $elev),
             topoSemidiameterApparent: $s->sunTopocentricSemidiameter($jd, $dt, $gLon, $gLat, $elev),
             topoAzimuthApparent: $s->sunTopocentricAzimuth($jd, $dt, $gLon, $gLat, $elev),
-
             // Tanpa atmosfer
             topoAltitudeUpperAirless: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htu'),
             topoAltitudeCenterAirless: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htc'),
             topoAltitudeLowerAirless: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htl'),
-
             // Apparent
             topoAltitudeUpperApparent: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htau'),
             topoAltitudeCenterApparent: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htac'),
             topoAltitudeLowerApparent: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htal'),
-
             // Observed
             topoAltitudeUpperObserved: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htou'),
             topoAltitudeCenterObserved: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htoc'),
             topoAltitudeLowerObserved: $s->sunTopocentricAltitude($jd, $dt, $gLon, $gLat, $elev, $pres, $temp, 'htol'),
-
             equationOfTime: $s->equationOfTime($jd, $dt),
         );
     }

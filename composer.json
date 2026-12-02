@@ -3,35 +3,74 @@
     "description": "Library hisab PERSIS TIMES untuk PHP: waktu salat, arah kiblat, kalender Hijriah (MABIMS/WH/UQ/KHGT), hisab awal bulan, visibilitas hilal, gerhana Bulan & Matahari. VSOP87D + ELPMPP02, paritas dengan package Dart persis_times.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["hisab", "falak", "waktu salat", "prayer times", "qibla", "kiblat", "hijri", "hijriah", "hilal", "eclipse", "gerhana", "vsop87", "elpmpp02", "astronomy"],
+    "keywords": [
+        "hisab",
+        "falak",
+        "waktu salat",
+        "prayer times",
+        "qibla",
+        "kiblat",
+        "hijri",
+        "hijriah",
+        "hilal",
+        "eclipse",
+        "gerhana",
+        "vsop87",
+        "elpmpp02",
+        "astronomy"
+    ],
     "homepage": "https://github.com/PersisLabs/persis-times-php",
     "support": {
         "issues": "https://github.com/PersisLabs/persis-times-php/issues",
         "source": "https://github.com/PersisLabs/persis-times-php"
     },
     "authors": [
-        {"name": "Abu Sabda: Dewan Hisab dan Rukyat PP PERSIS"},
-        {"name": "PersisLabs", "homepage": "https://github.com/PersisLabs"}
+        {
+            "name": "Abu Sabda: Dewan Hisab dan Rukyat PP PERSIS"
+        },
+        {
+            "name": "PersisLabs",
+            "homepage": "https://github.com/PersisLabs"
+        }
     ],
     "require": {
         "php": ">=8.6"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.4"
+        "phpunit/phpunit": "^13.4",
+        "squizlabs/php_codesniffer": "^4.0"
     },
     "autoload": {
-        "psr-4": {"PersisLabs\\PersisTimes\\": "src/"}
+        "psr-4": {
+            "PersisLabs\\PersisTimes\\": "src/"
+        }
     },
     "autoload-dev": {
-        "psr-4": {"PersisLabs\\PersisTimes\\Tests\\": "tests/"}
+        "psr-4": {
+            "PersisLabs\\PersisTimes\\Tests\\": "tests/"
+        }
     },
     "scripts": {
         "fixtures:fetch": "@php scripts/fetch-fixtures.php",
         "convert-data": "@php scripts/convert-data.php",
-        "test": ["@fixtures:fetch", "phpunit"]
+        "test": [
+            "@fixtures:fetch",
+            "@php -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M vendor/bin/phpunit"
+        ],
+        "lint": "phpcs",
+        "lint:fix": "phpcbf",
+        "examples": "@php scripts/examples.php"
     },
     "config": {
         "sort-packages": true
     },
-    "minimum-stability": "stable"
+    "minimum-stability": "stable",
+    "scripts-descriptions": {
+        "fixtures:fetch": "Unduh fixture paritas (versi + sha256 dipin di tests/fixtures.lock.json)",
+        "convert-data": "Regenerasi data/ dari package Dart persis_times di ~/.pub-cache",
+        "test": "Unduh fixture lalu jalankan PHPUnit dengan opcache JIT",
+        "lint": "Cek gaya kode PSR-12",
+        "lint:fix": "Rapikan gaya kode PSR-12 otomatis",
+        "examples": "Jalankan examples/ dan perbarui blok Hasil di README"
+    }
 }

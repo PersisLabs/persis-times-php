@@ -14,11 +14,11 @@ use PersisLabs\PersisTimes\Model\Salat\SalatValue;
 /** Port `SalatService` (persis_times/lib/src/service/salat_service.dart). */
 class SalatService
 {
-    private readonly JulianDay $_jd;
+    private readonly JulianDay $julianDay;
 
     public function __construct()
     {
-        $this->_jd = new JulianDay();
+        $this->julianDay = new JulianDay();
     }
 
     /**
@@ -75,7 +75,7 @@ class SalatService
             if (!$magribRaw->isNormal()) {
                 $isya = $magribRaw;
             } else {
-                $ramadan = $isRamadan ?? $this->_isRamadanMalam($tglM, $blnM, $thnM);
+                $ramadan = $isRamadan ?? $this->isRamadanMalam($tglM, $blnM, $thnM);
                 $menit = $ramadan
                     ? ($prayerMethod->isyaMenitSetelahMagribRamadan ?? $prayerMethod->isyaMenitSetelahMagrib)
                     : $prayerMethod->isyaMenitSetelahMagrib;
@@ -115,7 +115,7 @@ class SalatService
      * "tanggal besok", hasilnya sama dengan Dart di zona tanpa DST. Normalisasi overflow (mis. tgl 32)
      * sama dengan Dart (`DateTimeImmutable::setDate` juga menormalkan overflow dan tidak menggeser tahun 0–99).
      */
-    private function _isRamadanMalam(float $tgl, float $bln, float $thn): bool
+    private function isRamadanMalam(float $tgl, float $bln, float $thn): bool
     {
         try {
             $d = (new \DateTimeImmutable('@0'))->setTimezone(new \DateTimeZone('UTC'))
@@ -165,15 +165,15 @@ class SalatService
     ): array {
         $results = [];
 
-        $jdStart = $this->_jd->kmjd($tglAwal, $blnAwal, $thnAwal, 12.0, $tmZn);
-        $jdEnd = $this->_jd->kmjd($tglAkhir, $blnAkhir, $thnAkhir, 12.0, $tmZn);
+        $jdStart = $this->julianDay->kmjd($tglAwal, $blnAwal, $thnAwal, 12.0, $tmZn);
+        $jdEnd = $this->julianDay->kmjd($tglAkhir, $blnAkhir, $thnAkhir, 12.0, $tmZn);
 
         $v = static fn (SalatValue $s): float|string|null => $s->isNormal() ? $s->time : $s->status->value;
 
         for ($jd = $jdStart; $jd <= $jdEnd; $jd += 1.0) {
-            $tgl = (int) $this->_jd->jdkm($jd, $tmZn, 'TGL');
-            $bln = (int) $this->_jd->jdkm($jd, $tmZn, 'BLN');
-            $thn = (int) $this->_jd->jdkm($jd, $tmZn, 'THN');
+            $tgl = (int) $this->julianDay->jdkm($jd, $tmZn, 'TGL');
+            $bln = (int) $this->julianDay->jdkm($jd, $tmZn, 'BLN');
+            $thn = (int) $this->julianDay->jdkm($jd, $tmZn, 'THN');
 
             // isRamadan tidak diisi: dideteksi otomatis per hari.
             // CATATAN: ihtyDuha & ihtyNisfu tidak diteruskan (sama seperti Dart).

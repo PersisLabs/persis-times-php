@@ -88,7 +88,8 @@ final class ExtrasParityTest extends ParityTestCase
                     return get_object_vars($r) + ['csv' => $r->toCsv()];
                 case 'ks.optics':
                     $o = new KastnerOptics(...$a[0]);
-                    return ['ft' => $o->ft(), 'de' => $o->de(), 'dm' => $o->dm(), 'fp' => $o->fp(), 'fa' => $o->fa(), 'fm' => $o->fm(), 'fr' => $o->fr()];
+                    return ['ft' => $o->ft(), 'de' => $o->de(), 'dm' => $o->dm(), 'fp' => $o->fp(), 'fa' => $o->fa(), 'fm' => $o->fm(),
+                        'fr' => $o->fr()];
                 case 'ks.gabungkanKata':
                     return Kastner::gabungkanKata($a[0]);
                 case 'ks.lokasiUntukJudul':
