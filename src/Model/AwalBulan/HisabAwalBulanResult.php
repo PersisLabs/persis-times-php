@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace PersisLabs\PersisTimes\Model\AwalBulan;
 
+use PersisLabs\PersisTimes\Model\Moon\MoonDataGeo;
+use PersisLabs\PersisTimes\Model\Moon\MoonDataTopo;
+use PersisLabs\PersisTimes\Model\Sun\SunDataGeo;
+use PersisLabs\PersisTimes\Model\Sun\SunDataTopo;
+
 /** Port `HisabAwalBulanResult` (persis_times/lib/src/model/awal_bulan/hisab_awal_bulan_result.dart). */
 final class HisabAwalBulanResult
 {
@@ -18,14 +23,10 @@ final class HisabAwalBulanResult
         public readonly float $imkanMabimsStatus,
         public readonly float $imkanTurkiStatus,
         public readonly float $wujudHilalStatus,
-        /** CATATAN port: sementara array asosiatif (kunci = field TS `SunDataGeo`) karena Model\Sun\SunDataGeo belum ada di port PHP. */
-        public readonly array $sunGeo,
-        /** CATATAN port: sementara array asosiatif (kunci = field TS `SunDataTopo`) karena Model\Sun\SunDataTopo belum ada di port PHP. */
-        public readonly array $sunTopo,
-        /** CATATAN port: sementara array asosiatif (kunci = field TS `MoonDataGeo`) karena Model\Moon\MoonDataGeo belum ada di port PHP. */
-        public readonly array $moonGeo,
-        /** CATATAN port: sementara array asosiatif (kunci = field TS `MoonDataTopo`) karena Model\Moon\MoonDataTopo belum ada di port PHP. */
-        public readonly array $moonTopo,
+        public readonly SunDataGeo $sunGeo,
+        public readonly SunDataTopo $sunTopo,
+        public readonly MoonDataGeo $moonGeo,
+        public readonly MoonDataTopo $moonTopo,
         public readonly HilalData $hilal,
     ) {
     }

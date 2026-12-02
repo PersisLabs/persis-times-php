@@ -14,6 +14,10 @@ use PersisLabs\PersisTimes\Core\Astronomy\SunFunction;
 use PersisLabs\PersisTimes\Core\Math\MathFunction;
 use PersisLabs\PersisTimes\Model\AwalBulan\HilalData;
 use PersisLabs\PersisTimes\Model\AwalBulan\HisabAwalBulanResult;
+use PersisLabs\PersisTimes\Model\Moon\MoonDataGeo;
+use PersisLabs\PersisTimes\Model\Moon\MoonDataTopo;
+use PersisLabs\PersisTimes\Model\Sun\SunDataGeo;
+use PersisLabs\PersisTimes\Model\Sun\SunDataTopo;
 
 /**
  * Port `HisabAwalBulanService` (persis_times/lib/src/service/hisab_awal_bulan_service.dart).
@@ -225,117 +229,116 @@ class HisabAwalBulanService
             wujudHilalStatus: $wujudHilalStatus,
 
             // SUN GEO
-            // CATATAN port: array asosiatif sementara, karena Model\Sun\SunDataGeo belum ada di port PHP.
-            sunGeo: [
-                'longitudeTrue' => $sunGeocentricLongitudeTrue,
-                'longitudeApparent' => $sunGeocentricLongitudeApparent,
-                'latitudeTrue' => $sunGeocentricLatitudeTrue,
-                'latitudeApparent' => $sunGeocentricLatitudeApparent,
+            sunGeo: new SunDataGeo(
+                longitudeTrue: $sunGeocentricLongitudeTrue,
+                longitudeApparent: $sunGeocentricLongitudeApparent,
+                latitudeTrue: $sunGeocentricLatitudeTrue,
+                latitudeApparent: $sunGeocentricLatitudeApparent,
 
-                'rightAscension' => $sunGeocentricRightAscension,
-                'declination' => $sunGeocentricDeclination,
+                rightAscension: $sunGeocentricRightAscension,
+                declination: $sunGeocentricDeclination,
 
-                'greenwichApparentSiderealTime' => $greenwichApparentSiderealTime,
-                'localApparentSiderealTime' => $localApparentSiderealTime,
+                greenwichApparentSiderealTime: $greenwichApparentSiderealTime,
+                localApparentSiderealTime: $localApparentSiderealTime,
 
-                'greenwichHourAngle' => $sunGeocentricGreenwichHourAngle,
-                'localHourAngle' => $sunGeocentricLocalHourAngle,
+                greenwichHourAngle: $sunGeocentricGreenwichHourAngle,
+                localHourAngle: $sunGeocentricLocalHourAngle,
 
-                'distanceAU' => $sunGeocentricDistanceAU,
-                'distanceKm' => $sunGeocentricDistanceKM,
-                'distanceER' => $sunGeocentricDistanceER,
-                'semidiameter' => $sunGeocentricSemidiameter,
-                'horizontalParallax' => $sunEquatorialHorizontalParallax,
+                distanceAU: $sunGeocentricDistanceAU,
+                distanceKm: $sunGeocentricDistanceKM,
+                distanceER: $sunGeocentricDistanceER,
+                semidiameter: $sunGeocentricSemidiameter,
+                horizontalParallax: $sunEquatorialHorizontalParallax,
 
-                'azimuth' => $sunGeocentricAzimuth,
-                'altitude' => $sunGeocentricAltitude,
-            ],
+                azimuth: $sunGeocentricAzimuth,
+                altitude: $sunGeocentricAltitude,
+            ),
 
             // SUN TOPO
-            sunTopo: [
-                'longitudeApparent' => $sunTopocentricLongitudeApparent,
-                'latitudeApparent' => $sunTopocentricLatitudeTrue,
+            sunTopo: new SunDataTopo(
+                longitudeApparent: $sunTopocentricLongitudeApparent,
+                latitudeApparent: $sunTopocentricLatitudeTrue,
 
-                'rightAscension' => $sunTopocentricRightAscension,
-                'declination' => $sunTopocentricDeclination,
+                rightAscension: $sunTopocentricRightAscension,
+                declination: $sunTopocentricDeclination,
 
-                'semidiameter' => $sunTopocentricSemidiameter,
-                'greenwichHourAngle' => $sunTopocentricGreenwichHourAngle,
-                'localHourAngle' => $sunTopocentricLocalHourAngle,
+                semidiameter: $sunTopocentricSemidiameter,
+                greenwichHourAngle: $sunTopocentricGreenwichHourAngle,
+                localHourAngle: $sunTopocentricLocalHourAngle,
 
-                'azimuth' => $sunTopocentricAzimuth,
-                'altitudeAirlessUpper' => $sunTopocentricAltitudeAirlessUpper,
-                'altitudeAirlessCenter' => $sunTopocentricAltitudeAirlessCenter,
-                'altitudeAirlessLower' => $sunTopocentricAltitudeAirlessLower,
+                azimuth: $sunTopocentricAzimuth,
+                altitudeAirlessUpper: $sunTopocentricAltitudeAirlessUpper,
+                altitudeAirlessCenter: $sunTopocentricAltitudeAirlessCenter,
+                altitudeAirlessLower: $sunTopocentricAltitudeAirlessLower,
 
-                'altitudeApparentUpper' => $sunTopocentricAltitudeApparentsUpper,
-                'altitudeApparentCenter' => $sunTopocentricAltitudeApparentCenter,
-                'altitudeApparentLower' => $sunTopocentricAltitudeApparentLower,
+                altitudeApparentUpper: $sunTopocentricAltitudeApparentsUpper,
+                altitudeApparentCenter: $sunTopocentricAltitudeApparentCenter,
+                altitudeApparentLower: $sunTopocentricAltitudeApparentLower,
 
-                'altitudeObserveredUpper' => $sunTopocentricAltitudeObserveredUpper,
-                'altitudeObserveredCenter' => $sunTopocentricAltitudeObserveredCenter,
-                'altitudeObserveredLower' => $sunTopocentricAltitudeObserveredLower,
-            ],
+                altitudeObserveredUpper: $sunTopocentricAltitudeObserveredUpper,
+                altitudeObserveredCenter: $sunTopocentricAltitudeObserveredCenter,
+                altitudeObserveredLower: $sunTopocentricAltitudeObserveredLower,
+            ),
 
             // MOON GEO
-            moonGeo: [
-                'longitudeTrue' => $moonGeocentricLongitudeTrue,
-                'longitudeApparent' => $moonGeocentricLongitudeApparent,
-                'latitudeTrue' => $moonGeocentricLatitudeTrue,
-                'latitudeApparent' => $moonGeocentricLatitudeApparent,
+            moonGeo: new MoonDataGeo(
+                longitudeTrue: $moonGeocentricLongitudeTrue,
+                longitudeApparent: $moonGeocentricLongitudeApparent,
+                latitudeTrue: $moonGeocentricLatitudeTrue,
+                latitudeApparent: $moonGeocentricLatitudeApparent,
 
-                'rightAscension' => $moonGeocentricRightAscension,
-                'declination' => $moonGeocentricDeclination,
+                rightAscension: $moonGeocentricRightAscension,
+                declination: $moonGeocentricDeclination,
 
-                'distanceAU' => $moonGeocentricDistanceAU,
-                'distanceKm' => $moonGeocentricDistanceKM,
-                'distanceER' => $moonGeocentricDistanceER,
+                distanceAU: $moonGeocentricDistanceAU,
+                distanceKm: $moonGeocentricDistanceKM,
+                distanceER: $moonGeocentricDistanceER,
 
-                'greenwichHourAngle' => $moonGeocentricGreenwichHourAngle,
-                'localHourAngle' => $moonGeocentricLocalHourAngle,
-                'horizontalParallax' => $moonEquatorialHorizontalParallax,
-                'semidiameter' => $moonGeocentricSemidiameter,
+                greenwichHourAngle: $moonGeocentricGreenwichHourAngle,
+                localHourAngle: $moonGeocentricLocalHourAngle,
+                horizontalParallax: $moonEquatorialHorizontalParallax,
+                semidiameter: $moonGeocentricSemidiameter,
 
-                'azimuth' => $moonGeocentricAzimuth,
-                'altitude' => $moonGeocentricAltitude,
+                azimuth: $moonGeocentricAzimuth,
+                altitude: $moonGeocentricAltitude,
 
-                'phaseAngle' => $moonGeocentricPhaseAngle,
-                'diskIlluminationFraction' => $moonGeocentricDiskIlluminatedFraction,
-                'brightLimbAngle' => $moonGeocentricBrightLimbAngle,
-            ],
+                phaseAngle: $moonGeocentricPhaseAngle,
+                diskIlluminationFraction: $moonGeocentricDiskIlluminatedFraction,
+                brightLimbAngle: $moonGeocentricBrightLimbAngle,
+            ),
 
             // MOON TOPO
-            moonTopo: [
-                'longitudeApparent' => $moonTopocentricLongitudeApparent,
-                'latitudeApparent' => $moonTopocentricLatitudeApparent,
+            moonTopo: new MoonDataTopo(
+                longitudeApparent: $moonTopocentricLongitudeApparent,
+                latitudeApparent: $moonTopocentricLatitudeApparent,
 
-                'rightAscension' => $moonTopocentricRightAscension,
-                'declination' => $moonTopocentricDeclination,
+                rightAscension: $moonTopocentricRightAscension,
+                declination: $moonTopocentricDeclination,
 
-                'greenwichHourAngle' => $moonTopocentricGreenwichHourAngle,
-                'localHourAngle' => $moonTopocentricLocalHourAngle,
+                greenwichHourAngle: $moonTopocentricGreenwichHourAngle,
+                localHourAngle: $moonTopocentricLocalHourAngle,
                 // CATATAN: memakai paralaks horizontal geosentrik — sama dengan Dart.
-                'horizontalParallax' => $moonEquatorialHorizontalParallax,
-                'semidiameter' => $moonTopocentricSemidiameter,
+                horizontalParallax: $moonEquatorialHorizontalParallax,
+                semidiameter: $moonTopocentricSemidiameter,
 
-                'azimuth' => $moonTopocentricAzimuth,
+                azimuth: $moonTopocentricAzimuth,
 
-                'altitudeAirlessUpper' => $moonTopocentricAltitudeAirlessUpper,
-                'altitudeAirlessCenter' => $moonTopocentricAltitudeAirlessCenter,
-                'altitudeAirlessLower' => $moonTopocentricAltitudeAirlessLower,
+                altitudeAirlessUpper: $moonTopocentricAltitudeAirlessUpper,
+                altitudeAirlessCenter: $moonTopocentricAltitudeAirlessCenter,
+                altitudeAirlessLower: $moonTopocentricAltitudeAirlessLower,
 
-                'altitudeApparentUpper' => $moonTopocentricAltitudeApparentsUpper,
-                'altitudeApparentCenter' => $moonTopocentricAltitudeApparentCenter,
-                'altitudeApparentLower' => $moonTopocentricAltitudeApparentLower,
+                altitudeApparentUpper: $moonTopocentricAltitudeApparentsUpper,
+                altitudeApparentCenter: $moonTopocentricAltitudeApparentCenter,
+                altitudeApparentLower: $moonTopocentricAltitudeApparentLower,
 
-                'altitudeObservedUpper' => $moonTopocentricAltitudeObserveredUpper,
-                'altitudeObservedCenter' => $moonTopocentricAltitudeObserveredCenter,
-                'altitudeObservedLower' => $moonTopocentricAltitudeObserveredLower,
+                altitudeObservedUpper: $moonTopocentricAltitudeObserveredUpper,
+                altitudeObservedCenter: $moonTopocentricAltitudeObserveredCenter,
+                altitudeObservedLower: $moonTopocentricAltitudeObserveredLower,
 
-                'phaseAngle' => $moonTopocentricPhaseAngle,
-                'diskIlluminationFraction' => $moonTopocentricDiskIlluminatedFraction,
-                'brightLimbAngle' => $moonTopocentricBrightLimbAngle,
-            ],
+                phaseAngle: $moonTopocentricPhaseAngle,
+                diskIlluminationFraction: $moonTopocentricDiskIlluminatedFraction,
+                brightLimbAngle: $moonTopocentricBrightLimbAngle,
+            ),
 
             // HILAL DATA
             hilal: new HilalData(
