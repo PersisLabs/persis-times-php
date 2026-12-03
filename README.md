@@ -23,7 +23,10 @@ Port bahasa lain: JavaScript/TypeScript [`@persislabs/persis-times`](https://git
 composer require persislabs/persis-times
 ```
 
-Butuh **PHP 8.6** atau lebih baru.
+Butuh **PHP 8.2** atau lebih baru, tanpa ekstensi tambahan. CI menguji PHP 8.2, 8.3, 8.4, dan 8.5.
+
+> **Keamanan:** pakai patch terbaru di cabang PHP Anda, minimal **8.2.36**, **8.3.37**, **8.4.28**, atau **8.5.13**
+> (rilis keamanan). Patch yang lebih lama mengandung celah yang sudah diketahui publik.
 
 ## Akurasi: identik dengan versi Dart
 

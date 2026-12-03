@@ -34,10 +34,10 @@
         }
     ],
     "require": {
-        "php": ">=8.6"
+        "php": "^8.2"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.4",
+        "phpunit/phpunit": "^11.5",
         "squizlabs/php_codesniffer": "^4.0"
     },
     "autoload": {
@@ -62,7 +62,10 @@
         "examples": "@php scripts/examples.php"
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.36"
+        }
     },
     "minimum-stability": "stable",
     "scripts-descriptions": {

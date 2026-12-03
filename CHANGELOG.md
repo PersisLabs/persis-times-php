@@ -3,6 +3,16 @@
 Semua perubahan penting pada `persislabs/persis-times` dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), versi mengikuti [SemVer](https://semver.org/lang/id/).
 
+## [0.1.1] - 2026-12-03
+
+### Diubah
+
+- Minimum PHP turun dari 8.6 ke **8.2**; library tidak memakai fitur PHP 8.3+. Dependency dev di-resolve untuk
+  platform PHP 8.2 (`config.platform.php`) dan PHPUnit diganti ke 11.5 (berjalan di PHP 8.2+).
+- CI menguji PHP 8.2, 8.3, 8.4, dan 8.5. Job gagal bila runner memasang patch yang lebih lama dari rilis keamanan
+  8.2.36, 8.3.37, 8.4.28, atau 8.5.13.
+- README menyebut syarat PHP 8.2+ dan merekomendasikan patch keamanan terbaru.
+
 ## [0.1.0] - 2026-12-02
 
 Rilis pertama. Port PHP 1:1 dari library Dart [`persis_times`](https://pub.dev/packages/persis_times) v1.0.47,
@@ -46,4 +56,5 @@ dipertahankan demi paritas dan ditandai `// CATATAN:` di kode sumber.
 - Untuk gerhana Matahari non-sentral, nilai `lebar` jalur bisa sangat besar dan tak bermakna (bayangan tidak
   mengenai Bumi); perlakukan nilai di atas ±1e5 km sebagai tidak terdefinisi.
 
+[0.1.1]: https://github.com/PersisLabs/persis-times-php/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/PersisLabs/persis-times-php/releases/tag/v0.1.0
