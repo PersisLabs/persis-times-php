@@ -15,7 +15,11 @@ atau PHP murni) bisa memakai **rumus yang sama persis** dengan aplikasi Android/
 
 Tanpa dependency runtime dan tanpa ekstensi tambahan (tidak butuh `bcmath`, `gmp`, atau `mbstring`).
 
-Port bahasa lain: JavaScript/TypeScript [`@persislabs/persis-times`](https://github.com/PersisLabs/falak-libs/tree/main/packages/persis-times).
+Port bahasa lain:
+
+- JavaScript/TypeScript [`@persislabs/persis-times`](https://github.com/PersisLabs/falak-libs/tree/main/packages/persis-times)
+- Java/Kotlin [`io.github.persislabs:persis-times`](https://github.com/PersisLabs/persis-times-java)
+- Go [`github.com/PersisLabs/persis-times-go`](https://github.com/PersisLabs/persis-times-go)
 
 ## Instalasi
 
