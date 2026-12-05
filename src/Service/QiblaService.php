@@ -130,13 +130,20 @@ class QiblaService
 
     // RASHDUL QIBLAT DENGAN BULAN PER-RANGE
 
-    /** Rashdul kiblat Bulan per tahun dalam rentang. */
-    public function getRashdulBulanRange(float $tahunAwal, float $tahunAkhir, float $tmZn): QiblaMoonYearlyResult
-    {
+    /**
+     * Rashdul kiblat Bulan per tahun dalam rentang. `koreksi` (opt-in) = kulminasi atas (lihat
+     * `ArahKiblat::rashdulQiblatBulan()`); bawaan identik dengan Dart.
+     */
+    public function getRashdulBulanRange(
+        float $tahunAwal,
+        float $tahunAkhir,
+        float $tmZn,
+        bool $koreksi = false,
+    ): QiblaMoonYearlyResult {
         $results = [];
 
         for ($tahun = $tahunAwal; $tahun <= $tahunAkhir; $tahun++) {
-            $events = $this->aq->rashdulQiblatBulan($tahun, $tmZn);
+            $events = $this->aq->rashdulQiblatBulan($tahun, $tmZn, koreksi: $koreksi);
 
             $results[] = new QiblaMoonYearlyEvent(tahun: $tahun, events: $events);
         }

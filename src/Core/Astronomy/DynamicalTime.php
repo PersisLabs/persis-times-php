@@ -7,9 +7,42 @@ namespace PersisLabs\PersisTimes\Core\Astronomy;
 /** Port `DynamicalTime` (persis_times/lib/src/core/astronomy/dynamical_time.dart). */
 class DynamicalTime
 {
+    /** ΔT (detik) awal tahun 1973–2027 dari IERS/USNO (2027: prediksi IERS Bulletin A). */
+    private const IERS_FIRST = 1973;
+    private const IERS_TABLE = [
+        43.37, 44.49, 45.48, 46.46, 47.52, 48.53, 49.59, 50.54, 51.38, 52.17, 52.96, 53.79, 54.34, 54.87, 55.32,
+        55.82, 56.3, 56.86, 57.57, 58.31, 59.12, 59.98, 60.78, 61.63, 62.29, 62.97, 63.47, 63.83, 64.09, 64.3, 64.47,
+        64.57, 64.69, 64.85, 65.15, 65.46, 65.78, 66.07, 66.32, 66.6, 66.91, 67.28, 67.64, 68.1, 68.59, 68.97, 69.22,
+        69.36, 69.36, 69.29, 69.2, 69.18, 69.2, 69.2, 69.2,
+    ];
+    private const IERS_LAST = self::IERS_FIRST + 54;
+    /** Setelah tabel, selisih terhadap polinom diperkecil bertahap sampai tahun ini agar tidak melompat. */
+    private const IERS_BLEND_END = 2050;
+
+    private static DeltaTModel $activeModel = DeltaTModel::persis;
+
+    /**
+     * Pilih model ΔT untuk seluruh library (dipakai juga di dalam kalender, hisab, dan gerhana).
+     * Bawaan `DeltaTModel::persis` = identik dengan aplikasi PERSIS TIMES. `DeltaTModel::koreksi` = koefisien NASA
+     * yang benar + IERS. Menerima enum atau string (`'persis'` / `'koreksi'`).
+     */
+    public static function setModel(DeltaTModel|string $model): void
+    {
+        self::$activeModel = $model instanceof DeltaTModel ? $model : DeltaTModel::from($model);
+    }
+
+    /** Model ΔT yang sedang aktif. */
+    public static function model(): DeltaTModel
+    {
+        return self::$activeModel;
+    }
+
     /** ΔT (detik) dengan koreksi percepatan pasang-surut di luar 1955–2005. */
     public function deltaT(float $jd): float
     {
+        if (self::$activeModel === DeltaTModel::koreksi) {
+            return self::deltaTKoreksiModel($jd, true);
+        }
         [$dY, $dltT] = self::deltaTPolynomial($jd);
         if ($dY < 1955 || $dY > 2005) {
             $diff = $dY - 1955;
@@ -21,7 +54,16 @@ class DynamicalTime
     /** ΔT (detik) tanpa koreksi percepatan pasang-surut. */
     public function deltaT2(float $jd): float
     {
+        if (self::$activeModel === DeltaTModel::koreksi) {
+            return self::deltaTKoreksiModel($jd, false);
+        }
         return self::deltaTPolynomial($jd)[1];
+    }
+
+    /** ΔT (detik) model `koreksi`, tanpa mengubah model aktif. */
+    public function deltaTKoreksi(float $jd): float
+    {
+        return self::deltaTKoreksiModel($jd, true);
     }
 
     public function jde(float $jd, float $deltaT = 0.0): float
@@ -169,5 +211,79 @@ class DynamicalTime
             $dltT = 0.0;
         }
         return [(float) $dY, (float) $dltT];
+    }
+
+    /**
+     * Polinom Espenak–Meeus (NASA, https://eclipse.gsfc.nasa.gov/SEhelp/deltatpoly2004.html) dengan koefisien benar.
+     * Versi Dart salah ketik di 1800–1860 (suku t⁶ ×10), 1860–1900 (suku t⁵ ×10), 1900–1920 (suku t⁴ hilang), dan
+     * 1986–2005 (suku t⁴ ×10). Akibatnya ΔT 1800–1860 bernilai hingga −70.000 detik, sehingga awal bulan Hijriah
+     * 1246–1276 H bergeser. Di luar 1600–2005 nilainya sama dengan versi Dart.
+     *
+     * @return array{0: float, 1: float} [dY, dltT]
+     */
+    private static function deltaTPolynomialKoreksi(float $jd): array
+    {
+        [$dY, $dltT] = self::deltaTPolynomial($jd);
+        if ($dY > 1800 && $dY <= 1860) {
+            $t = $dY - 1800;
+            $dltT =
+            13.72 -
+            0.332447 * $t +
+            0.0068612 * $t ** 2 +
+            0.0041116 * $t ** 3 -
+            0.00037436 * $t ** 4 +
+            0.0000121272 * $t ** 5 -
+            0.0000001699 * $t ** 6 +
+            0.000000000875 * $t ** 7;
+        } elseif ($dY > 1860 && $dY <= 1900) {
+            $t = $dY - 1860;
+            $dltT = 7.62 + 0.5737 * $t - 0.251754 * $t ** 2 + 0.01680668 * $t ** 3 - 0.0004473624 * $t ** 4
+                + $t ** 5 / 233174;
+        } elseif ($dY > 1900 && $dY <= 1920) {
+            $t = $dY - 1900;
+            $dltT = -2.79 + 1.494119 * $t - 0.0598939 * $t ** 2 + 0.0061966 * $t ** 3 - 0.000197 * $t ** 4;
+        } elseif ($dY > 1986 && $dY <= 2005) {
+            $t = $dY - 2000;
+            $dltT = 63.86 + 0.3345 * $t - 0.060374 * $t ** 2 + 0.0017275 * $t ** 3 + 0.000651814 * $t ** 4
+                + 0.00002373599 * $t ** 5;
+        }
+        return [$dY, (float) $dltT];
+    }
+
+    /** Interpolasi linear tabel IERS. */
+    private static function iers(float $dY): float
+    {
+        $tbl = self::IERS_TABLE;
+        $i = (int) min(floor($dY - self::IERS_FIRST), count($tbl) - 2);
+        $f = $dY - self::IERS_FIRST - $i;
+        return $tbl[$i] + ($tbl[$i + 1] - $tbl[$i]) * $f;
+    }
+
+    /** Koreksi percepatan pasang-surut yang dipakai `deltaT` di luar 1955–2005. */
+    private static function tidal(float $dY): float
+    {
+        if ($dY < 1955 || $dY > 2005) {
+            $diff = $dY - 1955;
+            return -0.000012932 * ($diff * $diff);
+        }
+        return 0.0;
+    }
+
+    /** ΔT model `koreksi`; `$withTidal` = sertakan koreksi pasang-surut (seperti `deltaT`, bukan `deltaT2`). */
+    private static function deltaTKoreksiModel(float $jd, bool $withTidal): float
+    {
+        [$dY, $dltT] = self::deltaTPolynomialKoreksi($jd);
+        if ($dY >= self::IERS_FIRST && $dY <= self::IERS_LAST) {
+            return self::iers($dY);
+        }
+        $model = $dltT + ($withTidal ? self::tidal($dY) : 0.0);
+        if ($dY > self::IERS_LAST && $dY < self::IERS_BLEND_END) {
+            $n = self::IERS_LAST - 2015;
+            $modelAtLast = 67.62 + 0.3645 * $n + 0.0039755 * $n ** 2
+                + ($withTidal ? self::tidal((float) self::IERS_LAST) : 0.0);
+            $gap = self::IERS_TABLE[count(self::IERS_TABLE) - 1] - $modelAtLast;
+            return $model + $gap * (1 - ($dY - self::IERS_LAST) / (self::IERS_BLEND_END - self::IERS_LAST));
+        }
+        return $model;
     }
 }

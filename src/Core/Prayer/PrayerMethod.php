@@ -69,6 +69,19 @@ final class PrayerMethod
         return self::once(__FUNCTION__, fn () => new self('Islamic Society of North America', -18.0, -18.0));
     }
 
+    /**
+     * ISNA dengan sudut ketetapannya, Subuh −15° dan Isya −15° (juga dipakai praytimes.org dan Adhan).
+     * Tidak termasuk `predefined()`: entri `islamicSocietyNorthAmerica()` (−18°/−18°) dipertahankan agar identik
+     * dengan Dart.
+     */
+    public static function islamicSocietyNorthAmerica15(): self
+    {
+        return self::once(
+            __FUNCTION__,
+            fn () => new self('Islamic Society of North America (15°)', -15.0, -15.0),
+        );
+    }
+
     public static function muslimWorldLeague(): self
     {
         return self::once(__FUNCTION__, fn () => new self('Muslim World League', -18.0, -17.0));

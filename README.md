@@ -53,6 +53,42 @@ sama persis, baris per baris, dengan contoh di port TypeScript.
 | `solar` | gerhana Matahari | 511 |
 | `extras` | kriteria visibilitas, Kastner, Vincenty, hari raya, fase Bulan | 1.023 |
 
+## Opsi koreksi (opt-in)
+
+Beberapa perilaku Dart 1.0.47 menyimpang dari rujukan ([falak-libs#21](https://github.com/PersisLabs/falak-libs/issues/21),
+[falak-libs#22](https://github.com/PersisLabs/falak-libs/issues/22)). Bawaannya dibiarkan identik dengan aplikasi
+PERSIS TIMES (tetap lolos uji paritas); koreksinya bisa dipilih, sama seperti port TypeScript 0.3.0:
+
+```php
+use PersisLabs\PersisTimes\Core\Astronomy\DeltaTModel;
+use PersisLabs\PersisTimes\Core\Astronomy\DynamicalTime;
+use PersisLabs\PersisTimes\Core\Prayer\PrayerMethod;
+use PersisLabs\PersisTimes\Core\Qibla\ArahKiblat;
+
+// ΔT dengan koefisien NASA yang benar + observasi IERS 1973–2027 (berangsur kembali ke polinom sampai 2050).
+// Berlaku global untuk seluruh library (kalender, hisab, gerhana). Memperbaiki panjang bulan tidak wajar di
+// 1246–1276 H. Kembalikan dengan DynamicalTime::setModel(DeltaTModel::persis).
+DynamicalTime::setModel(DeltaTModel::koreksi); // atau DynamicalTime::setModel('koreksi')
+DynamicalTime::model();                        // model aktif
+(new DynamicalTime())->deltaTKoreksi($jd);     // ΔT model koreksi tanpa mengubah model aktif
+
+PrayerMethod::islamicSocietyNorthAmerica15(); // ISNA −15°/−15° (tidak masuk predefined(); entri bawaan tetap −18°/−18°)
+(new ArahKiblat())->jarakQiblatSphericalRataRata(106.8456, -6.2088); // jari-jari rata-rata 6.371,0088 km
+// ArahKiblat::R_RATA_RATA_KM = 6371.0088; jari-jari lain lewat argumen ketiga (radiusKm).
+
+// HisabAwalBulanService::hitung(..., koreksiTrue: true): longitudeTrue/latitudeTrue Bulan bernilai geometris
+// ArahKiblat::rashdulQiblatBulan($tahun, $tmZn, koreksi: true) dan
+// QiblaService::getRashdulBulanRange(..., koreksi: true): rashdul Bulan pada kulminasi atas (bawaan: bawah)
+```
+
+| Opsi | Bawaan (Dart) | Dengan koreksi |
+|---|---|---|
+| `DynamicalTime::setModel(DeltaTModel::koreksi)` | Salah ketik koefisien ΔT di 1800–1860, 1860–1900, 1900–1920, 1986–2005 | Koefisien NASA Espenak–Meeus yang benar + tabel IERS |
+| `PrayerMethod::islamicSocietyNorthAmerica15()` | ISNA −18°/−18° | ISNA −15°/−15° |
+| `koreksiTrue: true` | `longitudeTrue` = nilai apparent | Nilai geometris (tanpa Δψ/aberasi) |
+| `jarakQiblatSphericalRataRata()` | Jari-jari ekuator 6.378,137 km | Jari-jari rata-rata 6.371,0088 km |
+| `koreksi: true` (rashdul Bulan) | Kulminasi bawah (12 jam terlalu awal) | Kulminasi atas, iterasi Newton sudut waktu Bulan |
+
 ## Konvensi
 
 - Namespace `PersisLabs\PersisTimes\...`: `Core\Astronomy`, `Core\Math`, `Core\Prayer`, `Core\Qibla`, `Model\*`,

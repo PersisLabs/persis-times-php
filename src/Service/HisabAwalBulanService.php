@@ -28,6 +28,8 @@ class HisabAwalBulanService
     /**
      * Hisab awal bulan Hijriah `blnH`/`thnH` di lokasi pengamat.
      * `tbhHari`: tambahan hari dari JD ijtimak sebelum mencari ghurub. `optKriteria` tidak dipakai (sama dengan Dart).
+     * `koreksiTrue` (opt-in): `true` = `moonGeo->longitudeTrue`/`latitudeTrue` berisi nilai geometris (tanpa nutasi
+     * Δψ/aberasi), sesuai Meeus bab 47. Bawaan `false` = identik dengan Dart, yang mengisinya dengan nilai apparent.
      */
     public function hitung(
         float $blnH,
@@ -40,6 +42,7 @@ class HisabAwalBulanService
         float $temp,
         float $tbhHari,
         float $optKriteria,
+        bool $koreksiTrue = false,
     ): HisabAwalBulanResult {
         unset($optKriteria); // CATATAN: parameter tidak dipakai di Dart (kode awalBulanJD dikomentari).
         $mo = new MoonFunction();
@@ -210,9 +213,11 @@ class HisabAwalBulanService
         // Data Bulan Geosentris
         // CATATAN: opsi "true"/"apparent" (huruf kecil) tidak cocok dengan "True"/"Appa" di MoonLongitude/MoonLatitude,
         // sehingga longitudeTrue & latitudeTrue sebenarnya bernilai apparent (cabang default) — sama dengan Dart.
-        $moonGeocentricLongitudeTrue = $ml->moonGeocentricLongitude($sunsetJD, $deltaT, 'true');
+        // Opsi `koreksiTrue` memakai "True" agar nilainya geometris.
+        $optTrue = $koreksiTrue ? 'True' : 'true';
+        $moonGeocentricLongitudeTrue = $ml->moonGeocentricLongitude($sunsetJD, $deltaT, $optTrue);
         $moonGeocentricLongitudeApparent = $ml->moonGeocentricLongitude($sunsetJD, $deltaT, 'apparent');
-        $moonGeocentricLatitudeTrue = $mb->moonGeocentricLatitude($sunsetJD, $deltaT, 'true');
+        $moonGeocentricLatitudeTrue = $mb->moonGeocentricLatitude($sunsetJD, $deltaT, $optTrue);
         $moonGeocentricLatitudeApparent = $mb->moonGeocentricLatitude($sunsetJD, $deltaT, 'apparent');
 
         $moonGeocentricRightAscension = $mo->moonGeocentricRightAscension($sunsetJD, $deltaT);

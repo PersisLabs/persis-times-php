@@ -18,6 +18,9 @@ use PersisLabs\PersisTimes\Model\Qibla\QiblaEventResult;
  */
 class ArahKiblat
 {
+    /** Jari-jari rata-rata Bumi (km), IUGG R₁. */
+    public const R_RATA_RATA_KM = 6371.0088;
+
     public readonly JulianDay $julianDay;
     public readonly DynamicalTime $dynamicalTime;
     public readonly MathFunction $mf;
@@ -165,6 +168,18 @@ class ArahKiblat
 
         $s = (6378.137 * $d) / 57.2957795;
         return $s;
+    }
+
+    /**
+     * Jarak ke Ka'bah (km) di bola dengan jari-jari rata-rata Bumi (bawaan IUGG 6.371,0088 km).
+     * `jarakQiblatSpherical()` memakai jari-jari ekuator 6.378,137 km sehingga ±0,1% lebih panjang.
+     */
+    public function jarakQiblatSphericalRataRata(
+        float $gLon,
+        float $gLat,
+        float $radiusKm = self::R_RATA_RATA_KM,
+    ): float {
+        return ($this->jarakQiblatSpherical($gLon, $gLat) * $radiusKm) / 6378.137;
     }
 
     /** Jarak ke Ka'bah (km) dengan koreksi elipsoid (metode Andoyer–Lambert). */
@@ -400,13 +415,20 @@ class ArahKiblat
     }
 
     /**
-     * Rashdul kiblat Bulan sepanjang tahun `tahun`: hari-hari ketika deklinasi Bulan saat transit di Makkah
-     * berselisih ≤ 0,5° dari lintang Ka'bah.
+     * Rashdul kiblat Bulan sepanjang tahun `tahun`: Bulan berkulminasi di Makkah dengan deklinasi ≤ 0,5° dari lintang
+     * Ka'bah.
+     *
+     * Bawaan (identik dengan Dart): `jdTransit` kurang 0,5 hari, sehingga waktu dan deklinasi diambil 12 jam terlalu
+     * awal (sudut waktu Bulan di Makkah ±180°, kulminasi bawah). `koreksi: true` (opt-in) mencari kulminasi atas
+     * langsung dari sudut waktu Bulan (iterasi Newton), satu kejadian per kulminasi dalam tahun itu.
      *
      * @return list<QiblaEventResult>
      */
-    public function rashdulQiblatBulan(float $tahun, float $tmZn): array
+    public function rashdulQiblatBulan(float $tahun, float $tmZn, bool $koreksi = false): array
     {
+        if ($koreksi) {
+            return $this->rashdulQiblatBulanKoreksi($tahun, $tmZn);
+        }
         $latK = 21.0 + 25.0 / 60.0 + 21.02 / 3600.0;
         $lonK = 39.0 + 49.0 / 60.0 + 34.27 / 3600.0;
         $tzK = 3.0;
@@ -444,6 +466,49 @@ class ArahKiblat
             }
         }
 
+        return $results;
+    }
+
+    /**
+     * Kulminasi atas Bulan di Makkah sepanjang `tahun` (UT) yang deklinasinya ≤ 0,5° dari lintang Ka'bah.
+     *
+     * @return list<QiblaEventResult>
+     */
+    private function rashdulQiblatBulanKoreksi(float $tahun, float $tmZn): array
+    {
+        $latK = 21.0 + 25.0 / 60.0 + 21.02 / 3600.0;
+        $lonK = 39.0 + 49.0 / 60.0 + 34.27 / 3600.0;
+        $lhaRate = 347.81; // laju rata-rata sudut waktu Bulan (°/hari)
+        $wrap180 = static fn (float $v): float => fmod(fmod($v + 180, 360) + 360, 360) - 180;
+        $lha = fn (float $jd): float => $wrap180(
+            $this->mn->moonGeocentricGreenwichHourAngle($jd, $this->dynamicalTime->deltaT($jd)) + $lonK,
+        );
+
+        $start = $this->julianDay->kmjd(1, 1, $tahun, 0, 0);
+        $end = $this->julianDay->kmjd(1, 1, $tahun + 1, 0, 0);
+        $results = [];
+        // Langkah 1 hari < 1 hari Bulan (24j 50m), jadi tidak ada kulminasi yang terlewat; duplikat dibuang.
+        for ($jd0 = $start; $jd0 < $end; $jd0 += 1) {
+            $jd = $jd0 - $lha($jd0) / $lhaRate;
+            for ($i = 0; $i < 4; $i++) {
+                $jd -= $lha($jd) / $lhaRate;
+            }
+            if ($jd < $start || $jd >= $end) {
+                continue;
+            }
+            foreach ($results as $e) {
+                if (abs($e->jd - $jd) < 0.5) {
+                    continue 2;
+                }
+            }
+            $dm = $this->mn->moonGeocentricDeclination($jd, $this->dynamicalTime->deltaT($jd));
+            $selisih = abs($dm - $latK);
+            if ($selisih <= 0.5) {
+                $jamDes = self::parseFloat($this->julianDay->jdkm($jd, $tmZn, 'JAM DES'));
+                $results[] = new QiblaEventResult(jd: $jd, jamDes: $jamDes, tinggi: 90.0 - $selisih, deklinasi: $dm);
+            }
+        }
+        usort($results, static fn (QiblaEventResult $a, QiblaEventResult $b): int => $a->jd <=> $b->jd);
         return $results;
     }
 
